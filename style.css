@@ -7,7 +7,7 @@ button { font: inherit; cursor: pointer; }
 :focus-visible { outline: 3px solid #367aba; outline-offset: 4px; }
 [hidden] { display: none !important; }
 header { position: fixed; inset: 0 0 auto; height: 56px; background: #313131; color: #fff; z-index: 20; display: flex; align-items: center; justify-content: space-between; padding: 0 4vw; }
-header h3 { font-size: 18px; white-space: nowrap; }
+header .site-name { font-size: 18px; font-weight: bold; white-space: nowrap; }
 header ul { list-style: none; display: flex; gap: 3vw; }
 header a { display: inline-block; padding: 17px 0; font-size: 14px; }
 header a.active { border-bottom: 3px solid #fff; }
@@ -19,7 +19,7 @@ div.intro { display: flex; align-items: center; gap: 60px; width: 100%; }
 .PictureFrame { flex: 0 0 174px; }
 .PictureFrame img { display: block; width: 174px !important; height: 174px; object-fit: cover; border-radius: 50%; position: static !important; margin: 0 !important; }
 div.name { flex: 1; min-width: 0; }
-.myname { font-size: 30px; }
+.myname { font-size: 30px; font-weight: normal; }
 .name h2 { position: static !important; font-size: 24px; margin: 16px 0; }
 p.selfintro { position: static !important; line-height: 1.9 !important; overflow-wrap: anywhere; }
 section.river { height: 1px !important; max-width: 960px; border-top: 1px solid #ccc; margin: 0 auto 32px !important; }
@@ -59,14 +59,15 @@ footer { background: #000; color: #fff; display: flex; align-items: center; just
 .left { transform: rotate(-135deg); }
 .right { transform: rotate(45deg); }
 .indicators { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; justify-content: center; flex-wrap: wrap; gap: 2px; max-width: 95%; background: #0006; border-radius: 20px; padding: 2px 6px; z-index: 3; }
-.indicator-dot { border: 0; background: transparent; width: 20px; height: 24px; display: grid; place-items: center; }
+.slider:has(video.active) .indicators { bottom: 70px; }
+.indicator-dot { border: 0; background: transparent; width: 28px; height: 28px; display: grid; place-items: center; }
 .indicator-dot::after { content: ''; width: 6px; height: 6px; background: #fff; border-radius: 50%; opacity: .6; }
 .indicator-dot.active::after { opacity: 1; transform: scale(1.4); }
 @media (max-width: 760px) {
   header { padding: 0 18px; }
-  header h3 { font-size: 17px; }
+  header .site-name { font-size: 17px; }
   .menu { display: block; }
-  header nav { display: none; position: absolute; top: 56px; left: 0; right: 0; background: #313131; }
+  header nav { display: none; position: absolute; top: 56px; left: 0; right: 0; max-height: calc(100dvh - 56px); overflow-y: auto; background: #313131; }
   header nav.open { display: block; }
   header ul { flex-direction: column; gap: 0; padding: 8px 20px; }
   header a { padding: 12px; width: 100%; }
@@ -132,3 +133,8 @@ footer { background: #000; color: #fff; display: flex; align-items: center; just
 @media (pointer: coarse) { .keyboard-help { display: none; } }
 
 #modalContent a { color: #145e8c; text-decoration: underline; text-underline-offset: 3px; }
+
+html { scrollbar-gutter: stable; }
+html:has(#postModal[aria-hidden=false]) { overflow: hidden; }
+.modal-content, .post-text-area { overscroll-behavior: contain; }
+@media (max-width: 760px) { html:has(#siteNav.open) { overflow: hidden; } }

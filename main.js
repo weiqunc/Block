@@ -588,9 +588,9 @@ I will be back.`,
   const nextBtn = document.getElementById('nextPostBtn');
   const modalBox = document.getElementById('modalContentBox');
   const locationContainer = document.getElementById('modalLocationContainer');
-  pages.forEach(page => { page.querySelector('main').tabIndex = -1; });
+  pages.forEach(page => { page.querySelector('.page-content').tabIndex = -1; });
   document.querySelector('.skip-link').addEventListener('click', event => {
-    event.preventDefault(); document.querySelector('.page.active main').focus();
+    event.preventDefault(); document.querySelector('.page.active .page-content').focus();
   });
   const slideCount = document.getElementById('slideCount');
   let currentPageData = posts;
@@ -601,8 +601,19 @@ I will be back.`,
   let current = 0;
   let slides = [];
   let returnFocus = null;
+  let returnScroll = {left: 0, top: 0};
   let touchStart = null;
   let previousOverflow = '';
+  let lastFocusedElement = document.activeElement;
+  let mediaWaitTimer = null;
+  let mediaWaitTarget = null;
+  let mediaWaitGeneration = 0;
+  function stopMediaWait() {
+    ++mediaWaitGeneration;
+    clearTimeout(mediaWaitTimer);
+    mediaWaitTimer = null;
+    mediaWaitTarget = null;
+  }
   const mediaStatus = document.createElement('div');
   mediaStatus.className = 'media-status';
   mediaStatus.setAttribute('role', 'status');
@@ -612,8 +623,10 @@ I will be back.`,
   mediaStatus.append(mediaMessage, retryMedia);
   retryMedia.addEventListener('click', () => {
     const active = slides[current];
-    if (!active) return;
+    if (!active || modal.getAttribute('aria-hidden') !== 'false') return;
+    stopMediaWait();
     active.dataset.failed = '';
+    delete active.dataset.slow;
     if (active.tagName === 'VIDEO') {
       delete active.dataset.localFallback;
       active.dataset.src = active.dataset.originalSrc;
@@ -624,33 +637,71 @@ I will be back.`,
     updateMediaStatus();
   });
   function updateMediaStatus() {
+    if (modal.getAttribute('aria-hidden') !== 'false') { stopMediaWait(); mediaStatus.hidden = true; return; }
     const active = slides[current];
     const failed = active?.dataset.failed === 'true';
     const ready = !active || (active.tagName === 'VIDEO' ? active.readyState >= 2 : active.complete && active.naturalWidth > 0);
+    if (ready || failed) stopMediaWait();
+    else if (mediaWaitTarget !== active) {
+      stopMediaWait();
+      mediaWaitTarget = active;
+      const generation = mediaWaitGeneration;
+      mediaWaitTimer = setTimeout(() => {
+        if (generation === mediaWaitGeneration && modal.getAttribute('aria-hidden') === 'false' && slides[current] === active) {
+          active.dataset.slow = 'true';
+          updateMediaStatus();
+        }
+      }, 30000);
+    }
+    const slow = active?.dataset.slow === 'true';
     mediaStatus.hidden = !failed && ready;
-    mediaMessage.textContent = failed ? '媒體暫時無法載入。請確認連線或重試。' : '載入中…';
-    retryMedia.hidden = !failed;
+    mediaMessage.textContent = failed ? '媒體暫時無法載入。請確認連線或重試。' : slow ? '載入較久，可繼續等待或重試。' : '載入中…';
+    retryMedia.hidden = !failed && !slow;
   }
   const shareButton = document.getElementById('copyPostLink');
   const shareStatus = document.getElementById('shareStatus');
   const shareFallback = document.getElementById('shareFallback');
+  let shareGeneration = 0;
+  function resetShare() {
+    ++shareGeneration;
+    shareButton.disabled = false;
+    shareStatus.textContent = '';
+    shareFallback.hidden = true;
+    shareFallback.value = '';
+  }
 
   function writeHash(hash, mode = 'replace') {
-    if (location.hash !== hash) history[mode === 'push' ? 'pushState' : 'replaceState']({page: currentPageId}, '', hash);
+    const state = {page: currentPageId, blockModal: canReturnToList && hash.startsWith(`#${currentPageId}/`)};
+    if (state.blockModal) state.listPosition = {...returnScroll};
+    if (location.hash !== hash) history[mode === 'push' ? 'pushState' : 'replaceState'](state, '', hash);
     lastHandledHash = location.hash;
   }
   function postHash() {
     return `#${currentPageId}/${currentPageData[currentPostIdx].id}/${current + 1}`;
   }
 
-  function setMenu(open) {
+  function setMenu(open, restoreFocus = false) {
+    open = open && window.innerWidth <= 760;
     nav.classList.toggle('open', open);
     menu.setAttribute('aria-expanded', String(open));
     menu.setAttribute('aria-label', open ? '關閉導覽' : '開啟導覽');
+    if (open) navLinks[0]?.focus();
+    else if (restoreFocus) menu.focus();
   }
   menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('click', event => {
+    if (nav.classList.contains('open') && !nav.contains(event.target) && !menu.contains(event.target)) setMenu(false);
+  });
+  document.addEventListener('focusin', event => {
+    lastFocusedElement = event.target;
+    if (nav.classList.contains('open') && !event.target.closest('header')) setMenu(false);
+  });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 760) setMenu(false);
+    else if (!nav.classList.contains('open') && (nav.contains(document.activeElement) || (document.activeElement === document.body && nav.contains(lastFocusedElement)))) menu.focus();
+  });
 
-  function showPage(requestedPage, historyMode = 'none') {
+  function showPage(requestedPage, historyMode = 'none', {focusContent = false} = {}) {
     const target = pages.find(page => page.id === requestedPage) || pages[0];
     if (modal.getAttribute('aria-hidden') === 'false') closeModal(false);
     pages.forEach(page => {
@@ -669,32 +720,50 @@ I will be back.`,
     currentPageData = target.id === 'SIDE_PROJECT' ? SideProjects : posts;
     setMenu(false);
     if (historyMode !== 'none') writeHash(`#${target.id}`, historyMode);
-    if (historyMode === 'push') window.scrollTo({top: 0, behavior: 'instant'});
+    if (focusContent) {
+      const heading = target.querySelector('h1') || target.querySelector('.page-content');
+      heading.tabIndex = -1;
+      heading.focus({preventScroll: true});
+    }
+    if (historyMode === 'push' || focusContent) window.scrollTo({top: 0, behavior: 'instant'});
   }
   navLinks.forEach(link => link.addEventListener('click', event => {
     event.preventDefault();
-    showPage(link.dataset.page, 'push');
+    showPage(link.dataset.page, 'push', {focusContent: true});
   }));
-  function navigateLocation() {
+  function navigateLocation({focusContent = true} = {}) {
     if (location.hash === lastHandledHash) return;
     const [pageId, postId, slideNumber] = location.hash.slice(1).split('/');
     const target = pages.find(page => page.id === pageId) || pages[0];
-    showPage(target.id);
-    canReturnToList = false;
+    const returningToList = !postId && target.id === currentPageId && lastHandledHash?.startsWith(`#${target.id}/`);
+    const targetData = target.id === 'SIDE_PROJECT' ? SideProjects : posts;
+    const openingPost = ['POST', 'SIDE_PROJECT'].includes(target.id) && targetData.some(post => post.id === postId);
+    showPage(target.id, 'none', {focusContent: focusContent && !returningToList && !openingPost});
+    canReturnToList = openingPost && history.state?.blockModal === true && history.state.page === target.id;
+    const listPosition = canReturnToList ? history.state.listPosition : null;
     const index = currentPageData.findIndex(post => post.id === postId);
     if (['POST', 'SIDE_PROJECT'].includes(target.id) && postId && index >= 0) {
       const count = currentPageData[index].photos.length;
       const slideIndex = Math.min(Math.max(0, count - 1), Math.max(0, (Number(slideNumber) || 1) - 1));
-      openPost(index, {historyMode: 'none', slideIndex: Math.floor(slideIndex)});
+      openPost(index, {historyMode: 'none', slideIndex: Math.floor(slideIndex), listPosition});
       writeHash(postHash());
     } else {
       writeHash(`#${target.id}`);
+    }
+    if (returningToList) {
+      const position = {...returnScroll};
+      const focus = returnFocus;
+      requestAnimationFrame(() => {
+        if (location.hash !== `#${target.id}` || modal.getAttribute('aria-hidden') === 'false') return;
+        if (focus?.isConnected && focus.getClientRects().length) focus.focus({preventScroll: true});
+        window.scrollTo({...position, behavior: 'instant'});
+      });
     }
     lastHandledHash = location.hash;
   }
   window.addEventListener('popstate', navigateLocation);
   window.addEventListener('hashchange', navigateLocation);
-  navigateLocation();
+  navigateLocation({focusContent: false});
 
   // Search uses complete text while the list keeps its short previews.
   function normalized(value) { return String(value).normalize('NFKC').toLocaleLowerCase(); }
@@ -747,21 +816,23 @@ I will be back.`,
   }
 
   shareButton.addEventListener('click', async () => {
+    if (modal.getAttribute('aria-hidden') !== 'false') return;
     const value = location.href;
+    const generation = ++shareGeneration;
     shareButton.disabled = true;
     try {
       if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
       await navigator.clipboard.writeText(value);
-      if (value !== location.href) return;
+      if (generation !== shareGeneration || value !== location.href) return;
       shareStatus.textContent = '連結已複製';
       shareFallback.hidden = true;
     } catch {
-      if (value !== location.href) return;
+      if (generation !== shareGeneration || value !== location.href) return;
       shareStatus.textContent = '請選取下方連結並複製';
       shareFallback.hidden = false;
       shareFallback.value = value;
       shareFallback.focus(); shareFallback.select();
-    } finally { shareButton.disabled = false; }
+    } finally { if (generation === shareGeneration) shareButton.disabled = false; }
   });
 
   document.querySelectorAll('.cover-img').forEach(img => {
@@ -780,17 +851,25 @@ I will be back.`,
     });
   });
 
-  function pauseVideos() {
-    slides.forEach(slide => { if (slide.tagName === 'VIDEO') slide.pause(); });
+  function releaseMedia() {
+    slides.forEach(slide => {
+      if (slide.tagName === 'VIDEO') {
+        slide.pause();
+        slide.removeAttribute('src');
+        slide.load();
+      } else if (!slide.complete) slide.removeAttribute('src');
+    });
   }
   function closeModal(updateHistory = true) {
     const wasOpen = modal.getAttribute('aria-hidden') === 'false';
-    pauseVideos();
+    stopMediaWait();
+    releaseMedia();
+    resetShare();
     modal.style.display = 'none';
     modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = previousOverflow;
     prevBtn.style.display = nextBtn.style.display = 'none';
-    document.querySelectorAll('header, footer, .page, .skip-link').forEach(el => { el.inert = false; });
+    document.querySelectorAll('header, footer, #mainContent, .skip-link').forEach(el => { el.inert = false; });
     const fallback = document.querySelector(`#${currentPageId} .cover-img[data-index="${currentPostIdx}"]`) || navLinks.find(link => link.dataset.page === currentPageId);
     const focus = returnFocus && returnFocus !== document.body && returnFocus.isConnected && returnFocus.getClientRects().length ? returnFocus : fallback;
     focus?.focus({preventScroll: true});
@@ -809,7 +888,7 @@ I will be back.`,
     if (index < 0 || index >= slides.length) return;
     current = index;
     updateSlider();
-    shareStatus.textContent = ''; shareFallback.hidden = true;
+    resetShare();
     if (modal.getAttribute('aria-hidden') === 'false') writeHash(postHash());
   }
   function updateSlider() {
@@ -867,23 +946,30 @@ I will be back.`,
     fragment.append(document.createTextNode(text.slice(cursor)));
     target.replaceChildren(fragment);
   }
-  function openPost(index, {historyMode = 'auto', slideIndex = 0} = {}) {
+  function openPost(index, {historyMode = 'auto', slideIndex = 0, listPosition = null} = {}) {
     if (!Number.isInteger(index) || index < 0 || index >= currentPageData.length) return;
     if (!['POST', 'SIDE_PROJECT'].includes(currentPageId)) showPage('POST');
     const post = currentPageData[index];
     const wasOpen = modal.getAttribute('aria-hidden') === 'false';
     if (!wasOpen) {
       returnFocus = document.activeElement;
+      returnScroll = listPosition && Number.isFinite(listPosition.left) && Number.isFinite(listPosition.top)
+        ? {left: listPosition.left, top: listPosition.top}
+        : {left: window.scrollX, top: window.scrollY};
       previousOverflow = document.body.style.overflow;
     }
-    pauseVideos();
+    stopMediaWait();
+    releaseMedia();
     currentPostIdx = index;
     current = slideIndex;
-    shareStatus.textContent = ''; shareFallback.hidden = true;
+    resetShare();
     modalBox.classList.toggle('large', post.size === 'large');
     modalBox.classList.toggle('small', post.size === 'small');
-    document.title = `${post.content.trim().split('\n')[0].slice(0, 70)} | Block`;
+    const postLabel = post.title.trim() || post.content.trim().split('\n')[0].slice(0, 70);
+    document.title = `${postLabel} | Block`;
+    modal.setAttribute('aria-label', postLabel ? `貼文詳情：${postLabel}` : '貼文詳情');
     modalTitle.textContent = post.title;
+    modalTitle.hidden = !post.title.trim();
     renderPostText(modalContent, post.content);
     locationContainer.textContent = post.location || '';
     modalSlider.replaceChildren();
@@ -897,13 +983,25 @@ I will be back.`,
       media.dataset.src = src;
       media.dataset.originalSrc = src;
       media.hidden = true;
-      media.addEventListener(video ? 'loadeddata' : 'load', updateMediaStatus);
+      media.addEventListener(video ? 'loadeddata' : 'load', () => {
+        delete media.dataset.failed;
+        delete media.dataset.slow;
+        updateMediaStatus();
+      });
       media.addEventListener('error', () => {
+        if (!modalSlider.contains(media)) return;
+        if (modal.getAttribute('aria-hidden') !== 'false' || media !== slides[current]) {
+          media.dataset.failed = 'true';
+          return;
+        }
         if (video && !media.dataset.localFallback) {
+          stopMediaWait();
+          delete media.dataset.slow;
           media.dataset.localFallback = 'true';
           media.dataset.src = src.split('/').pop();
           media.src = media.dataset.src;
-          if (media === slides[current]) media.play().catch(() => {});
+          media.play().catch(() => {});
+          updateMediaStatus();
         } else { media.dataset.failed = 'true'; updateMediaStatus(); }
       });
       if (video) {
@@ -940,7 +1038,7 @@ I will be back.`,
     modal.style.display = 'block';
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
-    document.querySelectorAll('header, footer, .page, .skip-link').forEach(el => { el.inert = true; });
+    document.querySelectorAll('header, footer, #mainContent, .skip-link').forEach(el => { el.inert = true; });
     modalBox.scrollTop = 0;
     document.querySelector('.post-text-area').scrollTop = 0;
     updateSlider();
@@ -965,19 +1063,21 @@ I will be back.`,
   document.addEventListener('keydown', event => {
     if (modal.getAttribute('aria-hidden') !== 'false') {
       if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
-        setMenu(false);
-        menu.focus();
+        setMenu(false, true);
       }
       return;
     }
     if (event.key === 'Escape') { event.preventDefault(); closeModal(); return; }
     if (event.key === 'Tab') {
-      const focusable = [prevBtn, nextBtn, ...modal.querySelectorAll('a[href], button, input, video[controls]')]
+      const focusable = [...modal.querySelectorAll('a[href], button, input, video[controls]')]
         .filter(el => !el.disabled && !el.hidden && el.getClientRects().length > 0);
-      const index = focusable.indexOf(document.activeElement);
-      const next = event.shiftKey ? (index <= 0 ? focusable.length - 1 : index - 1) : (index + 1) % focusable.length;
-      event.preventDefault();
-      (focusable[next] || modal).focus();
+      const first = focusable[0], last = focusable.at(-1);
+      if (!focusable.length) { event.preventDefault(); modal.focus(); }
+      else if (event.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
+        event.preventDefault(); last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) {
+        event.preventDefault(); first.focus();
+      }
       return;
     }
     if (['VIDEO', 'INPUT', 'TEXTAREA'].includes(event.target.tagName) || event.altKey || event.ctrlKey || event.metaKey) return;

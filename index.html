@@ -13,15 +13,9 @@
 </head>
 <body>
   <a class="skip-link" href="#HOME">跳至內容</a>
-  <noscript><style>.page { display: block; padding-top: 24px; } header { position: static; height: auto; display: block; padding-top: 12px; } header nav { display: block; position: static; } header ul { flex-direction: row; flex-wrap: wrap; gap: 16px; } .menu { display: none; } .cover-img { cursor: default; } .noscript-note { padding: 16px 24px; }</style><p class="noscript-note">頁面導覽與首頁外連可正常使用；完整貼文與圖片輪播需要 JavaScript。</p></noscript>
-     <button class="big-post-arrow prev-post-arrow" id="prevPostBtn" aria-label="上一篇" style="display:none;">
-    <span class="big-arrow-shape left"></span>
-  </button>
-  <button class="big-post-arrow next-post-arrow" id="nextPostBtn" aria-label="下一篇" style="display:none;">
-    <span class="big-arrow-shape right"></span>
-  </button>
+
 	<header>
-		<h3 style="text-align:center; color:rgb(255, 255, 255)"> Wei-Chun Chen </h3>
+		<p class="site-name" style="text-align:center; color:rgb(255, 255, 255)"> Wei-Chun Chen </p>
         <button class="menu" type="button" aria-label="開啟導覽" aria-expanded="false" aria-controls="siteNav">&#9776;</button>
 <nav id="siteNav" aria-label="主要導覽">
       <ul>
@@ -33,17 +27,19 @@
     </nav>
 	</header>
 
+  <main id="mainContent">
+  <noscript><style>.page { display: block; padding-top: 24px; } header { position: static; height: auto; display: block; padding-top: 12px; } header nav { display: block; position: static; } header ul { flex-direction: row; flex-wrap: wrap; gap: 16px; } .menu { display: none; } .cover-img { cursor: default; } .noscript-note { padding: 16px 24px; }</style><p class="noscript-note">頁面導覽與首頁外連可正常使用；完整貼文與圖片輪播需要 JavaScript。</p></noscript>
   <div id="HOME" class="page active">
-    <main>
+    <div class="page-content">
         <section style="height: 500px;" class="title" >
           <div class="intro">
           <div class="PictureFrame">
                 <picture><source srcset="thumbnails/IntroPic.webp" type="image/webp"><img fetchpriority="high" decoding="async" width="400" height="560" src="IntroPic.jpg" alt="個人照" style="width: 172.8px ;margin-right: 70px; top: 35%; position:relative"></picture>
           </div>
             <div class="name">
-                <p style="font-family: 微軟正黑體; font-size: 30px;" class="myname">
+                <h1 style="font-family: 微軟正黑體; font-size: 30px;" class="myname">
                     陳偉群
-                </p>
+                </h1>
                 <h2 style="top: 20px; position: relative;">
                     Changhua,  Taiwan
                 </h2>
@@ -111,21 +107,21 @@
             </div>
         </div>
         </section>
-    </main>
+    </div>
 
   </div>
 
   <div id="POST" class="page">
-    <main>
+    <div class="page-content">
         <section style="height: 500px;" class="title" >
           <div class="intro">
           <div class="PictureFrame">
                 <picture><source srcset="thumbnails/IntroPic.webp" type="image/webp"><img fetchpriority="high" decoding="async" width="400" height="560" src="IntroPic.jpg" alt="個人照" style="width: 172.8px ;margin-right: 70px; top: 35%; position:relative"></picture>
           </div>
             <div class="name">
-                <p style="font-family: 微軟正黑體; font-size: 30px;" class="myname">
+                <h1 style="font-family: 微軟正黑體; font-size: 30px;" class="myname">
                     陳偉群 wn_10.17_
-                </p>
+                </h1>
                 <h2 style="top: 20px; position: relative;">
                     NTU Math B14
                 </h2>
@@ -241,20 +237,20 @@ Culture Night. Thank you for your hospitality. Your performances are impressive.
             </div>
             </div>
         </section>
-    </main>
+    </div>
 </div>
 
 <div id="SIDE_PROJECT" class="page">
-    <main>
+    <div class="page-content">
         <section style="height: 500px;" class="title" >
           <div class="intro">
           <div class="PictureFrame">
                 <picture><source srcset="thumbnails/IntroPic2.webp" type="image/webp"><img fetchpriority="high" decoding="async" width="560" height="405" src="IntroPic2.jpg" alt="個人照" style="width: 172.8px ;margin-right: 70px; top: 40%; position:relative"></picture>
           </div>
             <div class="name">
-                <p style="font-family: 微軟正黑體; font-size: 30px;" class="myname">
+                <h1 style="font-family: 微軟正黑體; font-size: 30px;" class="myname">
                     陳偉群
-                </p>
+                </h1>
                 <h2 style="top: 20px; position: relative;">
                     Amateur
                 </h2>
@@ -306,13 +302,53 @@ Culture Night. Thank you for your hospitality. Your performances are impressive.
             </div>
           </div>
           </section>
-    </main>
+    </div>
 </div>
 
 
 
+    <div id = "CONTACT" class="page">
+    <div class="page-content">
+        <section style="height: 500px;" class="title" >
+          <div class="intro">
+          <div class="PictureFrame">
+                <picture><source srcset="thumbnails/IntroPic.webp" type="image/webp"><img fetchpriority="high" decoding="async" width="400" height="560" src="IntroPic.jpg" alt="個人照" style="width: 172.8px ;margin-right: 70px; top: 35%; position:relative"></picture>
+          </div>
+            <div class="name">
+                <h1 style="font-family: 微軟正黑體; font-size: 30px;" class="myname">
+                    陳偉群
+                </h1>
+                <h2 style="top: 20px; position: relative;">
+                    NTU Math
+                </h2>
+                <p style="top: 50px; position: relative; font-family: 微軟正黑體; color: #363636; line-height: 30px;" class="selfintro">
+                  因為實在受不了meta對照片的摧殘，這個網站是我製作來代替Instegram的。<br>
+                  網站大部分設計都參考自Instegram的排版。<br>
+                  如果有任何問題，歡迎聯絡我。<br>
+                  Instagram : <a href="https://www.instagram.com/wn_10.17_/" target="_blank" rel="noopener noreferrer" style="color:#363636;">wn_10.17_</a> &nbsp Facebook : <a href="https://www.facebook.com/profile.php?id=100022073732968" target="_blank" rel="noopener noreferrer" style="color:#363636;">陳偉群</a> &nbsp Email : <a href="mailto:weiqunc493@gmail.com" target="_blank" rel="noopener noreferrer" style="color:#363636;">weiqunc493@gmail.com</a>
+                </p>
+            </div>
+          </div>
+        </section>
+         <section style="height: 10px;  border-top: 1px solid #ccc; margin: 0 100px 60px 100px;" class="river">
+
+        </section>
+        <section style="height: 500px; " class="intro">
+        </section>
+    </div>
+
+  </div>
+  </main>
+
 <!-- Modal 彈窗（含多張照片輪播） -->
 <div id="postModal" class="modal" role="dialog" aria-modal="true" aria-label="貼文詳情" aria-hidden="true" tabindex="-1">
+     <button class="big-post-arrow prev-post-arrow" id="prevPostBtn" aria-label="上一篇" style="display:none;">
+    <span class="big-arrow-shape left"></span>
+  </button>
+  <button class="big-post-arrow next-post-arrow" id="nextPostBtn" aria-label="下一篇" style="display:none;">
+    <span class="big-arrow-shape right"></span>
+  </button>
+
   <div class="modal-content side-layout" id="modalContentBox">
     <button class="close" type="button" aria-label="關閉貼文">&times;</button>
     <div class="content-wrapper" id="contentWrapper">
@@ -344,37 +380,6 @@ Culture Night. Thank you for your hospitality. Your performances are impressive.
 </div>
 </div>
 
-    <div id = "CONTACT" class="page">
-    <main>
-        <section style="height: 500px;" class="title" >
-          <div class="intro">
-          <div class="PictureFrame">
-                <picture><source srcset="thumbnails/IntroPic.webp" type="image/webp"><img fetchpriority="high" decoding="async" width="400" height="560" src="IntroPic.jpg" alt="個人照" style="width: 172.8px ;margin-right: 70px; top: 35%; position:relative"></picture>
-          </div>
-            <div class="name">
-                <p style="font-family: 微軟正黑體; font-size: 30px;" class="myname">
-                    陳偉群
-                </p>
-                <h2 style="top: 20px; position: relative;">
-                    NTU Math
-                </h2>
-                <p style="top: 50px; position: relative; font-family: 微軟正黑體; color: #363636; line-height: 30px;" class="selfintro">
-                  因為實在受不了meta對照片的摧殘，這個網站是我製作來代替Instegram的。<br>
-                  網站大部分設計都參考自Instegram的排版。<br>
-                  如果有任何問題，歡迎聯絡我。<br>
-                  Instagram : <a href="https://www.instagram.com/wn_10.17_/" target="_blank" rel="noopener noreferrer" style="color:#363636;">wn_10.17_</a> &nbsp Facebook : <a href="https://www.facebook.com/profile.php?id=100022073732968" target="_blank" rel="noopener noreferrer" style="color:#363636;">陳偉群</a> &nbsp Email : <a href="mailto:weiqunc493@gmail.com" target="_blank" rel="noopener noreferrer" style="color:#363636;">weiqunc493@gmail.com</a>
-                </p>
-            </div>
-          </div>
-        </section>
-         <section style="height: 10px;  border-top: 1px solid #ccc; margin: 0 100px 60px 100px;" class="river">
-
-        </section>
-        <section style="height: 500px; " class="intro">
-        </section>
-    </main>
-
-  </div>
   <footer style="height: 100px; " class="contact">
         <a href="https://www.instagram.com/wn_10.17_/" target="_blank" rel="noopener noreferrer">Instagram : wn_10.17_</a> &nbsp;
         <a href="https://www.facebook.com/profile.php?id=100022073732968" target="_blank" rel="noopener noreferrer">Facebook : 陳偉群</a>

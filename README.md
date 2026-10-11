@@ -44,3 +44,23 @@ POST 與 SIDE_PROJECT 可用完整內文、日期、地點搜尋；使用 Unicod
 檢查 desktop、390px mobile、橫向視窗；四個 page 的導航、back/forward、modal、搜尋、無結果與清除、分享 clipboard failure、影片載入與關閉。確認 Console 無 script error、Network 無失敗素材。開啟每張 cover，核對內文與原圖；查驗 WebP/JPG fallback、deep links 和無 JavaScript 頁面。原始照片、影片與文字應保留。
 
 完整內文中的 HTTP／HTTPS URL 可直接點開，新視窗使用 `noopener noreferrer`；仍以 DOM 與 text nodes 保留原文，不將內文當作 HTML 執行。modal 的 Tab navigation 包含這些外連。
+
+手機選單開啟時會將 focus 移入導覽；Escape、外部點擊、focus 離開 header 或切回 desktop 均可關閉。切換頁面後 focus 會移至內容的 H1，Back／Forward 亦可使用；關閉貼文回到原列表時保留閱讀位置與原本的 focus。
+
+modal 的上一篇／下一篇控制位於 dialog 內。Tab 僅在 dialog 首尾循環，不攔截中間項目的預設操作，因此 video controls 可以使用原生鍵盤導覽。圖片選擇按鈕保留原有視覺圓點並擴大可點擊範圍。
+
+影片播放時，圖片選擇圓點位於原生 video controls 上方，避免在手機畫面遮住播放進度與播放按鈕。
+
+關閉 modal 或切換貼文時，影片會 pause 並釋放目前的 media source；已關閉或移除的影片若稍後收到 error，不會啟動 fallback 播放。重新開啟時重新建立 media，原始素材仍完整保留。
+
+切換圖片、貼文或關閉 modal 會重設分享狀態；較舊的 Clipboard request 完成時不會覆蓋新內容或重新鎖定按鈕。Back 關閉貼文後，待 browser 完成 fragment navigation 再恢復原列表的捲動位置與 focus。
+
+四個 page 共用單一 main landmark；沒有 JavaScript 時也保留完整 sections 與可辨識的內容結構。各 page 的固定 ID 與原始文字維持不變。
+
+media 載入超過 30 秒仍未 ready 時，顯示可繼續等待或手動重試的提示；不會自動反覆重載。切換 media、關閉 modal 或完成載入會清除等待計時，舊頁面不會產生新的提示。
+
+從 desktop 縮成手機寬度時，若 focus 位於即將隱藏的導覽，會移到 menu button，避免 focus 消失。Dialog 的 accessible name 會使用目前貼文的標題或原文首行，讓不同貼文可被辨識。
+
+關閉 modal 或切換貼文時，也會取消尚未完成的圖片與預先載入請求，避免使用者離開後繼續下載不需要的 media。
+
+Modal history entries 會記錄列表位置；Forward 重新開啟後關閉會回到原本的列表 entry，不會留下重複的列表。重新整理貼文後仍可返回先前的閱讀位置；外部直接開啟的 deep link 則在關閉時留在對應列表。
