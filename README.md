@@ -1,6 +1,6 @@
 # Block
 
-純 static 的個人網站。沒有 build step 或 package 依賴。
+純 static 的個人網站。瀏覽與部署可直接使用既有檔案，沒有 package 依賴。更新貼文列表時用 Node.js 執行產生預覽的腳本。
 
 ## 本機預覽
 
@@ -14,15 +14,17 @@ python3 -m http.server 8761 --bind 127.0.0.1
 
 ## 維護內容
 
-- `index.html`：HOME、POST、SIDE_PROJECT、CONTACT 的簡介、預覽與外連。所有 page IDs 必須唯一。
-- `main.js`：`posts`、`SideProjects` 的完整內容與媒體、頁面導覽、搜尋、分享、modal。使用 DOM API 與 textContent 渲染資料，不拼接 HTML。
+- `index.html`：HOME、POST、SIDE_PROJECT、CONTACT 的簡介與外連，也包含產生好的靜態貼文列表。所有 page IDs 必須唯一。
+- `posts-data.js`：每篇貼文的固定 ID、媒體、列表預覽與全文。用 `preview.lines` 控制列表換行，用 `content` 控制全文段落。
+- `main.js`：頁面導覽、搜尋、分享與 modal。全文使用 DOM API 與 text nodes 渲染。
 - `style.css`：responsive layout、focus 樣式、modal 與搜尋介面。
-- `thumbnails/`：15 個 WebP 預覽。瀏覽器不支援 WebP 或預覽載入失敗時使用原始 JPG。modal 仍使用原始圖片。
+- `thumbnails/`：頁面縮圖。新增列表封面時可以放一個同檔名主體的 WebP，例如 `postK-1.jpg` 對應 `thumbnails/postK-1.webp`。
+- `media/album/`：modal 的 WebP 尺寸與輕量 MP4。 `variants.js` 記錄可用副本，WebP 檔名使用原檔名主體加上實際像素寬度。
 - `favicon.svg`：WC 圖示。
 
-新增貼文時，加入唯一且固定的 `id`，並同步 HTML cover 的 `data-index` 和預覽文字。既有 `postJ`～`postC`、`spD`、`spC`、`journal-20260214` IDs 不應重新編號；這些 IDs 用於分享連結。
+新增貼文時在 `posts-data.js` 加入唯一且固定的 `id`。有 `preview` 的貼文會出現在列表，僅供直連的貼文可省略 `preview`。執行 `node scripts/build-previews.js` 更新 HTML，以 `node scripts/build-previews.js --check` 確認兩者同步。既有 `postJ`～`postC`、`spD`、`spC`、`journal-20260214` IDs 用於分享連結，請保留原值。
 
-影片透過 GitHub LFS 的 media URL 載入；遠端載入失敗時，嘗試同資料夾的原始影片。請保留素材原檔。若 static hosting 提供的是 LFS pointer，遠端 URL 仍是必要的；兩個來源都無法使用時會顯示重試提示。
+圖片先用瀏覽器選定的 WebP 尺寸，載入失敗或缺少副本時使用原始檔。影片先用輕量 MP4，失敗時依序使用既有 GitHub LFS URL 和同資料夾原檔。媒體右上角的連結會在新頁籤開啟原圖或原始影片。請保留素材原檔，新增媒體可先使用原檔，再補上輕量副本。
 
 ## 使用方式
 
