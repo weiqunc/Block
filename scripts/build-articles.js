@@ -1,0 +1,204 @@
+const {existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync} = require('node:fs');
+const {basename, dirname, join} = require('node:path');
+const MarkdownIt = require('markdown-it');
+const container = require('markdown-it-container');
+const footnote = require('markdown-it-footnote');
+const texmath = require('markdown-it-texmath');
+const katex = require('katex');
+const sanitize = require('sanitize-html');
+const collections = require('../posts-data.js');
+
+const root = join(__dirname, '..');
+const articles = join(root, 'articles');
+const check = process.argv.includes('--check');
+const markdown = new MarkdownIt({html: true, breaks: true, linkify: true, typographer: true})
+  .use(footnote)
+  .use(texmath, {engine: katex, delimiters: 'dollars', katexOptions: {trust: false}});
+const escape = markdown.utils.escapeHtml;
+
+for (const type of ['info', 'success', 'warning', 'danger']) {
+  markdown.use(container, type, {
+    render(tokens, index) {
+      return tokens[index].nesting === 1 ? `<div class="article-callout ${type}">\n` : '</div>\n';
+    }
+  });
+}
+markdown.use(container, 'spoiler', {
+  render(tokens, index) {
+    if (tokens[index].nesting < 0) return '</details>\n';
+    const label = tokens[index].info.trim().slice('spoiler'.length).trim();
+    return `<details><summary>${escape(label || '展開')}</summary>\n`;
+  }
+});
+
+const readInlineText = markdown.inline.ruler.getRules('')[0];
+markdown.inline.ruler.at('text', (state, silent) => {
+  const limit = state.posMax;
+  const marker = state.src.indexOf('||', state.pos);
+  if (marker === state.pos) return false;
+  if (marker > state.pos && marker < limit) state.posMax = marker;
+  try {
+    return readInlineText(state, silent);
+  } finally {
+    state.posMax = limit;
+  }
+});
+markdown.inline.ruler.before('emphasis', 'article_spoiler', (state, silent) => {
+  if (!state.src.startsWith('||', state.pos)) return false;
+  const start = state.pos + 2;
+  const end = state.src.indexOf('||', start);
+  if (end <= start || end + 2 > state.posMax || state.src.slice(start, end).includes('\n')) return false;
+  if (!silent) state.push('article_spoiler', 'label', 0).content = state.src.slice(start, end);
+  state.pos = end + 2;
+  return true;
+});
+markdown.renderer.rules.article_spoiler = (tokens, index, options, env) => (
+  `<label class="article-inline-spoiler"><input type="checkbox" aria-label="顯示隱藏文字" /><span>${markdown.renderInline(tokens[index].content, env)}</span></label>`
+);
+markdown.core.ruler.after('replacements', 'hackmd-dashes', state => {
+  for (const block of state.tokens) {
+    for (const token of block.children || []) {
+      if (token.type === 'text') token.content = token.content.replace(/(?<!-)----(?!-)/g, '––');
+    }
+  }
+});
+
+for (const type of [...texmath.inlineRuleNames, ...texmath.blockRuleNames]) {
+  markdown.renderer.rules[type] = (tokens, index, options, env) => {
+    const token = tokens[index];
+    const displayMode = type !== 'math_inline';
+    const rendered = katex.renderToString(token.content, {displayMode, trust: false});
+    const label = type === 'math_block_eqno' ? `<span>(${escape(token.info)})</span>` : '';
+    const tag = type.startsWith('math_block') ? 'p' : 'span';
+    const math = displayMode ? `<${tag} class="article-equation">${rendered}${label}</${tag}>` : rendered;
+    return `<span data-article-math="${env.math.push(math) - 1}"></span>`;
+  };
+}
+
+function normalizeDocument(source) {
+  return source.replace(/^\uFEFF/, '').replace(/^---[ \t]*\r?\n[\s\S]*?\r?\n---[ \t]*(?:\r?\n|$)/, '');
+}
+
+function imageSource(src, original) {
+  const url = new URL(src, original);
+  if (url.hostname !== 'hackmd.io' || !/^\/_uploads\/[\w-]+\.(?:png|jpe?g|webp|gif)$/i.test(url.pathname)) {
+    return url.href;
+  }
+  const name = basename(url.pathname);
+  if (!existsSync(join(articles, 'images', name))) throw new Error(`Missing article image: ${name}`);
+  return `images/${name}`;
+}
+
+function renderArticle(markdownText, original) {
+  const env = {math: []};
+  const intermediate = markdown.render(normalizeDocument(markdownText), env);
+  const clean = sanitize(intermediate, {
+    allowedTags: [...sanitize.defaults.allowedTags, 'img', 'center', 'details', 'summary', 'label', 'input'],
+    allowedAttributes: {
+      '*': ['id', 'class'],
+      a: ['href', 'title', 'rel'],
+      img: ['src', 'alt', 'title', 'width', 'height', 'loading', 'decoding'],
+      div: ['style'],
+      span: ['style', 'data-article-math'],
+      th: ['style', 'colspan', 'rowspan'],
+      td: ['style', 'colspan', 'rowspan'],
+      ol: ['start'],
+      input: [{name: 'type', values: ['checkbox']}, 'aria-label']
+    },
+    allowedStyles: {
+      '*': {'text-align': [/^(?:left|center|right)$/]},
+      div: {padding: [/^\d+(?:px|%)$/]},
+      span: {color: [/^(?:green|#[\da-f]{3,8})$/i]}
+    },
+    allowedSchemes: ['https', 'http', 'mailto'],
+    transformTags: {
+      a(tagName, attributes) {
+        const href = attributes.href;
+        if (href && !href.startsWith('#')) attributes.href = new URL(href, original).href;
+        return {tagName, attribs: attributes};
+      },
+      img(tagName, attributes) {
+        if (attributes.src) attributes.src = imageSource(attributes.src, original);
+        return {tagName, attribs: {...attributes, loading: 'lazy', decoding: 'async'}};
+      }
+    }
+  });
+  const body = clean.replace(/<span data-article-math="(\d+)"><\/span>/g, (placeholder, index) => env.math[index] || placeholder);
+  const search = sanitize(clean, {
+    allowedTags: [],
+    allowedAttributes: {},
+    nonTextTags: ['details', 'label', 'style', 'script']
+  });
+  return {body, hasMath: env.math.length > 0, search: markdown.utils.unescapeAll(search).replace(/\s+/g, ' ').trim()};
+}
+
+function page(post, rendered) {
+  const {article, title} = post;
+  const original = article.sourceRequiresAccess
+    ? ''
+    : `\n        <a href="${escape(article.source)}" target="_blank" rel="noopener noreferrer">HackMD 原文</a>`;
+  const mathCSS = rendered.hasMath ? '\n    <link rel="stylesheet" href="katex/katex.min.css" />' : '';
+  const articleClass = article.courseTable ? 'article-body course-table' : 'article-body';
+  return `<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>${escape(title)} | Block</title>
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="article.css" />${mathCSS}
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="article-page">
+    <header class="article-header">
+      <a class="site-name" href="../index.html#HOME">Wei-Chun Chen</a>
+      <nav aria-label="文章導覽">
+        <a href="../index.html#POST">返回 POST</a>${original}
+      </nav>
+    </header>
+    <main class="article-shell">
+      <article class="${articleClass}">
+${rendered.body}
+      </article>
+    </main>
+  </body>
+</html>\n`;
+}
+
+function output(file, data) {
+  const next = Buffer.from(data);
+  if (existsSync(file) && readFileSync(file).equals(next)) return;
+  if (check) {
+    console.error(`Out of date: ${file.slice(root.length + 1)}`);
+    process.exitCode = 1;
+    return;
+  }
+  mkdirSync(dirname(file), {recursive: true});
+  writeFileSync(file, next);
+}
+
+const search = {};
+let hasMath = false;
+for (const post of collections.POST.filter(post => post.article)) {
+  const {slug, source} = post.article;
+  const markdownText = readFileSync(join(articles, '_source', `${slug}.md`), 'utf8');
+  const rendered = renderArticle(markdownText, source);
+  hasMath ||= rendered.hasMath;
+  search[post.id] = rendered.search;
+  output(join(articles, `${slug}.html`), page(post, rendered));
+}
+output(join(articles, 'search.js'), `const blockArticleSearch = ${JSON.stringify(search, null, 2)};\n`);
+
+if (hasMath) {
+  const distribution = dirname(require.resolve('katex'));
+  const vendor = join(articles, 'katex');
+  const css = readFileSync(join(distribution, 'katex.min.css'), 'utf8');
+  const modernCSS = css.replace(/,url\(fonts\/[^)]+\.(?:woff|ttf)\) format\("[^"]+"\)/g, '');
+  output(join(vendor, 'katex.min.css'), modernCSS);
+  output(join(vendor, 'LICENSE'), readFileSync(join(distribution, '..', 'LICENSE')));
+  for (const font of readdirSync(join(distribution, 'fonts')).filter(file => file.endsWith('.woff2'))) {
+    output(join(vendor, 'fonts', font), readFileSync(join(distribution, 'fonts', font)));
+  }
+}

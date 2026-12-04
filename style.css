@@ -222,7 +222,8 @@ body:has(#CONTACT.active) .site-footer { display: none; }
 .post-search button:disabled { cursor: default; opacity: .5; }
 .search-status { grid-column: 2 / -1; color: #666; font-size: 13px; }
 .search-empty { padding: 28px 0; text-align: center; color: #666; }
-.read-post { display: inline-block; font-size: 14px; margin-top: 14px; padding: 6px 0; text-decoration: underline; }
+.read-post { display: inline-block; font-size: 14px; margin-top: 14px; padding: 6px 0; text-decoration: none; }
+.read-post:hover { text-decoration: underline; }
 .share-tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 12px; margin-bottom: 16px; }
 .share-tools button { padding: 6px 10px; font-size: 12px; }
 .share-tools input { flex: 0 0 100%; min-width: 0; width: 100%; font: inherit; padding: 8px; border: 1px solid #aaa; border-radius: 4px; }

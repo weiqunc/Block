@@ -1,6 +1,6 @@
 # Block
 
-純 static 的個人網站。瀏覽與部署可直接使用既有檔案，沒有 package 依賴。更新貼文列表時用 Node.js 執行產生預覽的腳本。
+純 static 的個人網站。瀏覽與部署可直接使用已產生的 HTML。更新 Markdown 長文時才需要安裝 Node.js 的編譯工具。
 
 ## 本機預覽
 
@@ -15,7 +15,8 @@ python3 -m http.server 8761 --bind 127.0.0.1
 ## 維護內容
 
 - `index.html`：HOME、POST、SIDE_PROJECT、CONTACT 的簡介與外連，也包含產生好的靜態貼文列表。所有 page IDs 必須唯一。
-- `posts-data.js`：每篇貼文的固定 ID、媒體、列表預覽與全文。用 `preview.lines` 控制列表換行，用 `content` 控制全文段落。
+- `posts-data.js`：貼文 ID、媒體、列表預覽、圖文貼文全文與長文來源。用 `preview.lines` 控制列表換行，POST 依 `preview.date` 標示日期從新到舊排列。
+- `articles/_source/`：Markdown 長文原稿。HTML、公式字型和搜尋索引由 `npm run build` 產生。
 - `main.js`：頁面導覽、搜尋、分享與 modal。全文使用 DOM API 與 text nodes 渲染。
 - `style.css`：responsive layout、focus 樣式、modal 與搜尋介面。
 - `thumbnails/`：頁面縮圖。新增列表封面時可以放一個同檔名主體的 WebP，例如 `postK-1.jpg` 對應 `thumbnails/postK-1.webp`。
@@ -24,13 +25,15 @@ python3 -m http.server 8761 --bind 127.0.0.1
 
 新增貼文時在 `posts-data.js` 加入唯一且固定的 `id`。有 `preview` 的貼文會出現在列表，僅供直連的貼文可省略 `preview`。執行 `node scripts/build-previews.js` 更新 HTML，以 `node scripts/build-previews.js --check` 確認兩者同步。既有 `postJ`～`postC`、`spD`、`spC`、`journal-20260214` IDs 用於分享連結，請保留原值。
 
+更新 Markdown 長文時先執行 `npm ci`，再執行 `npm run build`。長文請保留在 `articles/_source/`，以上方 `posts-data.js` 的 `article.slug` 命名。 `npm run check` 可檢查靜態預覽、長文和搜尋索引是否同步。
+
 圖片先用瀏覽器選定的 WebP 尺寸，載入失敗或缺少副本時使用原始檔。影片先用輕量 MP4，失敗時依序使用既有 GitHub LFS URL 和同資料夾原檔。媒體右上角的連結會在新頁籤開啟原圖或原始影片。請保留素材原檔，新增媒體可先使用原檔，再補上輕量副本。
 
 ## 使用方式
 
 POST 與 SIDE_PROJECT 可用完整內文、日期、地點搜尋；使用 Unicode NFKC normalization 與大小寫忽略，多個關鍵字以空白分隔，需全部符合。清除搜尋恢復全部列表。搜尋只改變列表顯示，不更動原文。
 
-點擊預覽圖或「閱讀全文」開啟 modal。分享連結格式為 `#POST/postJ/2` 或 `#SIDE_PROJECT/spD/1`，最後一段是從 1 開始的圖片編號；連結可直接開啟該篇與圖片。「複製連結」遇到 clipboard 被拒絕時會提供已選取的文字欄位，讓使用者手動複製。
+點擊預覽圖或「閱讀全文」可開啟圖文 modal 或專屬 Markdown 長文頁。圖文分享連結格式為 `#POST/postJ/2` 或 `#SIDE_PROJECT/spD/1`，最後一段是從 1 開始的圖片編號。長文可直接分享 `articles/` 下的頁面網址。「複製連結」遇到 clipboard 被拒絕時會提供已選取的文字欄位，讓使用者手動複製。
 
 開啟 modal 建立一個 history 項目；切換圖片或貼文更新同一個項目。返回關閉 modal，前進重開。從外部直接開啟分享連結後關閉 modal 會留在對應列表。
 

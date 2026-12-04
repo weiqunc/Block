@@ -1,6 +1,83 @@
 const blockCollections = {
   POST: [
     {
+      id: "article-future",
+      title: "我所看見的未來",
+      article: {
+        slug: "the-future-i-see",
+        source: "https://hackmd.io/@Wei493/ryCwbqhozx"
+      },
+      preview: {
+        cover: "photo/OpenAI.png.webp",
+        width: 420,
+        height: 560,
+        date: "2026年10月14日",
+        lines: [
+          "我所看見的未來",
+          "",
+          "舊時代的矛盾還沒解決，新世界的衝擊卻已經到來。"
+        ]
+      }
+    },
+    {
+      id: "article-2026-spring",
+      title: "2026 Spring 修課心得",
+      article: {
+        slug: "2026-spring",
+        source: "https://hackmd.io/@Wei493/HkYSCf3Gzl",
+        courseTable: true
+      },
+      preview: {
+        cover: "photo/20260705.jpg",
+        thumbnail: "thumbnails/photo-20260705.webp",
+        width: 420,
+        height: 560,
+        date: "2026年7月5日",
+        lines: ["2026 Spring 修課心得"]
+      }
+    },
+    {
+      id: "article-2026-changyou",
+      title: "2026 彰友返服",
+      article: {
+        slug: "2026-changyou",
+        source: "https://hackmd.io/@Wei493/rJ9jVssLZg"
+      },
+      preview: {
+        cover: "photo/20260131.jpg",
+        thumbnail: "thumbnails/photo-20260131.webp",
+        width: 560,
+        height: 373,
+        date: "2026年1月31日",
+        lines: [
+          "2026 彰友返服",
+          "",
+          "想不到也是參加大學生營隊了。還沒想好要怎麼寫這個，但總覺得需要寫一下。"
+        ]
+      }
+    },
+    {
+      id: "article-2025-fall",
+      title: "2025 Fall 修課心得",
+      article: {
+        slug: "2025-fall",
+        source: "https://hackmd.io/@Wei493/BymJ2z2Vbe",
+        courseTable: true
+      },
+      preview: {
+        cover: "photo/20260109.jpg",
+        thumbnail: "thumbnails/photo-20260109.webp",
+        width: 560,
+        height: 420,
+        date: "2026年1月9日",
+        lines: [
+          "2025 Fall 修課心得",
+          "",
+          "第一次寫修課心得，好刺激。"
+        ]
+      }
+    },
+    {
       id: "postJ",
       preview: {
         cover: "postJ-1.jpg",
@@ -701,5 +778,12 @@ I will be back.`,
     }
   ]
 };
+
+function postDate(post) {
+  const date = post.preview?.date?.match(/^(\d{4})年(\d{1,2})月(\d{1,2})日$/);
+  return date ? Number(date[1]) * 10000 + Number(date[2]) * 100 + Number(date[3]) : 0;
+}
+
+blockCollections.POST.sort((first, second) => postDate(second) - postDate(first));
 
 if (typeof module === 'object') module.exports = blockCollections;

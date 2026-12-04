@@ -9,8 +9,9 @@ document.addEventListener("DOMContentLoaded", function () {
   const closeBtn = document.querySelector(".modal .close");
 
   const pages = [...document.querySelectorAll('.page')];
-  const collections = blockCollections;
+  const collections = {...blockCollections, POST: blockCollections.POST.filter(post => !post.article)};
   const posts = collections.POST;
+  const articleSearch = typeof blockArticleSearch === 'undefined' ? {} : blockArticleSearch;
   const albumVariants = typeof blockAlbumVariants === 'undefined' ? {images: {}, videos: []} : blockAlbumVariants;
   const albumPath = 'media/album/';
   const mediaSources = new WeakMap();
@@ -206,7 +207,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   // Search uses complete text while the list keeps its short previews.
   function normalized(value) { return String(value).normalize('NFKC').toLocaleLowerCase(); }
-  for (const [pageId, data] of Object.entries(collections)) {
+  for (const [pageId, data] of Object.entries(blockCollections)) {
     const page = document.getElementById(pageId);
     const gallery = page.querySelector('.gallery');
     const form = document.createElement('form');
@@ -232,6 +233,7 @@ document.addEventListener("DOMContentLoaded", function () {
         : data[Number(img?.dataset.index)];
       if (!post) return {row, full: normalized(row.textContent)};
       img.dataset.postId = post.id;
+      if (post.article) return {row, full: normalized(`${post.title} ${row.textContent} ${articleSearch[post.id] || ''}`)};
       const full = normalized(`${post.title} ${post.content} ${post.location} ${row.textContent}`);
       const readLink = document.createElement('a');
       readLink.className = 'read-post';
@@ -251,7 +253,7 @@ document.addEventListener("DOMContentLoaded", function () {
     gallery.addEventListener('click', event => {
       const link = event.target.closest('.cover-link, .read-post');
       if (!link || !isPlainClick(event)) return;
-      const index = data.findIndex(post => post.id === link.hash.split('/')[1]);
+      const index = collections[pageId].findIndex(post => post.id === link.hash.split('/')[1]);
       if (index === -1) return;
       event.preventDefault();
       openPost(index, {trigger: link});

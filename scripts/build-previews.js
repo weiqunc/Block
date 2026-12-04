@@ -13,12 +13,20 @@ function escapeHTML(value) {
 function renderPreview(post) {
   const {cover, width, height, date, lines} = post.preview;
   const stem = basename(cover, extname(cover));
-  const thumbnail = `thumbnails/${stem}.webp`;
+  const thumbnail = post.preview.thumbnail || `thumbnails/${stem}.webp`;
   const source = existsSync(join(root, thumbnail))
     ? `\n                  <source srcset="${escapeHTML(thumbnail)}" type="image/webp" />`
     : '';
+  const articleHref = post.article && `articles/${escapeHTML(post.article.slug)}.html`;
+  const linkStart = articleHref
+    ? `<a class="cover-link" href="${articleHref}" aria-label="閱讀全文：${escapeHTML(post.title)}">\n                `
+    : '';
+  const linkEnd = articleHref ? '\n                </a>' : '';
+  const readLink = articleHref
+    ? `\n                  <a class="read-post" href="${articleHref}">閱讀全文</a>`
+    : '';
   return `              <div class="addtext">
-                <picture>${source}
+                ${linkStart}<picture>${source}
                   <img
                     width="${escapeHTML(width)}"
                     height="${escapeHTML(height)}"
@@ -29,10 +37,10 @@ function renderPreview(post) {
                     loading="lazy"
                     decoding="async"
                   />
-                </picture>
+                </picture>${linkEnd}
                 <div class="blocktext">
                   <p class="helloword">${lines.map(escapeHTML).join('<br />')}</p>
-                  <p class="date">${escapeHTML(date)}</p>
+                  <p class="date">${escapeHTML(date)}</p>${readLink}
                 </div>
               </div>\n`;
 }
