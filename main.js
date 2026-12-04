@@ -39,6 +39,7 @@ document.addEventListener("DOMContentLoaded", function () {
   let currentPostIdx = 0;
   let current = 0;
   let slides = [];
+  let slideUnit = '張';
   let returnFocus = null;
   let returnScroll = {left: 0, top: 0};
   let touchStart = null;
@@ -208,6 +209,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // Search uses complete text while the list keeps its short previews.
   function normalized(value) { return String(value).normalize('NFKC').toLocaleLowerCase(); }
   for (const [pageId, data] of Object.entries(blockCollections)) {
+    const resultUnit = pageId === 'SIDE_PROJECT' ? '項' : '篇';
     const page = document.getElementById(pageId);
     const gallery = page.querySelector('.gallery');
     const form = document.createElement('form');
@@ -268,7 +270,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const terms = normalized(input.value).trim().split(/\s+/).filter(Boolean);
       let visible = 0;
       entries.forEach(({row, full}) => { row.hidden = !terms.every(term => full.includes(term)); if (!row.hidden) visible++; });
-      status.textContent = `顯示 ${visible} / ${entries.length} 篇`;
+      status.textContent = `顯示 ${visible} / ${entries.length} ${resultUnit}`;
       empty.hidden = visible > 0;
       clear.disabled = !input.value;
     };
@@ -421,7 +423,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }
     updateArrows(prevSlideBtn, nextSlideBtn, current === 0, current >= slides.length - 1);
-    slideCount.textContent = slides.length ? `${current + 1} / ${slides.length} 張` : '沒有圖片';
+    slideCount.textContent = slides.length ? `${current + 1} / ${slides.length} ${slideUnit}` : '沒有圖片';
     updateMediaStatus();
     const following = slides[current + 1];
     if (following?.tagName === 'IMG' && !following.hasAttribute('src') && !navigator.connection?.saveData) {
@@ -469,8 +471,10 @@ document.addEventListener("DOMContentLoaded", function () {
     renderPostText(modalContent, post.content);
     locationContainer.textContent = post.location || '';
     const dots = document.createDocumentFragment();
+    const isVideo = post.photos.map(src => /\.(mp4|mov|webm|avi)(?:[?#]|$)/i.test(src));
+    slideUnit = isVideo.includes(true) && isVideo.includes(false) ? '項' : '張';
     slides = post.photos.map((src, i) => {
-      const video = /\.(mp4|mov|webm|avi)(?:[?#]|$)/i.test(src);
+      const video = isVideo[i];
       const media = document.createElement(video ? 'video' : 'img');
       media.className = 'slide';
       const state = {original: src, sources: sourcesFor(src, video), index: 0};
@@ -508,7 +512,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const dot = document.createElement('button');
       dot.type = 'button';
       dot.className = 'indicator-dot';
-      dot.setAttribute('aria-label', `第 ${i + 1} 張`);
+      dot.setAttribute('aria-label', `第 ${i + 1} ${slideUnit}`);
       dot.addEventListener('click', () => changeSlide(i));
       dots.append(dot);
       return media;

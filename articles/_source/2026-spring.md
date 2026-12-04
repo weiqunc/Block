@@ -64,7 +64,7 @@ $$
 不過我們程式的部分我覺得做的很好，所以沒啥大問題。上台報告時，教授好像會視你到底有沒有去閱讀並理解過論文提問，有些組別就被砲蠻兇的。至於我們就完全沒被問問題，安穩度過這學期。
 
 
-Refrence : [1] Pan, C. T., & Plemmons, R. J. (1990). Least squares modifications with inverse
+Reference : [1] Pan, C. T., & Plemmons, R. J. (1990). Least squares modifications with inverse
 factorizations: parallel implications. In Advances in Parallel Computing (Vol. 1, pp. 109-
 127). North-Holland.
 
@@ -111,7 +111,7 @@ Grade **`A+`**
 
 上半學期：
 
-高維度的微分、IFT、Constant Rank Thoerem、Morse Lemma、Lagrange multipliers。
+高維度的微分、IFT、Constant Rank Theorem、Morse Lemma、Lagrange multipliers。
 
 
 
@@ -181,7 +181,7 @@ Grade **`A`**
 
 唉。
 
-不想說這門課。我本來對密碼學還是很有興趣的，現在都還記得EBC、CBC、OFB、CFB、CTR、GCM。（in rhythm）期中前一切順利。原本還想來實做看看AES什麼什麼的，現在他期末這樣炸我。必須誠實的說，我期末沒有準備這麼認真，但在錯並不在我。他在cool上list一個考試範圍，然後不照那個考試範圍出題。原本考到8次小考滿分後算出期末只要78就A+，現在要玩這齣。
+不想說這門課。我本來對密碼學還是很有興趣的，現在都還記得ECB、CBC、OFB、CFB、CTR、GCM。（in rhythm）期中前一切順利。原本還想來實做看看AES什麼什麼的，現在他期末這樣炸我。必須誠實的說，我期末沒有準備這麼認真，但在錯並不在我。他在cool上list一個考試範圍，然後不照那個考試範圍出題。原本考到8次小考滿分後算出期末只要78就A+，現在要玩這齣。
 
 很煩，但算了吧。懶得計較，而且也沒人想看在這裡大發牢騷。
 
