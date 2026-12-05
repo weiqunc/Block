@@ -219,7 +219,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const input = document.createElement('input');
     input.type = 'search';
     input.id = `${pageId}-search`;
-    input.placeholder = '搜尋文字、日期或地點';
+    input.placeholder = pageId === 'SIDE_PROJECT' ? '搜尋作品' : '搜尋文字、日期或地點';
     label.htmlFor = input.id;
     label.textContent = pageId === 'POST' ? '搜尋貼文' : '搜尋 Side Projects';
     const clear = document.createElement('button');
@@ -227,7 +227,9 @@ document.addEventListener("DOMContentLoaded", function () {
     const status = document.createElement('p');
     status.className = 'search-status'; status.setAttribute('role', 'status');
     const empty = document.createElement('p');
-    empty.className = 'search-empty'; empty.textContent = '沒有符合的貼文。試著換一個關鍵字。'; empty.hidden = true;
+    empty.className = 'search-empty';
+    empty.textContent = pageId === 'SIDE_PROJECT' ? '沒有符合的作品。試著換一個關鍵字。' : '沒有符合的貼文。試著換一個關鍵字。';
+    empty.hidden = true;
     const entries = [...gallery.querySelectorAll('.addtext')].map(row => {
       const img = row.querySelector('.cover-img');
       const post = img?.dataset.postId
@@ -237,6 +239,7 @@ document.addEventListener("DOMContentLoaded", function () {
       img.dataset.postId = post.id;
       if (post.article) return {row, post, full: normalized(`${post.title} ${row.textContent} ${articleSearch[post.id] || ''}`)};
       const full = normalized(`${post.title} ${post.content} ${post.location} ${row.textContent}`);
+      if (row.querySelector('.cover-link')) return {row, post, full};
       const readLink = document.createElement('a');
       readLink.className = 'read-post';
       readLink.href = `#${pageId}/${post.id}/1`;
@@ -253,12 +256,14 @@ document.addEventListener("DOMContentLoaded", function () {
       return {row, post, full};
     });
     gallery.addEventListener('click', event => {
-      const link = event.target.closest('.cover-link, .read-post, .post-archive-title-link');
+      const link = event.target.closest('.cover-link, .read-post, .post-archive-title-link, .project-detail');
       if (!link || !isPlainClick(event)) return;
-      const index = collections[pageId].findIndex(post => post.id === link.hash.split('/')[1]);
+      const [targetPage, postId, slide] = link.hash.slice(1).split('/');
+      if (targetPage !== pageId) return;
+      const index = collections[pageId].findIndex(post => post.id === postId);
       if (index === -1) return;
       event.preventDefault();
-      openPost(index, {trigger: link});
+      openPost(index, {trigger: link, slideIndex: (Number(slide) || 1) - 1});
     });
     gallery.addEventListener('keydown', event => {
       const link = event.target.closest('.cover-link');
