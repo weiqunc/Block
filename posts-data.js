@@ -70,11 +70,7 @@ const blockCollections = {
         width: 560,
         height: 420,
         date: "2026年1月9日",
-        lines: [
-          "2025 Fall 修課心得",
-          "",
-          "第一次寫修課心得，好刺激。"
-        ]
+        lines: ["2025 Fall 修課心得", "", "第一次寫修課心得，好刺激。"]
       }
     },
     {
@@ -211,11 +207,7 @@ Verse 還同時支援手機和電腦螢幕（終於）。當然如果你用下�
 
 連結在這裡：https://weiqunc.github.io/Block/
       `,
-      photos: [
-        "postI-1.jpg",
-        "postI-2.jpg",
-        "postI-3.jpg"
-      ],
+      photos: ["postI-1.jpg", "postI-2.jpg", "postI-3.jpg"],
       size: "large",
       location: "臺灣"
     },
@@ -718,12 +710,7 @@ I will be back.`,
         width: 560,
         height: 422,
         date: "work in progress",
-        lines: [
-          " “Verse”",
-          " ",
-          "一個紀錄音樂的平台",
-          " "
-        ]
+        lines: [" “Verse”", " ", "一個紀錄音樂的平台", " "]
       },
       title: "",
       content: `Verse
@@ -761,18 +748,21 @@ I will be back.`,
 
 這是一個用 Google sheet 寫的德州撲克，
 
-對，沒錯，就是那個 Google sheet，
+對，沒錯，就是那個 Google sheet。座位、籌碼、下注和公牌都放在同一個畫面上，每做一個動作，就能直接看到牌桌上的數字怎麼變。
 
-回想起來還真是說來話長。
+回想起來還真是說來話長。這個project大概是去年8月創的，前前後後弄了幾個禮拜吧，最後擱置到現在。本來就只是想做一個德州撲克遊戲。
 
-本來就只是想做一個德州撲克遊戲，沒想到竟然做了這麼久。
+先簡單說一下功能吧，開局前先選人數、盲注和每人的起始籌碼，再在左下角輸入 refresh。牌桌會顯示輪到誰，玩家可以跟注、過牌、加注或棄牌。要加注的話，就在 Bet / Raise to 填這一輪想加到的總額。程式會依序翻出公牌，到了 Showdown 就比牌，把籌碼分給贏家。一手打完，可以帶著現在的籌碼繼續玩，也可以用 restart 讓大家重新從同樣的籌碼開始。
 
-不過因為功能還稱不上是可玩，所以先不放上連結了。
+第一版是我自己寫加那時候很笨的AI寫的。應該是我負責設計規則，他負責實現成程式碼。當時應該是我先把試算表排成一張牌桌，再用 Google Apps Script 接起洗牌、發牌和輪流下注。很多規則平常一句話就能講完，寫成程式卻要交代得很細。像是 Small Blind 已經下了 50，跟到 100 時只要再補 50。有人 All-in 還有side pot 的問題。那時候可能做得很挫折就放棄了。
+
+後來我讓 GPT Sol 6.2 幫我檢查和改寫這些地方。我們把每個座位這輪下了多少、整手投了多少分開記，結算時再依各人的投入算出 Main Pot 和 Side Pot。我也拿能手算的牌例去核對結果。
+
+雖然功能還稱不上是可玩，但是應該是稍微能用了，這裡就放上可以檢視的連結吧，應該是可以下載 sheet。
+https://docs.google.com/spreadsheets/d/1vMAER0Qp_qiSdrnTLjNyjtf45_RqryAEWeu_2otTIGY/edit。
+
       `,
-      photos: [
-        "spC-1.jpg",
-        "spC-2.jpg"
-      ],
+      photos: ["spC-1.jpg", "spC-2.jpg"],
       size: "large",
       location: "臺灣"
     }
@@ -781,9 +771,13 @@ I will be back.`,
 
 function postDate(post) {
   const date = post.preview?.date?.match(/^(\d{4})年(\d{1,2})月(\d{1,2})日$/);
-  return date ? Number(date[1]) * 10000 + Number(date[2]) * 100 + Number(date[3]) : 0;
+  return date
+    ? Number(date[1]) * 10000 + Number(date[2]) * 100 + Number(date[3])
+    : 0;
 }
 
-blockCollections.POST.sort((first, second) => postDate(second) - postDate(first));
+blockCollections.POST.sort(
+  (first, second) => postDate(second) - postDate(first)
+);
 
-if (typeof module === 'object') module.exports = blockCollections;
+if (typeof module === "object") module.exports = blockCollections;
