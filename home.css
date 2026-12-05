@@ -121,7 +121,7 @@
   .home-intro { grid-template-columns: minmax(0, 1fr) minmax(88px, 32%); gap: 16px 14px; padding-block: 16px 30px; }
   .home-heading { align-self: center; }
   .home-heading h1 { font-size: clamp(2.3rem, 9.8vw, 3.4rem); }
-  .home-byline { margin-top: 8px; font-size: clamp(.82rem, 3.7vw, 1rem); }
+  .home-byline { gap: 3px .45em; margin-top: 8px; font-size: clamp(.75rem, 3.48vw, 1rem); }
   .home-portrait { grid-area: 1 / 2; }
   .home-portrait img { max-height: 192px; object-fit: cover; }
   .home-details { grid-column: 1 / -1; }
