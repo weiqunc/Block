@@ -1,0 +1,112 @@
+.home-frame {
+  width: min(100%, var(--content-width));
+  margin-inline: auto;
+  color: #262626;
+}
+
+.home-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(190px, 24vw, 244px);
+  gap: 18px clamp(32px, 8vw, 108px);
+  padding-block: clamp(30px, 5vw, 64px) clamp(36px, 6vw, 64px);
+}
+
+.home-heading { align-self: end; }
+.home-heading h1 {
+  font-family: 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  font-size: clamp(3rem, 7.5vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -.05em;
+}
+
+.home-location { margin-top: 12px; color: #565656; font: 1.1rem/1.4 Georgia, serif; }
+.home-portrait { grid-area: 1 / 2 / span 2; align-self: end; display: block; }
+.home-portrait img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.home-details { min-width: 0; }
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+}
+
+.home-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  font-size: .875rem;
+  font-weight: 650;
+  text-underline-offset: 4px;
+}
+
+.home-primary-link { padding-inline: 14px; border-radius: 5px; background: #262626; color: #fff; }
+.home-primary-link:hover { background: #424242; text-decoration: none; }
+.home-contact { margin-top: 22px; color: #565656; font-size: .8125rem; line-height: 1.7; }
+.home-contact-links { display: flex; flex-wrap: wrap; gap: 3px 16px; list-style: none; margin-top: 5px; overflow-wrap: anywhere; }
+.home-contact-links a { color: #262626; text-underline-offset: 3px; }
+
+.home-reading { padding-top: 18px; border-top: 1px solid #bdbdb9; }
+.home-reading h2 { font-size: clamp(1.25rem, 3vw, 1.6rem); line-height: 1.35; }
+
+.home-reading-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 44px);
+  margin-top: 20px;
+  align-items: start;
+}
+
+.home-story a { display: block; border-radius: 4px; }
+.home-story a:hover { text-decoration: none; }
+.home-story a:hover h3 { color: #3f5949; }
+.home-story-image { display: block; overflow: hidden; border-radius: 4px; }
+.home-story-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.home-story-featured .home-story-image {
+  display: grid;
+  place-items: center;
+  height: clamp(145px, 20vw, 208px);
+  border: 1px solid #e8e7e3;
+  background: #f5f4f1;
+}
+
+.home-story-featured .home-story-image img {
+  width: min(62%, 225px);
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.home-story-copy { min-width: 0; }
+.home-story-featured .home-story-copy { padding-top: 13px; }
+.home-story time { display: block; color: #5d5d5d; font-size: .75rem; line-height: 1.5; }
+.home-story h3 { margin-top: 4px; font-size: clamp(1rem, 2.2vw, 1.23rem); line-height: 1.3; }
+.home-story-featured h3 { font-size: clamp(1.4rem, 3vw, 2rem); }
+.home-story p { margin-top: 5px; color: #444; font-size: .875rem; line-height: 1.55; }
+.home-story-url { display: block; margin-top: 6px; color: #5d5d5d; font-size: .75rem; line-height: 1.4; overflow-wrap: anywhere; }
+
+.home-story-list .home-story + .home-story { margin-top: 12px; padding-top: 12px; border-top: 1px solid #e0e0dd; }
+.home-story-list a {
+  display: grid;
+  grid-template-columns: clamp(82px, 10vw, 116px) minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+}
+.home-story-list .home-story-image { aspect-ratio: 4 / 3; }
+
+@media (max-width: 680px) {
+  .home-intro { grid-template-columns: minmax(0, 1fr) minmax(88px, 32%); gap: 16px 14px; padding-block: 16px 30px; }
+  .home-heading { align-self: center; }
+  .home-heading h1 { font-size: clamp(2.3rem, 9.8vw, 3.4rem); }
+  .home-location { margin-top: 8px; font-size: clamp(.75rem, 3.48vw, 1rem); }
+  .home-portrait { grid-area: 1 / 2; }
+  .home-portrait img { max-height: 192px; object-fit: cover; }
+  .home-details { grid-column: 1 / -1; }
+  .home-contact { margin-top: 16px; }
+  .home-reading-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 14px; }
+  .home-story-list { padding-top: 16px; border-top: 1px solid #e0e0dd; }
+}
