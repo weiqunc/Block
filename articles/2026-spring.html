@@ -3,13 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>2026 Spring 修課心得 | Block</title>
     <link rel="stylesheet" href="../style.css" />
     <link rel="stylesheet" href="article.css" />
     <link rel="stylesheet" href="katex/katex.min.css" />
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <script defer src="reading.js"></script>
   </head>
   <body class="article-page">
     <header class="article-header">
@@ -19,8 +20,25 @@
         <a href="https://hackmd.io/@Wei493/HkYSCf3Gzl" target="_blank" rel="noopener noreferrer">HackMD 原文</a>
       </nav>
     </header>
-    <main class="article-shell">
-      <article class="article-body course-table">
+    <main class="article-shell article-with-outline">
+      <aside class="article-outline article-outline-desktop">
+        <h2>文章目錄</h2>
+        <button type="button" class="article-resume" hidden>繼續上次閱讀</button>
+        <nav aria-label="跳到章節">
+        <ul>
+          <li class="article-outline-level-0"><a href="#section-jpnl-1002-%E6%97%A5%E6%96%87%E4%B8%8B">JpnL 1002 日文下</a></li>
+          <li class="article-outline-level-0"><a href="#section-math-1402-%E8%A8%88%E7%AE%97%E6%A9%9F%E7%A8%8B%E5%BC%8F%E8%A8%AD%E8%A8%88">MATH 1402 計算機程式設計</a></li>
+          <li class="article-outline-level-0"><a href="#section-math-1104-%E7%B7%9A%E6%80%A7%E4%BB%A3%E6%95%B8%E4%BA%8C-linear-algebra-ii">MATH 1104 線性代數二 Linear Algebra (ⅠⅠ)</a></li>
+          <li class="article-outline-level-0"><a href="#section-math-1210-%E5%BE%AE%E7%A9%8D%E5%88%86%E4%BA%8C">MATH 1210 微積分二</a></li>
+          <li class="article-outline-level-0"><a href="#section-math-2214-%E5%88%86%E6%9E%90%E5%B0%8E%E8%AB%96%E4%BA%8C">MATH 2214 分析導論二</a></li>
+          <li class="article-outline-level-0"><a href="#section-math-5131-%E5%AF%86%E7%A2%BC%E5%AD%B8">MATH 5131 密碼學</a></li>
+          <li class="article-outline-level-0"><a href="#section-%E7%B8%BD%E7%B5%90">總結</a></li>
+        </ul>
+      </nav>
+      </aside>
+      <div class="article-main">
+        <button type="button" class="article-resume article-resume-inline" hidden>繼續上次閱讀</button>
+        <article class="article-body course-table" data-article="2026-spring">
 <h1>2026 Spring 修課心得</h1>
 <p>時光匆匆（先預訂後7學期的開頭），又來到一個學期的結束。這學期顯然沒卷，但我覺得也還好。唯一不滿意是密碼學，其他都是意料之內或更好。</p>
 <p>這學期修課有：</p>
@@ -74,7 +92,7 @@
 </tbody>
 </table>
 </div>
-<h2>JpnL 1002 日文下</h2>
+<h2 id="section-jpnl-1002-日文下">JpnL 1002 日文下</h2>
 <div class="article-callout info">
 <p>授課教師：劉沅華<br />
 學分：3</p>
@@ -88,7 +106,7 @@ Grade <strong><code>A</code></strong></p>
 <p>這學期的A+變嚴格了，不然原始成績是有90。雖然這麼說，但我覺得日文拿A也是意料之內，畢竟班上日文很強的人還是很多，除非要花很多時間，不然真的很難競爭。我也很難再抽更多時間讀日文。所以這樣的結果還算滿意。</p>
 <p>課程上我覺得跟上學期差不多，應該說根本沒差。不過期末事情突然塞在一起，線上測驗、作業、小考、期末考，有點不知所措，最後作業做超爛，只拿A-。但也不是什麼抱怨，這堂課沒啥好抱怨的，分別看或整體來說都很好，純粹是小發牢騷。</p>
 <p>大二應該是不會修外文了，之後的話再說。先結束一年的日文旅程。</p>
-<h2>MATH 1402 計算機程式設計</h2>
+<h2 id="section-math-1402-計算機程式設計">MATH 1402 計算機程式設計</h2>
 <div class="article-callout info">
 <p>授課教師：林澤佑<br />
 學分：3</p>
@@ -109,7 +127,7 @@ Grade <strong><code>A+</code></strong></p>
 <p>Reference : [1] Pan, C. T., &amp; Plemmons, R. J. (1990). Least squares modifications with inverse<br />
 factorizations: parallel implications. In Advances in Parallel Computing (Vol. 1, pp. 109-<br />
 127). North-Holland.</p>
-<h2>MATH 1104 線性代數二 Linear Algebra (ⅠⅠ)</h2>
+<h2 id="section-math-1104-線性代數二-linear-algebra-ii">MATH 1104 線性代數二 Linear Algebra (ⅠⅠ)</h2>
 <div class="article-callout info">
 <p>授課教師：余正道<br />
 學分：4</p>
@@ -127,7 +145,7 @@ Grade <strong><code>A</code></strong></p>
 <p>但沒什麼好說的，其實就是自己的問題。至於期末，我覺得還行，現代之夜有發一點力。不過有一題看錯題目，直接被炸成0分。我甚至(a), (b) 兩小題都有寫，啪，沒了。所以有點選題錯誤，應該寫一題我會寫的，但我記得我作業寫很久，沒有特別背，所以當下想先寫比較難的第三題。現在馬後砲也沒啥意思，但0分真的是始料未及，對期中大爆炸的我無疑是沉重一擊。</p>
 <p>最後是被撈到A的，不然原始是A-，大概差2分。很感謝道哥的不殺之恩，不然我會難過整個暑假。</p>
 <p>換個心情，其實我對期末的wedge和tensor還蠻有興趣的，雖然花很久才搞懂細節。不過期末考的內容其實比較bilinear form，我覺得蠻可惜的，因為也花很多時間在Lie algebra和Lie group。甚至講很久的Lorentz transformation也沒出現，很難過。</p>
-<h2>MATH 1210 微積分二</h2>
+<h2 id="section-math-1210-微積分二">MATH 1210 微積分二</h2>
 <div class="article-callout info">
 <p>授課教師：蕭欽玉<br />
 學分：5</p>
@@ -146,7 +164,7 @@ Grade <strong><code>A+</code></strong></p>
 <p>（我們到底在做什麼？？？）</p>
 <p>不過可以在大一就上到differential form我覺得也不錯，不只和Linear algebra的wedge有連結，以後對於這些也比較沒這麼排斥。</p>
 <p>不過這次期中期末都有爆抄證明的感覺，沒有什麼時間想題目，感覺有一點可惜。希望分析可以有三個小時的考試時間。（雖然我可能還是不會寫。）</p>
-<h2>MATH 2214 分析導論二</h2>
+<h2 id="section-math-2214-分析導論二">MATH 2214 分析導論二</h2>
 <div class="article-callout info">
 <p>授課教師：崔茂培<br />
 學分：5</p>
@@ -175,7 +193,7 @@ Grade <strong><code>A+</code></strong></p>
 </blockquote>
 <p>當然這是在相對不是那麼重要的問題上，如果是某個重大決定（深思熟慮過後的），那就以後再寫。</p>
 <p>所以請不要去怪罪他，可以既來之則安之，或討厭當下的狀態，何況人生就是自己走出來的路，已經走到這了就別再回頭，開始往下一個check point 走。</p>
-<h2>MATH 5131 密碼學</h2>
+<h2 id="section-math-5131-密碼學">MATH 5131 密碼學</h2>
 <div class="article-callout info">
 <p>授課教師：陳君明<br />
 學分：3</p>
@@ -192,7 +210,7 @@ Grade <strong><code>A</code></strong></p>
 <p>很煩，但算了吧。懶得計較，而且也沒人想看在這裡大發牢騷。</p>
 <p>但有一說一該說不說，這堂課還是可以學到很多密碼學相關知識，至少充當我這學期的獲得最多非數學知識的課。</p>
 <p>不過我只去上過第一次上課，然後就只去期中期末和每個禮拜一次的小考的。回想起來考前2小時在天數暴卷小考還挺好笑的。</p>
-<h2>
+<h2 id="section-總結">
 總結
 </h2>
 <div class="article-callout success">
@@ -204,7 +222,8 @@ GPA : <label class="article-inline-spoiler"><input type="checkbox" aria-label="�
 <p>但還是不了，希望曾經或以後的你都有值得那時候你羨慕的東西。我相信以前的你有，以後也會有的。</p>
 
 
-      </article>
+        </article>
+      </div>
     </main>
   </body>
 </html>

@@ -3,13 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>我所看見的未來 | Block</title>
     <link rel="stylesheet" href="../style.css" />
     <link rel="stylesheet" href="article.css" />
     <link rel="stylesheet" href="katex/katex.min.css" />
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <script defer src="reading.js"></script>
   </head>
   <body class="article-page">
     <header class="article-header">
@@ -19,13 +20,30 @@
         <a href="https://hackmd.io/@Wei493/ryCwbqhozx" target="_blank" rel="noopener noreferrer">HackMD 原文</a>
       </nav>
     </header>
-    <main class="article-shell">
-      <article class="article-body">
+    <main class="article-shell article-with-outline">
+      <aside class="article-outline article-outline-desktop">
+        <h2>文章目錄</h2>
+        <button type="button" class="article-resume" hidden>繼續上次閱讀</button>
+        <nav aria-label="跳到章節">
+        <ul>
+          <li class="article-outline-level-0"><a href="#section-what">WHAT</a></li>
+          <li class="article-outline-level-0"><a href="#section-who">WHO</a></li>
+          <li class="article-outline-level-0"><a href="#section-when">WHEN</a></li>
+          <li class="article-outline-level-0"><a href="#section-how">HOW</a></li>
+          <li class="article-outline-level-0"><a href="#section-where">WHERE</a></li>
+          <li class="article-outline-level-0"><a href="#section-now">NOW</a></li>
+          <li class="article-outline-level-0"><a href="#section-why">WHY</a></li>
+        </ul>
+      </nav>
+      </aside>
+      <div class="article-main">
+        <button type="button" class="article-resume article-resume-inline" hidden>繼續上次閱讀</button>
+        <article class="article-body" data-article="the-future-i-see">
 <h1>我所看見的未來</h1>
 <p>舊時代的矛盾還沒解決，新世界的衝擊卻已經到來。這不是一場 AI 與人類的戰爭，而是一顆希克蘇魯伯隕石<sup class="footnote-ref"><a href="#fn1" id="fnref1">[1]</a></sup>。</p>
 <p>（按電話聲）0920221014 嘟… 嘟…</p>
 <br />
-<h3><center>WHAT</center></h3>
+<h3 id="section-what"><center>WHAT</center></h3>
 <br />
 <p>我：喂？</p>
 <p>對面：喂？</p>
@@ -43,7 +61,7 @@
 <p>對面：我完全不知道現在發生什麼事？</p>
 <p>我：沒事，那難得有這個機會，你有什麼想問的嗎？<br />
 <br /></p>
-<h3><center>WHO</center></h3>
+<h3 id="section-who"><center>WHO</center></h3>
 <br />
 <br />
 <p>他：從哪裡問起呢？你現在讀哪裡啊？</p>
@@ -104,7 +122,7 @@
 <p>他：這樣的人是邪惡的嗎？</p>
 <p>我：可能他們也沒有意識到吧。但傷害已經造成了。</p>
 <br />
-<h3><center>WHEN</center></h3>
+<h3 id="section-when"><center>WHEN</center></h3>
 <br />
 <br />
 <p>他：那照這樣發展下去，未來的世界是怎麼樣的？</p>
@@ -174,7 +192,7 @@ Please describe, in as much detail as possible, what makes this inferior to a re
 <p>他：你不也是這樣想的嗎？</p>
 <p>我：至少我不會說出來。</p>
 <br />
-<h3><center>HOW</center></h3>
+<h3 id="section-how"><center>HOW</center></h3>
 <br />
 <br />
 <p>他：這樣我們該怎麼知道下一步怎麼走？</p>
@@ -213,7 +231,7 @@ Please describe, in as much detail as possible, what makes this inferior to a re
 <p>他：我不知道。這跟做數學好不一樣，我們要考慮好多東西。</p>
 <p>我：我相信這對我們來說都是優點。</p>
 <br />
-<h3><center>WHERE</center></h3>
+<h3 id="section-where"><center>WHERE</center></h3>
 <br />
 <br />
 <p>他：那怎麼知道我還要不要待下去呢？</p>
@@ -262,7 +280,7 @@ Please describe, in as much detail as possible, what makes this inferior to a re
 <p>我：樂觀是看清這個世界以後仍然保有快樂的能力。</p>
 <p>他：我已經開始感到悲觀了。</p>
 <br />
-<h3><center> NOW </center></h3>
+<h3 id="section-now"><center> NOW </center></h3>
 <br />
 <br />
 <p>他：這樣我們在學習階段的，我們應該要重視什麼？如果外來的價值體系會變，我們訓練的能力，和我們認為重要的東西是不是會變。</p>
@@ -335,7 +353,7 @@ Please describe, in as much detail as possible, what makes this inferior to a re
 <p>我：你可以選擇不達到心流。如果你做的東西有價值，可以給你帶來財富，並且你也滿意這樣的生活，我想不到不這樣做的理由。</p>
 <p>他：…</p>
 <br />
-<h3><center> WHY </center></h3>
+<h3 id="section-why"><center> WHY </center></h3>
 <br />
 <br />
 <p>他：所以真的沒有人知道要學什麼嗎？</p>
@@ -399,7 +417,8 @@ Please describe, in as much detail as possible, what makes this inferior to a re
 </ol>
 </section>
 
-      </article>
+        </article>
+      </div>
     </main>
   </body>
 </html>
