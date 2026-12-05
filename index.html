@@ -10,6 +10,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Block</title>
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="post-archive.css" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#313131" />
     <meta
@@ -341,6 +342,14 @@
           </section>
           <section class="river"></section>
           <section class="intro">
+            <div class="post-archive-heading" hidden>
+              <h1 class="post-archive-title">POST</h1>
+              <div class="post-view-switch" role="group" aria-label="貼文瀏覽方式">
+                <button type="button" data-archive-view="timeline" aria-pressed="true">時間軸</button>
+                <button type="button" data-archive-view="photos" aria-pressed="false">照片牆</button>
+                <button type="button" data-archive-view="list" aria-pressed="false">原本列表</button>
+              </div>
+            </div>
             <div class="gallery" data-gallery="home-gallery">
               <!-- BEGIN POST previews -->
               <div class="addtext">
@@ -862,6 +871,7 @@
     <script defer src="posts-data.js"></script>
     <script defer src="articles/search.js"></script>
     <script defer src="media/album/variants.js"></script>
+    <script defer src="post-archive.js"></script>
     <script defer src="main.js"></script>
   </body>
 </html>

@@ -1,0 +1,237 @@
+#POST[data-archive-view] {
+  --archive-ink: #262a26;
+  --archive-accent: #3f5949;
+  --archive-line: #dfe2dc;
+  --archive-wash: #eff2ed;
+}
+#POST:is([data-archive-view="timeline"], [data-archive-view="photos"]) {
+  padding-top: calc(var(--header-height) + clamp(28px, 7vw, 78px));
+}
+#POST:is([data-archive-view="timeline"], [data-archive-view="photos"]) section.title,
+#POST:is([data-archive-view="timeline"], [data-archive-view="photos"]) section.river,
+#POST[data-archive-view="list"] .post-archive-title {
+  display: none;
+}
+
+.post-archive-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  padding-bottom: 18px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--archive-line);
+}
+#POST[data-archive-view="list"] .post-archive-heading {
+  justify-content: end;
+  border: 0;
+  padding: 0;
+  margin-bottom: 16px;
+}
+.post-archive-title {
+  font-size: clamp(38px, 7vw, 68px);
+  font-weight: 700;
+  line-height: .94;
+  letter-spacing: -.06em;
+  color: var(--archive-ink);
+}
+.post-view-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--archive-line);
+  border-radius: 8px;
+  background: #f8f9f6;
+}
+.post-view-switch button {
+  border: 0;
+  padding: 7px 14px;
+  min-height: 34px;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--archive-ink);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.post-view-switch button:hover { background: var(--archive-wash); }
+.post-view-switch button[aria-pressed="true"] {
+  color: #fff;
+  background: var(--archive-accent);
+}
+#POST[data-archive-view] .post-search {
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+}
+#POST[data-archive-view] .post-search select {
+  min-width: 0;
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1px solid #aaa;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--archive-ink);
+  font: inherit;
+  font-size: 16px;
+}
+
+#POST[data-archive-view="list"] :is(.post-year-group, .post-year-items) { display: contents; }
+#POST[data-archive-view="list"] :is(.post-year-heading, .post-archive-card-title, .post-archive-excerpt),
+#POST[data-archive-view]:not([data-archive-view="timeline"]) .post-archive-extra-photo {
+  display: none;
+}
+#POST:is([data-archive-view="timeline"], [data-archive-view="photos"]) .gallery {
+  gap: clamp(34px, 6vw, 64px);
+}
+.post-year-group { min-width: 0; }
+.post-year-heading {
+  color: var(--archive-accent);
+  font: 400 clamp(30px, 5vw, 48px)/1 Georgia, serif;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+#POST:where([data-archive-view="timeline"], [data-archive-view="photos"]) :is(.addtext, .blocktext) {
+  min-width: 0;
+}
+#POST:where([data-archive-view="timeline"], [data-archive-view="photos"]) .blocktext {
+  width: auto;
+  padding: 0;
+}
+#POST:where([data-archive-view="timeline"], [data-archive-view="photos"]) .date {
+  margin-top: 8px;
+  font-size: 13px;
+  font-style: normal;
+  text-align: start;
+}
+.post-archive-card-title {
+  font-size: clamp(18px, 2.8vw, 25px);
+  line-height: 1.35;
+  color: var(--archive-ink);
+}
+.post-archive-title-link { text-decoration: none; }
+.post-archive-title-link:hover { color: var(--archive-accent); }
+#POST:where([data-archive-view="timeline"], [data-archive-view="photos"]) .cover-link {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  max-width: none;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--archive-wash);
+}
+#POST:where([data-archive-view="timeline"], [data-archive-view="photos"]) .cover-link > picture {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
+#POST:where([data-archive-view="timeline"], [data-archive-view="photos"]) .cover-img,
+.post-archive-extra-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: auto;
+  object-fit: cover;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+#POST[data-archive-view="timeline"] .post-year-group {
+  display: grid;
+  grid-template-columns: clamp(86px, 12vw, 130px) minmax(0, 1fr);
+  gap: clamp(16px, 4vw, 42px);
+  align-items: start;
+}
+#POST[data-archive-view="timeline"] .post-year-items {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--archive-line);
+}
+#POST[data-archive-view="timeline"] .addtext {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(16px, 3vw, 32px);
+  padding: 20px 0;
+  border-bottom: 1px solid var(--archive-line);
+}
+#POST[data-archive-view="timeline"] .post-archive-article {
+  grid-template-columns: minmax(0, 1fr) clamp(88px, 13vw, 150px);
+}
+#POST[data-archive-view="timeline"] .post-archive-article .cover-link { grid-area: 1 / 2; aspect-ratio: 1.18; }
+#POST[data-archive-view="timeline"] .post-archive-article .blocktext { grid-area: 1 / 1; }
+#POST[data-archive-view="timeline"] .helloword { display: none; }
+.post-archive-excerpt { margin-top: 6px; color: #4d514d; font-size: 15px; line-height: 1.65; }
+#POST[data-archive-view="timeline"] .read-post { min-height: 36px; margin-top: 6px; }
+#POST[data-archive-view="timeline"] .post-archive-album .cover-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 4px;
+  aspect-ratio: 1.8;
+}
+#POST[data-archive-view="timeline"] .post-archive-album .cover-link:has(.post-archive-extra-photo:not([hidden])) {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+}
+#POST[data-archive-view="timeline"] .post-archive-album .post-archive-excerpt {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+#POST[data-archive-view="photos"] .post-year-heading {
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--archive-line);
+}
+#POST[data-archive-view="photos"] .post-year-items {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 16px;
+}
+#POST[data-archive-view="photos"] .addtext { display: block; }
+#POST[data-archive-view="photos"] .cover-link { aspect-ratio: 4 / 3; margin-bottom: 9px; }
+#POST[data-archive-view="photos"] :is(.helloword, .post-archive-excerpt, .read-post) { display: none; }
+#POST[data-archive-view="photos"] .post-archive-card-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 15px;
+}
+
+@media (max-width: 760px) {
+  .post-archive-heading { flex-direction: column; align-items: start; gap: 14px; }
+  #POST[data-archive-view="list"] .post-archive-heading { align-items: end; }
+  .post-view-switch button { padding-inline: 10px; min-height: 40px; }
+  #POST[data-archive-view] .post-search { grid-template-columns: minmax(0, 1fr) auto auto; }
+  #POST:is([data-archive-view="timeline"], [data-archive-view="photos"]) .post-search {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  #POST:is([data-archive-view="timeline"], [data-archive-view="photos"]) .post-search label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  #POST:is([data-archive-view="timeline"], [data-archive-view="photos"]) .post-search button {
+    grid-area: 1 / 2;
+    justify-self: end;
+  }
+  #POST:is([data-archive-view="timeline"], [data-archive-view="photos"]) .search-status {
+    grid-area: 2 / 1;
+    align-self: center;
+  }
+  #POST:is([data-archive-view="timeline"], [data-archive-view="photos"]) .post-search select {
+    grid-area: 2 / 2;
+  }
+  #POST[data-archive-view="timeline"] .post-year-group { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  #POST[data-archive-view="timeline"] .addtext { padding: 16px 0; }
+  #POST[data-archive-view="timeline"] .post-archive-album { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  #POST[data-archive-view="timeline"] .read-post { min-height: 44px; margin-top: 4px; }
+  #POST[data-archive-view="photos"] .post-year-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -165,7 +165,8 @@ document.addEventListener("DOMContentLoaded", function () {
     setMenu(false);
     if (historyMode !== 'none') writeHash(`#${target.id}`, historyMode);
     if (focusContent) {
-      const heading = target.querySelector('h1') || target.querySelector('.page-content');
+      const heading = [...target.querySelectorAll('h1')].find(el => el.getClientRects().length)
+        || target.querySelector('.page-content');
       heading.tabIndex = -1;
       heading.focus({preventScroll: true});
     }
@@ -235,7 +236,7 @@ document.addEventListener("DOMContentLoaded", function () {
         : data[Number(img?.dataset.index)];
       if (!post) return {row, full: normalized(row.textContent)};
       img.dataset.postId = post.id;
-      if (post.article) return {row, full: normalized(`${post.title} ${row.textContent} ${articleSearch[post.id] || ''}`)};
+      if (post.article) return {row, post, full: normalized(`${post.title} ${row.textContent} ${articleSearch[post.id] || ''}`)};
       const full = normalized(`${post.title} ${post.content} ${post.location} ${row.textContent}`);
       const readLink = document.createElement('a');
       readLink.className = 'read-post';
@@ -250,10 +251,10 @@ document.addEventListener("DOMContentLoaded", function () {
       cover.before(coverLink);
       coverLink.append(cover);
       row.querySelector('.blocktext').append(readLink);
-      return {row, full};
+      return {row, post, full};
     });
     gallery.addEventListener('click', event => {
-      const link = event.target.closest('.cover-link, .read-post');
+      const link = event.target.closest('.cover-link, .read-post, .post-archive-title-link');
       if (!link || !isPlainClick(event)) return;
       const index = collections[pageId].findIndex(post => post.id === link.hash.split('/')[1]);
       if (index === -1) return;
@@ -266,23 +267,41 @@ document.addEventListener("DOMContentLoaded", function () {
       event.preventDefault();
       link.click();
     });
-    const filter = () => {
+    form.append(label, input, clear, status);
+    const archive = pageId === 'POST' && typeof setupPostArchive === 'function'
+      ? setupPostArchive({page, gallery, entries, form, input, clear, albumVariants, isPlainClick, onChange: filter})
+      : null;
+    function filter() {
       const terms = normalized(input.value).trim().split(/\s+/).filter(Boolean);
       let visible = 0;
-      entries.forEach(({row, full}) => { row.hidden = !terms.every(term => full.includes(term)); if (!row.hidden) visible++; });
-      status.textContent = `顯示 ${visible} / ${entries.length} ${resultUnit}`;
+      let total = 0;
+      for (const {row, post, full, year} of entries) {
+        const included = !archive || archive.includesType(post);
+        if (included) total++;
+        row.hidden = !included || (archive && !archive.includesYear(year)) || !terms.every(term => full.includes(term));
+        if (!row.hidden) visible++;
+      }
+      status.textContent = `顯示 ${visible} / ${total} ${resultUnit}`;
       empty.hidden = visible > 0;
       clear.disabled = !input.value;
-    };
+      if (archive) {
+        empty.textContent = archive.emptyMessage();
+        archive.refresh();
+      }
+    }
+    function searchChanged() {
+      filter();
+      archive?.save();
+    }
     form.addEventListener('submit', event => event.preventDefault());
     input.addEventListener('input', event => {
-      if (!event.isComposing) filter();
+      if (!event.isComposing) searchChanged();
     });
-    input.addEventListener('compositionend', filter);
-    clear.addEventListener('click', () => { input.value = ''; filter(); input.focus(); });
-    form.append(label, input, clear, status);
+    input.addEventListener('compositionend', searchChanged);
+    clear.addEventListener('click', () => { input.value = ''; searchChanged(); input.focus(); });
     gallery.before(form, empty);
     filter();
+    archive?.restoreArticlePosition();
   }
 
   shareButton.addEventListener('click', async () => {
