@@ -27,7 +27,6 @@
 }
 
 .project-heading p { font-size: .875rem; }
-.project-showcase .post-search { max-width: 480px; margin-block: 20px 0; gap: 8px 12px; }
 .project-showcase .gallery { gap: 0; }
 
 .project-card {
@@ -115,5 +114,4 @@
   .project-card { grid-template-columns: minmax(0, 1fr); }
   .project-card .project-frame { grid-area: 1 / 1; }
   .project-card .project-copy { grid-area: 2 / 1; }
-  .project-showcase .post-search { margin-block: 14px 6px; }
 }

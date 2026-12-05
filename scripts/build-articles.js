@@ -125,12 +125,7 @@ function renderArticle(markdownText, original) {
   });
   const {body: anchored, headings} = articleHeadings(clean);
   const body = anchored.replace(/<span data-article-math="(\d+)"><\/span>/g, (placeholder, index) => env.math[index] || placeholder);
-  const search = sanitize(clean, {
-    allowedTags: [],
-    allowedAttributes: {},
-    nonTextTags: ['details', 'label', 'style', 'script']
-  });
-  return {body, headings, hasMath: env.math.length > 0, search: markdown.utils.unescapeAll(search).replace(/\s+/g, ' ').trim()};
+  return {body, headings, hasMath: env.math.length > 0};
 }
 
 function articleHeadings(html) {
@@ -219,17 +214,14 @@ function output(file, data) {
   writeFileSync(file, next);
 }
 
-const search = {};
 let hasMath = false;
 for (const post of collections.POST.filter(post => post.article)) {
   const {slug, source} = post.article;
   const markdownText = readFileSync(join(articles, '_source', `${slug}.md`), 'utf8');
   const rendered = renderArticle(markdownText, source);
   hasMath ||= rendered.hasMath;
-  search[post.id] = rendered.search;
   output(join(articles, `${slug}.html`), page(post, rendered));
 }
-output(join(articles, 'search.js'), `const blockArticleSearch = ${JSON.stringify(search, null, 2)};\n`);
 
 if (hasMath) {
   const distribution = dirname(require.resolve('katex'));

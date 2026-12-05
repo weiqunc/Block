@@ -1,12 +1,10 @@
-function setupPostArchive({page, gallery, entries, form, input, clear, albumVariants, isPlainClick, onChange}) {
+function setupPostArchive({page, gallery, entries, albumVariants, isPlainClick}) {
   const switcher = page.querySelector('.post-view-switch');
   const buttons = [...switcher.querySelectorAll('[data-archive-view]')];
   const storageKey = 'block-post-archive';
   const groups = [...gallery.querySelectorAll('.post-year-group')];
-  const yearSelect = document.createElement('select');
-  yearSelect.setAttribute('aria-label', '篩選年份');
-  yearSelect.add(new Option('所有年份', ''));
-  form.insertBefore(yearSelect, clear);
+  const years = groups.map(group => group.dataset.archiveYear).filter(Boolean);
+  const types = [['', '全部'], ['article', '長文'], ['photo', '照片']];
 
   function storedState() {
     try {
@@ -18,11 +16,43 @@ function setupPostArchive({page, gallery, entries, form, input, clear, albumVari
 
   const saved = storedState();
   let view = buttons.some(button => button.dataset.archiveView === saved.view) ? saved.view : 'timeline';
-  input.value = typeof saved.query === 'string' ? saved.query : '';
+  let year = years.includes(saved.year) ? saved.year : '';
+  let timelineType = types.some(([value]) => value === saved.type) ? saved.type : '';
 
-  const years = groups.map(group => group.dataset.archiveYear).filter(Boolean);
-  years.forEach(year => yearSelect.add(new Option(year, year)));
-  yearSelect.value = years.includes(saved.year) ? saved.year : '';
+  const filters = document.createElement('div');
+  filters.className = 'post-filters';
+  const yearGroup = filterGroup('archive-year', '年份', [['', '所有年份'], ...years.map(value => [value, value])]);
+  const typeGroup = filterGroup('archive-type', '類型', types);
+  const status = document.createElement('p');
+  status.className = 'post-filter-status';
+  status.setAttribute('role', 'status');
+  const empty = document.createElement('p');
+  empty.className = 'post-filter-empty';
+  filters.append(yearGroup, typeGroup, status);
+  switcher.parentElement.append(filters);
+  gallery.before(empty);
+
+  function filterGroup(name, caption, options) {
+    const group = document.createElement('fieldset');
+    group.className = 'post-filter-group';
+    const heading = document.createElement('legend');
+    heading.textContent = caption;
+    const choices = document.createElement('div');
+    choices.className = 'post-filter-options';
+    for (const [value, text] of options) {
+      const label = document.createElement('label');
+      const radio = document.createElement('input');
+      radio.type = 'radio';
+      radio.name = name;
+      radio.value = value;
+      const chip = document.createElement('span');
+      chip.textContent = text;
+      label.append(radio, chip);
+      choices.append(label);
+    }
+    group.append(heading, choices);
+    return group;
+  }
 
   for (const entry of entries) {
     const {row, post} = entry;
@@ -55,27 +85,52 @@ function setupPostArchive({page, gallery, entries, form, input, clear, albumVari
 
   function save(returnPoint = null) {
     try {
-      sessionStorage.setItem(storageKey, JSON.stringify({view, year: yearSelect.value, query: input.value, returnPoint}));
+      sessionStorage.setItem(storageKey, JSON.stringify({view, year, type: timelineType, returnPoint}));
     } catch {
       // The archive can still be used when storage is unavailable.
     }
   }
-  function applyView() {
+  function refresh() {
+    const photosOnly = view === 'photos';
+    const activeType = photosOnly ? 'photo' : timelineType;
     page.dataset.archiveView = view;
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.archiveView === view)));
+    for (const radio of yearGroup.querySelectorAll('input')) radio.checked = radio.value === year;
+    typeGroup.disabled = photosOnly;
+    for (const radio of typeGroup.querySelectorAll('input')) {
+      radio.checked = radio.value === activeType;
+      radio.parentElement.hidden = photosOnly && radio.value !== activeType;
+    }
+
+    let visible = 0;
+    for (const {row, post, year: entryYear} of entries) {
+      const postType = post?.article ? 'article' : (post?.photos?.length ? 'photo' : '');
+      const matchesType = !activeType || postType === activeType;
+      row.hidden = !matchesType || Boolean(year && year !== entryYear);
+      if (!row.hidden) visible++;
+    }
+    for (const group of groups) group.hidden = !group.querySelector('.addtext:not([hidden])');
+    const unit = activeType === 'photo' ? '組照片' : '篇';
+    status.textContent = `${visible} ${unit}`;
+    empty.hidden = visible > 0;
+    const subject = types.find(([value]) => value === activeType)[1];
+    empty.textContent = `沒有符合條件的${activeType ? subject : '貼文'}。`;
   }
-  applyView();
-  switcher.hidden = false;
 
   buttons.forEach(button => button.addEventListener('click', () => {
     view = button.dataset.archiveView;
-    applyView();
     save();
-    onChange();
+    refresh();
   }));
-  yearSelect.addEventListener('change', () => {
+  yearGroup.addEventListener('change', event => {
+    year = event.target.value;
     save();
-    onChange();
+    refresh();
+  });
+  typeGroup.addEventListener('change', event => {
+    timelineType = event.target.value;
+    save();
+    refresh();
   });
 
   const linkSelector = '.cover-link, .read-post, .post-archive-title-link';
@@ -108,14 +163,7 @@ function setupPostArchive({page, gallery, entries, form, input, clear, albumVari
     if (event.persisted) restoreArticlePosition();
   });
 
-  return {
-    includesType: post => view !== 'photos' || Boolean(post && !post.article),
-    includesYear: year => !yearSelect.value || yearSelect.value === year,
-    emptyMessage: () => view === 'photos' ? '沒有符合的相簿。試著切換年份或關鍵字。' : '沒有符合的貼文。試著切換年份或關鍵字。',
-    refresh() {
-      for (const group of groups) group.hidden = !group.querySelector('.addtext:not([hidden])');
-    },
-    save,
-    restoreArticlePosition
-  };
+  switcher.hidden = false;
+  refresh();
+  restoreArticlePosition();
 }

@@ -11,7 +11,6 @@ document.addEventListener("DOMContentLoaded", function () {
   const pages = [...document.querySelectorAll('.page')];
   const collections = {...blockCollections, POST: blockCollections.POST.filter(post => !post.article)};
   const posts = collections.POST;
-  const articleSearch = typeof blockArticleSearch === 'undefined' ? {} : blockArticleSearch;
   const albumVariants = typeof blockAlbumVariants === 'undefined' ? {images: {}, videos: []} : blockAlbumVariants;
   const albumPath = 'media/album/';
   const mediaSources = new WeakMap();
@@ -206,40 +205,18 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     lastHandledHash = location.hash;
   }
-  // Search uses complete text while the list keeps its short previews.
-  function normalized(value) { return String(value).normalize('NFKC').toLocaleLowerCase(); }
+  // Connect static gallery cards to the existing post routes.
   for (const [pageId, data] of Object.entries(blockCollections)) {
-    const resultUnit = pageId === 'SIDE_PROJECT' ? '項' : '篇';
     const page = document.getElementById(pageId);
     const gallery = page.querySelector('.gallery');
-    const form = document.createElement('form');
-    form.className = 'post-search';
-    form.setAttribute('role', 'search');
-    const label = document.createElement('label');
-    const input = document.createElement('input');
-    input.type = 'search';
-    input.id = `${pageId}-search`;
-    input.placeholder = pageId === 'SIDE_PROJECT' ? '搜尋作品' : '搜尋文字、日期或地點';
-    label.htmlFor = input.id;
-    label.textContent = pageId === 'POST' ? '搜尋貼文' : '搜尋 Side Projects';
-    const clear = document.createElement('button');
-    clear.type = 'button'; clear.textContent = '清除';
-    const status = document.createElement('p');
-    status.className = 'search-status'; status.setAttribute('role', 'status');
-    const empty = document.createElement('p');
-    empty.className = 'search-empty';
-    empty.textContent = pageId === 'SIDE_PROJECT' ? '沒有符合的作品。試著換一個關鍵字。' : '沒有符合的貼文。試著換一個關鍵字。';
-    empty.hidden = true;
     const entries = [...gallery.querySelectorAll('.addtext')].map(row => {
       const img = row.querySelector('.cover-img');
       const post = img?.dataset.postId
         ? data.find(post => post.id === img.dataset.postId)
         : data[Number(img?.dataset.index)];
-      if (!post) return {row, full: normalized(row.textContent)};
+      if (!post) return {row};
       img.dataset.postId = post.id;
-      if (post.article) return {row, post, full: normalized(`${post.title} ${row.textContent} ${articleSearch[post.id] || ''}`)};
-      const full = normalized(`${post.title} ${post.content} ${post.location} ${row.textContent}`);
-      if (row.querySelector('.cover-link')) return {row, post, full};
+      if (post.article || row.querySelector('.cover-link')) return {row, post};
       const readLink = document.createElement('a');
       readLink.className = 'read-post';
       readLink.href = `#${pageId}/${post.id}/1`;
@@ -253,7 +230,7 @@ document.addEventListener("DOMContentLoaded", function () {
       cover.before(coverLink);
       coverLink.append(cover);
       row.querySelector('.blocktext').append(readLink);
-      return {row, post, full};
+      return {row, post};
     });
     gallery.addEventListener('click', event => {
       const link = event.target.closest('.cover-link, .read-post, .post-archive-title-link, .project-detail');
@@ -271,41 +248,9 @@ document.addEventListener("DOMContentLoaded", function () {
       event.preventDefault();
       link.click();
     });
-    form.append(label, input, clear, status);
-    const archive = pageId === 'POST' && typeof setupPostArchive === 'function'
-      ? setupPostArchive({page, gallery, entries, form, input, clear, albumVariants, isPlainClick, onChange: filter})
-      : null;
-    function filter() {
-      const terms = normalized(input.value).trim().split(/\s+/).filter(Boolean);
-      let visible = 0;
-      let total = 0;
-      for (const {row, post, full, year} of entries) {
-        const included = !archive || archive.includesType(post);
-        if (included) total++;
-        row.hidden = !included || (archive && !archive.includesYear(year)) || !terms.every(term => full.includes(term));
-        if (!row.hidden) visible++;
-      }
-      status.textContent = `顯示 ${visible} / ${total} ${resultUnit}`;
-      empty.hidden = visible > 0;
-      clear.disabled = !input.value;
-      if (archive) {
-        empty.textContent = archive.emptyMessage();
-        archive.refresh();
-      }
+    if (pageId === 'POST' && typeof setupPostArchive === 'function') {
+      setupPostArchive({page, gallery, entries, albumVariants, isPlainClick});
     }
-    function searchChanged() {
-      filter();
-      archive?.save();
-    }
-    form.addEventListener('submit', event => event.preventDefault());
-    input.addEventListener('input', event => {
-      if (!event.isComposing) searchChanged();
-    });
-    input.addEventListener('compositionend', searchChanged);
-    clear.addEventListener('click', () => { input.value = ''; searchChanged(); input.focus(); });
-    gallery.before(form, empty);
-    filter();
-    archive?.restoreArticlePosition();
   }
 
   shareButton.addEventListener('click', async () => {
@@ -385,8 +330,10 @@ document.addEventListener("DOMContentLoaded", function () {
     background.forEach(el => { el.inert = false; });
     const postId = currentPageData[currentPostIdx].id;
     const cover = document.querySelector(`#${currentPageId} .cover-link:has([data-post-id="${postId}"])`);
-    const listSearch = document.getElementById(`${currentPageId}-search`);
-    const focus = [returnFocus, cover, listSearch].find(el => el && el !== document.body && el.getClientRects().length);
+    const page = document.getElementById(currentPageId);
+    const viewButton = page.querySelector('.post-view-switch [aria-pressed="true"]');
+    const focus = [returnFocus, cover, viewButton, page.querySelector('.page-content')]
+      .find(el => el && el !== document.body && el.getClientRects().length);
     focus?.focus({preventScroll: true});
     document.title = `${currentPageId.replace('_', ' ')} | Block`;
     if (updateHistory) {
