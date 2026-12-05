@@ -53,6 +53,9 @@
             display: block;
             padding-top: 24px;
           }
+          #POST[data-archive-view] {
+            padding-top: 24px;
+          }
           header {
             position: static;
             height: auto;
@@ -290,308 +293,289 @@
         </div>
       </div>
 
-      <div id="POST" class="page">
+      <div id="POST" class="page" data-archive-view="timeline">
         <div class="page-content">
-          <section class="title">
-            <div class="intro">
-              <div class="PictureFrame">
-                <picture
-                  ><source
-                    srcset="thumbnails/IntroPic.webp"
-                    type="image/webp" />
-                  <img
-                    fetchpriority="high"
-                    decoding="async"
-                    width="400"
-                    height="560"
-                    src="IntroPic.jpg"
-                    alt="個人照"
-                /></picture>
-              </div>
-              <div class="name">
-                <h1 class="myname">
-                  陳偉群 wn_10.17_
-                </h1>
-                <h2>NTU Math B14</h2>
-                <p class="selfintro">
-                  因為實在受不了meta對照片的摧殘，這個網站是我製作來代替Instagram的。<br />
-                  網站大部分設計都參考自Instagram的排版。<br />
-                  如果有任何問題，歡迎聯絡我。<br />
-                  Instagram :
-                  <a
-                    href="https://www.instagram.com/wn_10.17_/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >wn_10.17_</a
-                  >
-                  &nbsp Facebook :
-                  <a
-                    href="https://www.facebook.com/profile.php?id=100022073732968"
-                    >陳偉群</a
-                  >
-                  &nbsp Email :
-                  <a
-                    href="mailto:weiqunc493@gmail.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >weiqunc493@gmail.com</a
-                  >
-                </p>
-              </div>
-            </div>
-          </section>
-          <section class="river"></section>
           <section class="intro">
-            <div class="post-archive-heading" hidden>
+            <div class="post-archive-heading">
               <h1 class="post-archive-title">POST</h1>
-              <div class="post-view-switch" role="group" aria-label="貼文瀏覽方式">
+              <div class="post-view-switch" hidden role="group" aria-label="貼文瀏覽方式">
                 <button type="button" data-archive-view="timeline" aria-pressed="true">時間軸</button>
                 <button type="button" data-archive-view="photos" aria-pressed="false">照片牆</button>
-                <button type="button" data-archive-view="list" aria-pressed="false">原本列表</button>
               </div>
             </div>
             <div class="gallery" data-gallery="home-gallery">
               <!-- BEGIN POST previews -->
-              <div class="addtext">
-                <a class="cover-link" href="articles/the-future-i-see.html" aria-label="閱讀全文：我所看見的未來">
-                <picture>
-                  <source srcset="thumbnails/OpenAI.png.webp" type="image/webp" />
-                  <img
-                    width="420"
-                    height="560"
-                    src="photo/OpenAI.png.webp"
-                    class="cover-img"
-                    alt="貼文"
-                    data-post-id="article-future"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
-                </a>
-                <div class="blocktext">
-                  <p class="helloword">我所看見的未來<br /><br />舊時代的矛盾還沒解決，新世界的衝擊卻已經到來。</p>
-                  <p class="date">2026年10月14日</p>
-                  <a class="read-post" href="articles/the-future-i-see.html">閱讀全文</a>
+              <section class="post-year-group" data-archive-year="2026">
+                <h2 class="post-year-heading">2026</h2>
+                <div class="post-year-items">
+                  <div class="addtext post-archive-article">
+                    <a class="cover-link" href="articles/the-future-i-see.html" aria-label="閱讀全文：我所看見的未來">
+                    <picture>
+                      <source srcset="thumbnails/OpenAI.png.webp" type="image/webp" />
+                      <img
+                        width="420"
+                        height="560"
+                        src="photo/OpenAI.png.webp"
+                        class="cover-img"
+                        alt="貼文"
+                        data-post-id="article-future"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
+                    </a>
+                    <div class="blocktext">
+                      <h3 class="post-archive-card-title"><a class="post-archive-title-link" href="articles/the-future-i-see.html">我所看見的未來</a></h3>
+                      <p class="post-archive-excerpt">舊時代的矛盾還沒解決，新世界的衝擊卻已經到來。</p>
+                      <p class="date">2026年10月14日</p>
+                      <a class="read-post" href="articles/the-future-i-see.html">閱讀全文</a>
+                    </div>
+                  </div>
+                  <div class="addtext post-archive-article">
+                    <a class="cover-link" href="articles/2026-spring.html" aria-label="閱讀全文：2026 Spring 修課心得">
+                    <picture>
+                      <source srcset="thumbnails/photo-20260705.webp" type="image/webp" />
+                      <img
+                        width="420"
+                        height="560"
+                        src="photo/20260705.jpg"
+                        class="cover-img"
+                        alt="貼文"
+                        data-post-id="article-2026-spring"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
+                    </a>
+                    <div class="blocktext">
+                      <h3 class="post-archive-card-title"><a class="post-archive-title-link" href="articles/2026-spring.html">2026 Spring 修課心得</a></h3>
+                      <p class="date">2026年7月5日</p>
+                      <a class="read-post" href="articles/2026-spring.html">閱讀全文</a>
+                    </div>
+                  </div>
+                  <div class="addtext post-archive-article">
+                    <a class="cover-link" href="articles/2026-changyou.html" aria-label="閱讀全文：2026 彰友返服">
+                    <picture>
+                      <source srcset="thumbnails/photo-20260131.webp" type="image/webp" />
+                      <img
+                        width="560"
+                        height="373"
+                        src="photo/20260131.jpg"
+                        class="cover-img"
+                        alt="貼文"
+                        data-post-id="article-2026-changyou"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
+                    </a>
+                    <div class="blocktext">
+                      <h3 class="post-archive-card-title"><a class="post-archive-title-link" href="articles/2026-changyou.html">2026 彰友返服</a></h3>
+                      <p class="post-archive-excerpt">想不到也是參加大學生營隊了。還沒想好要怎麼寫這個，但總覺得需要寫一下。</p>
+                      <p class="date">2026年1月31日</p>
+                      <a class="read-post" href="articles/2026-changyou.html">閱讀全文</a>
+                    </div>
+                  </div>
+                  <div class="addtext post-archive-article">
+                    <a class="cover-link" href="articles/2025-fall.html" aria-label="閱讀全文：2025 Fall 修課心得">
+                    <picture>
+                      <source srcset="thumbnails/photo-20260109.webp" type="image/webp" />
+                      <img
+                        width="560"
+                        height="420"
+                        src="photo/20260109.jpg"
+                        class="cover-img"
+                        alt="貼文"
+                        data-post-id="article-2025-fall"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
+                    </a>
+                    <div class="blocktext">
+                      <h3 class="post-archive-card-title"><a class="post-archive-title-link" href="articles/2025-fall.html">2025 Fall 修課心得</a></h3>
+                      <p class="post-archive-excerpt">第一次寫修課心得，好刺激。</p>
+                      <p class="date">2026年1月9日</p>
+                      <a class="read-post" href="articles/2025-fall.html">閱讀全文</a>
+                    </div>
+                  </div>
                 </div>
-              </div>
-              <div class="addtext">
-                <a class="cover-link" href="articles/2026-spring.html" aria-label="閱讀全文：2026 Spring 修課心得">
-                <picture>
-                  <source srcset="thumbnails/photo-20260705.webp" type="image/webp" />
-                  <img
-                    width="420"
-                    height="560"
-                    src="photo/20260705.jpg"
-                    class="cover-img"
-                    alt="貼文"
-                    data-post-id="article-2026-spring"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
-                </a>
-                <div class="blocktext">
-                  <p class="helloword">2026 Spring 修課心得</p>
-                  <p class="date">2026年7月5日</p>
-                  <a class="read-post" href="articles/2026-spring.html">閱讀全文</a>
+              </section>
+              <section class="post-year-group" data-archive-year="2025">
+                <h2 class="post-year-heading">2025</h2>
+                <div class="post-year-items">
+                  <div class="addtext post-archive-album">
+                    <picture>
+                      <source srcset="thumbnails/postJ-1.webp" type="image/webp" />
+                      <img
+                        width="560"
+                        height="422"
+                        src="postJ-1.jpg"
+                        class="cover-img"
+                        alt="貼文"
+                        data-post-id="postJ"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
+                    <div class="blocktext">
+                      <h3 class="post-archive-card-title">“我又做了自己的 Spoti...？”</h3>
+                      <p class="post-archive-excerpt">最近有點玩到失心瘋了，根本就在不務正業。繼上次做了Instagram ，對於 Vibe coding 的信心程度又大增了。為了讓這個技能能夠大顯身手，我又做了一個新的網站。 不過，這當然不是為了衝經驗值而做的又一個無聊專案...</p>
+                      <p class="date">2025年10月27日</p>
+                    </div>
+                  </div>
+                  <div class="addtext post-archive-album">
+                    <picture>
+                      <source srcset="thumbnails/postI-1.webp" type="image/webp" />
+                      <img
+                        width="560"
+                        height="319"
+                        src="postI-1.jpg"
+                        class="cover-img"
+                        alt="貼文"
+                        data-post-id="postI"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
+                    <div class="blocktext">
+                      <h3 class="post-archive-card-title">“我做了自己的 Instagram。”</h3>
+                      <p class="post-archive-excerpt">事情是這樣的：因為實在受不了meta對照片的摧殘，加上IG之前對圖片大小霸道的整改，我決定自己做一個Instagram。 對，整件事情差不多就這樣。 ...</p>
+                      <p class="date">2025年7月30日</p>
+                    </div>
+                  </div>
+                  <div class="addtext post-archive-album">
+                    <picture>
+                      <source srcset="thumbnails/postH-1.webp" type="image/webp" />
+                      <img
+                        width="560"
+                        height="434"
+                        src="postH-1.jpg"
+                        class="cover-img"
+                        alt="貼文"
+                        data-post-id="postH"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
+                    <div class="blocktext">
+                      <h3 class="post-archive-card-title">🌸Sakura Science Exchange Program🌸</h3>
+                      <p class="post-archive-excerpt">感謝JST提供機會讓我參加這個活動。 七天的行程裡，來自馬來西亞、印度、烏克蘭、臺灣的我們，來到這個不同以往的地方。 雖然是第一次見面，我們仍然玩的開心、離別時會不捨，仍然期待下次會在哪裡遇見。 ...</p>
+                      <p class="date">2025年6月23日</p>
+                    </div>
+                  </div>
+                  <div class="addtext post-archive-album">
+                    <picture>
+                      <source srcset="thumbnails/postG-1.webp" type="image/webp" />
+                      <img
+                        width="560"
+                        height="315"
+                        src="postG-1.jpg"
+                        class="cover-img"
+                        alt="貼文"
+                        data-post-id="postG"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
+                    <div class="blocktext">
+                      <h3 class="post-archive-card-title">“有些事一旦化為言語，反而會太過輕柔，隨風飛去。</h3>
+                      <p class="post-archive-excerpt">不如像飄落的花瓣一般，一點一滴慢慢地傳達。” 我在黑板寫下「青春」兩個字，久久不能釋懷。 青春是愛、勇氣、希望。 ...</p>
+                      <p class="date">2025年6月5日</p>
+                    </div>
+                  </div>
+                  <div class="addtext post-archive-album">
+                    <picture>
+                      <source srcset="thumbnails/postF-1.webp" type="image/webp" />
+                      <img
+                        width="313"
+                        height="560"
+                        src="postF-1.jpg"
+                        class="cover-img"
+                        alt="貼文"
+                        data-post-id="postF"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
+                    <div class="blocktext">
+                      <h3 class="post-archive-card-title">“雨過天晴，走過一切皆是風景“</h3>
+                      <p class="post-archive-excerpt">2月4日晚上9點半，從位於曼谷的飯店出發。算是臨時起意，我開始記錄下這趟11小時獨旅。 步行到捷運站，和這座短暫接觸的城市道別，接下來是一趟未知的旅程。照著先前規劃好的路線，買票、找路、等待，雖然忐忑，卻有些興奮。站在冷清的月台，期待只有我才知道的大事發生。 ...</p>
+                      <p class="date">2025年2月6日</p>
+                    </div>
+                  </div>
+                  <div class="addtext post-archive-album">
+                    <picture>
+                      <source srcset="thumbnails/postE-1.webp" type="image/webp" />
+                      <img
+                        width="391"
+                        height="560"
+                        src="postE-1.jpg"
+                        class="cover-img"
+                        alt="貼文"
+                        data-post-id="postE"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
+                    <div class="blocktext">
+                      <h3 class="post-archive-card-title">“當抵達的那一刻，曾經的我就已功成身退了“</h3>
+                      <p class="post-archive-excerpt">2025 TISF (Taiwan International Science Fair)，30個國家，174件作品，在科教館舉行。 隔了兩年，我又回到這個地方。和不太一樣的人，不太一樣心態。而我仍然很喜歡這裡的一切。 我很喜歡這裡的氛圍，我認識了一群對數學充滿熱忱的人，當中還有許多臺大數學的學長，甚...</p>
+                      <p class="date">2025年1月26日</p>
+                    </div>
+                  </div>
                 </div>
-              </div>
-              <div class="addtext">
-                <a class="cover-link" href="articles/2026-changyou.html" aria-label="閱讀全文：2026 彰友返服">
-                <picture>
-                  <source srcset="thumbnails/photo-20260131.webp" type="image/webp" />
-                  <img
-                    width="560"
-                    height="373"
-                    src="photo/20260131.jpg"
-                    class="cover-img"
-                    alt="貼文"
-                    data-post-id="article-2026-changyou"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
-                </a>
-                <div class="blocktext">
-                  <p class="helloword">2026 彰友返服<br /><br />想不到也是參加大學生營隊了。還沒想好要怎麼寫這個，但總覺得需要寫一下。</p>
-                  <p class="date">2026年1月31日</p>
-                  <a class="read-post" href="articles/2026-changyou.html">閱讀全文</a>
+              </section>
+              <section class="post-year-group" data-archive-year="2024">
+                <h2 class="post-year-heading">2024</h2>
+                <div class="post-year-items">
+                  <div class="addtext post-archive-album">
+                    <picture>
+                      <source srcset="thumbnails/postD-1.webp" type="image/webp" />
+                      <img
+                        width="560"
+                        height="420"
+                        src="postD-1.jpg"
+                        class="cover-img"
+                        alt="貼文"
+                        data-post-id="postD"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
+                    <div class="blocktext">
+                      <h3 class="post-archive-card-title">“感動 = 情境^投入”</h3>
+                      <p class="post-archive-excerpt">辦成發到底是為了什麼阿？這是我兩個月以來存在心中的疑問。在成發的企劃書上，我寫下 “1. 為了培養我們舉辦大型活動的能力” “2.增進口語表達能力，分享研究成果”...</p>
+                      <p class="date">2024年8月31日</p>
+                    </div>
+                  </div>
                 </div>
-              </div>
-              <div class="addtext">
-                <a class="cover-link" href="articles/2025-fall.html" aria-label="閱讀全文：2025 Fall 修課心得">
-                <picture>
-                  <source srcset="thumbnails/photo-20260109.webp" type="image/webp" />
-                  <img
-                    width="560"
-                    height="420"
-                    src="photo/20260109.jpg"
-                    class="cover-img"
-                    alt="貼文"
-                    data-post-id="article-2025-fall"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
-                </a>
-                <div class="blocktext">
-                  <p class="helloword">2025 Fall 修課心得<br /><br />第一次寫修課心得，好刺激。</p>
-                  <p class="date">2026年1月9日</p>
-                  <a class="read-post" href="articles/2025-fall.html">閱讀全文</a>
+              </section>
+              <section class="post-year-group" data-archive-year="2023">
+                <h2 class="post-year-heading">2023</h2>
+                <div class="post-year-items">
+                  <div class="addtext post-archive-album">
+                    <picture>
+                      <source srcset="thumbnails/postC-1.webp" type="image/webp" />
+                      <img
+                        width="401"
+                        height="560"
+                        src="postC-1.jpg"
+                        class="cover-img"
+                        alt="貼文"
+                        data-post-id="postC"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
+                    <div class="blocktext">
+                      <h3 class="post-archive-card-title">“真正熱愛才能體會的那種感動“</h3>
+                      <p class="post-archive-excerpt">2023 TISF (Taiwan International Science Fair)，集結21個國家，135件作品，在科教館盛大開幕。 Mock MUN. 我遇到一群超強的隊友，在我心目中，我們就是最棒的一隊。 Team-H is the best! Culture Night. Thank you for your hospitality. Your performances are impressive. I enjoyed it...</p>
+                      <p class="date">2023年2月10日</p>
+                    </div>
+                  </div>
                 </div>
-              </div>
-              <div class="addtext">
-                <picture>
-                  <source srcset="thumbnails/postJ-1.webp" type="image/webp" />
-                  <img
-                    width="560"
-                    height="422"
-                    src="postJ-1.jpg"
-                    class="cover-img"
-                    alt="貼文"
-                    data-post-id="postJ"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
-                <div class="blocktext">
-                  <p class="helloword"> “我又做了自己的 Spoti...？”<br /> <br />最近有點玩到失心瘋了，根本就在不務正業。繼上次做了Instagram ，對於 Vibe coding 的信心程度又大增了。為了讓這個技能能夠大顯身手，我又做了一個新的網站。<br />不過，這當然不是為了衝經驗值而做的又一個無聊專案... </p>
-                  <p class="date">2025年10月27日</p>
-                </div>
-              </div>
-              <div class="addtext">
-                <picture>
-                  <source srcset="thumbnails/postI-1.webp" type="image/webp" />
-                  <img
-                    width="560"
-                    height="319"
-                    src="postI-1.jpg"
-                    class="cover-img"
-                    alt="貼文"
-                    data-post-id="postI"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
-                <div class="blocktext">
-                  <p class="helloword"> “我做了自己的 Instagram。”<br /> <br />事情是這樣的：因為實在受不了meta對照片的摧殘，加上IG之前對圖片大小霸道的整改，我決定自己做一個Instagram。<br />對，整件事情差不多就這樣。 ... </p>
-                  <p class="date">2025年7月30日</p>
-                </div>
-              </div>
-              <div class="addtext">
-                <picture>
-                  <source srcset="thumbnails/postH-1.webp" type="image/webp" />
-                  <img
-                    width="560"
-                    height="434"
-                    src="postH-1.jpg"
-                    class="cover-img"
-                    alt="貼文"
-                    data-post-id="postH"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
-                <div class="blocktext">
-                  <p class="helloword"> 🌸Sakura Science Exchange Program🌸 <br /> <br />感謝JST提供機會讓我參加這個活動。<br />七天的行程裡，來自馬來西亞、印度、烏克蘭、臺灣的我們，來到這個不同以往的地方。<br />雖然是第一次見面，我們仍然玩的開心、離別時會不捨，仍然期待下次會在哪裡遇見。 ... </p>
-                  <p class="date">2025年6月23日</p>
-                </div>
-              </div>
-              <div class="addtext">
-                <picture>
-                  <source srcset="thumbnails/postG-1.webp" type="image/webp" />
-                  <img
-                    width="560"
-                    height="315"
-                    src="postG-1.jpg"
-                    class="cover-img"
-                    alt="貼文"
-                    data-post-id="postG"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
-                <div class="blocktext">
-                  <p class="helloword"> “有些事一旦化為言語，反而會太過輕柔，隨風飛去。<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;不如像飄落的花瓣一般，一點一滴慢慢地傳達。”<br /> <br />我在黑板寫下「青春」兩個字，久久不能釋懷。<br />青春是愛、勇氣、希望。 ... </p>
-                  <p class="date">2025年6月5日</p>
-                </div>
-              </div>
-              <div class="addtext">
-                <picture>
-                  <source srcset="thumbnails/postF-1.webp" type="image/webp" />
-                  <img
-                    width="313"
-                    height="560"
-                    src="postF-1.jpg"
-                    class="cover-img"
-                    alt="貼文"
-                    data-post-id="postF"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
-                <div class="blocktext">
-                  <p class="helloword"> “雨過天晴，走過一切皆是風景“<br /> <br />2月4日晚上9點半，從位於曼谷的飯店出發。算是臨時起意，我開始記錄下這趟11小時獨旅。<br />步行到捷運站，和這座短暫接觸的城市道別，接下來是一趟未知的旅程。照著先前規劃好的路線，買票、找路、等待，雖然忐忑，卻有些興奮。站在冷清的月台，期待只有我才知道的大事發生。 ... </p>
-                  <p class="date">2025年2月6日</p>
-                </div>
-              </div>
-              <div class="addtext">
-                <picture>
-                  <source srcset="thumbnails/postE-1.webp" type="image/webp" />
-                  <img
-                    width="391"
-                    height="560"
-                    src="postE-1.jpg"
-                    class="cover-img"
-                    alt="貼文"
-                    data-post-id="postE"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
-                <div class="blocktext">
-                  <p class="helloword"> “當抵達的那一刻，曾經的我就已功成身退了“<br /><br />2025 TISF (Taiwan International Science Fair)，30個國家，174件作品，在科教館舉行。<br />隔了兩年，我又回到這個地方。和不太一樣的人，不太一樣心態。而我仍然很喜歡這裡的一切。<br />我很喜歡這裡的氛圍，我認識了一群對數學充滿熱忱的人，當中還有許多臺大數學的學長，甚... </p>
-                  <p class="date">2025年1月26日</p>
-                </div>
-              </div>
-              <div class="addtext">
-                <picture>
-                  <source srcset="thumbnails/postD-1.webp" type="image/webp" />
-                  <img
-                    width="560"
-                    height="420"
-                    src="postD-1.jpg"
-                    class="cover-img"
-                    alt="貼文"
-                    data-post-id="postD"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
-                <div class="blocktext">
-                  <p class="helloword"> “感動 = 情境^投入”<br /> <br />辦成發到底是為了什麼阿？這是我兩個月以來存在心中的疑問。在成發的企劃書上，我寫下<br /> “1. 為了培養我們舉辦大型活動的能力”<br /> “2.增進口語表達能力，分享研究成果”... </p>
-                  <p class="date">2024年8月31日</p>
-                </div>
-              </div>
-              <div class="addtext">
-                <picture>
-                  <source srcset="thumbnails/postC-1.webp" type="image/webp" />
-                  <img
-                    width="401"
-                    height="560"
-                    src="postC-1.jpg"
-                    class="cover-img"
-                    alt="貼文"
-                    data-post-id="postC"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
-                <div class="blocktext">
-                  <p class="helloword"> “真正熱愛才能體會的那種感動“ <br /><br />2023 TISF (Taiwan International Science Fair)，集結21個國家，135件作品，在科教館盛大開幕。<br /> Mock MUN. 我遇到一群超強的隊友，在我心目中，我們就是最棒的一隊。 Team-H is the best!<br /> Culture Night. Thank you for your hospitality. Your performances are impressive. I enjoyed it... </p>
-                  <p class="date">2023年2月10日</p>
-                </div>
-              </div>
+              </section>
               <!-- END POST previews -->
             </div>
           </section>

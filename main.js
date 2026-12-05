@@ -165,8 +165,7 @@ document.addEventListener("DOMContentLoaded", function () {
     setMenu(false);
     if (historyMode !== 'none') writeHash(`#${target.id}`, historyMode);
     if (focusContent) {
-      const heading = [...target.querySelectorAll('h1')].find(el => el.getClientRects().length)
-        || target.querySelector('.page-content');
+      const heading = target.querySelector('h1') || target.querySelector('.page-content');
       heading.tabIndex = -1;
       heading.focus({preventScroll: true});
     }
@@ -245,7 +244,7 @@ document.addEventListener("DOMContentLoaded", function () {
       readLink.setAttribute('aria-haspopup', 'dialog');
       const coverLink = readLink.cloneNode(false);
       coverLink.className = 'cover-link';
-      const summary = row.querySelector('.helloword');
+      const summary = row.querySelector('.post-archive-card-title, .helloword');
       coverLink.setAttribute('aria-label', `查看貼文：${summary.textContent.trim().slice(0, 45)}`);
       const cover = img.closest('picture') || img;
       cover.before(coverLink);

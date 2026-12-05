@@ -1,8 +1,8 @@
 function setupPostArchive({page, gallery, entries, form, input, clear, albumVariants, isPlainClick, onChange}) {
-  const heading = page.querySelector('.post-archive-heading');
-  const buttons = [...heading.querySelectorAll('[data-archive-view]')];
+  const switcher = page.querySelector('.post-view-switch');
+  const buttons = [...switcher.querySelectorAll('[data-archive-view]')];
   const storageKey = 'block-post-archive';
-  const years = new Map();
+  const groups = [...gallery.querySelectorAll('.post-year-group')];
   const yearSelect = document.createElement('select');
   yearSelect.setAttribute('aria-label', '篩選年份');
   yearSelect.add(new Option('所有年份', ''));
@@ -20,48 +20,22 @@ function setupPostArchive({page, gallery, entries, form, input, clear, albumVari
   let view = buttons.some(button => button.dataset.archiveView === saved.view) ? saved.view : 'timeline';
   input.value = typeof saved.query === 'string' ? saved.query : '';
 
+  const years = groups.map(group => group.dataset.archiveYear).filter(Boolean);
+  years.forEach(year => yearSelect.add(new Option(year, year)));
+  yearSelect.value = years.includes(saved.year) ? saved.year : '';
+
   for (const entry of entries) {
     const {row, post} = entry;
-    const year = post?.preview?.date?.match(/^\d{4}(?=年)/)?.[0] || '';
-    entry.year = year;
-    if (!years.has(year)) {
-      const section = document.createElement('section');
-      section.className = 'post-year-group';
-      const title = document.createElement('h2');
-      title.className = 'post-year-heading';
-      title.textContent = year || '日期未標記';
-      const items = document.createElement('div');
-      items.className = 'post-year-items';
-      section.append(title, items);
-      years.set(year, {section, items});
-      if (year) yearSelect.add(new Option(year, year));
-    }
-
-    years.get(year).items.append(row);
-    if (!post) continue;
-    row.classList.add(post.article ? 'post-archive-article' : 'post-archive-album');
-    const previewLines = post.preview?.lines.map(line => line.trim()).filter(Boolean) || [];
-    const titleText = post.title || previewLines[0];
-    const body = row.querySelector('.blocktext');
-    const readLink = body.querySelector('.read-post');
-    if (titleText && readLink) {
-      const title = document.createElement('h3');
-      title.className = 'post-archive-card-title';
+    entry.year = row.closest('.post-year-group')?.dataset.archiveYear || '';
+    if (!post || post.article) continue;
+    const title = row.querySelector('.post-archive-card-title');
+    const readLink = row.querySelector('.read-post');
+    if (title && readLink) {
       const link = readLink.cloneNode(false);
       link.className = 'post-archive-title-link';
-      link.textContent = titleText;
-      title.append(link);
-      body.prepend(title);
+      link.textContent = title.textContent;
+      title.replaceChildren(link);
     }
-
-    const summary = previewLines.slice(1).join(' ');
-    if (summary) {
-      const excerpt = document.createElement('p');
-      excerpt.className = 'post-archive-excerpt';
-      excerpt.textContent = summary;
-      body.querySelector('.helloword').after(excerpt);
-    }
-    if (post.article) continue;
 
     const secondPhoto = post.photos.find(src => src !== post.preview?.cover && albumVariants.images[src]?.length);
     if (!secondPhoto) continue;
@@ -78,8 +52,6 @@ function setupPostArchive({page, gallery, entries, form, input, clear, albumVari
     extra.addEventListener('error', () => { extra.hidden = true; }, {once: true});
     cover.append(extra);
   }
-  gallery.append(...[...years.values()].map(group => group.section));
-  yearSelect.value = years.has(saved.year) ? saved.year : '';
 
   function save(returnPoint = null) {
     try {
@@ -93,7 +65,7 @@ function setupPostArchive({page, gallery, entries, form, input, clear, albumVari
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.archiveView === view)));
   }
   applyView();
-  heading.hidden = false;
+  switcher.hidden = false;
 
   buttons.forEach(button => button.addEventListener('click', () => {
     view = button.dataset.archiveView;
@@ -141,7 +113,7 @@ function setupPostArchive({page, gallery, entries, form, input, clear, albumVari
     includesYear: year => !yearSelect.value || yearSelect.value === year,
     emptyMessage: () => view === 'photos' ? '沒有符合的相簿。試著切換年份或關鍵字。' : '沒有符合的貼文。試著切換年份或關鍵字。',
     refresh() {
-      for (const {section, items} of years.values()) section.hidden = !items.querySelector('.addtext:not([hidden])');
+      for (const group of groups) group.hidden = !group.querySelector('.addtext:not([hidden])');
     },
     save,
     restoreArticlePosition
