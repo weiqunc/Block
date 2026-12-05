@@ -123,13 +123,38 @@ function renderArticle(markdownText, original) {
       }
     }
   });
-  const body = clean.replace(/<span data-article-math="(\d+)"><\/span>/g, (placeholder, index) => env.math[index] || placeholder);
-  const search = sanitize(clean, {
-    allowedTags: [],
-    allowedAttributes: {},
-    nonTextTags: ['details', 'label', 'style', 'script']
+  const {body: anchored, headings} = articleHeadings(clean);
+  const body = anchored.replace(/<span data-article-math="(\d+)"><\/span>/g, (placeholder, index) => env.math[index] || placeholder);
+  return {body, headings, hasMath: env.math.length > 0};
+}
+
+function articleHeadings(html) {
+  const headings = [];
+  const usedIds = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(match => markdown.utils.unescapeAll(match[1])));
+  // At this point both Markdown and embedded HTML headings have passed through the sanitizer.
+  const body = html.replace(/<h([2-4])(\s[^>]*)?>([\s\S]*?)<\/h\1>/g, (heading, level, attrs = '', content) => {
+    const label = markdown.utils.unescapeAll(sanitize(content, {allowedTags: [], allowedAttributes: {}})).replace(/\s+/g, ' ').trim();
+    if (!label) return heading;
+    const existingId = attrs.match(/\sid="([^"]+)"/)?.[1];
+    const slug = label.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
+    const base = `section-${slug || level}`;
+    let id = existingId ? markdown.utils.unescapeAll(existingId) : base;
+    if (!existingId) {
+      for (let suffix = 2; usedIds.has(id); suffix++) id = `${base}-${suffix}`;
+      usedIds.add(id);
+    }
+    headings.push({level: Number(level), id, label});
+    return existingId ? heading : `<h${level}${attrs} id="${escape(id)}">${content}</h${level}>`;
   });
-  return {body, hasMath: env.math.length > 0, search: markdown.utils.unescapeAll(search).replace(/\s+/g, ' ').trim()};
+  return {body, headings};
+}
+
+function articleOutline(headings) {
+  const baseLevel = Math.min(...headings.map(heading => heading.level));
+  const links = headings.map(({level, id, label}) => (
+    `          <li class="article-outline-level-${level - baseLevel}"><a href="#${encodeURIComponent(id)}">${escape(label)}</a></li>`
+  )).join('\n');
+  return `<nav aria-label="跳到章節">\n        <ul>\n${links}\n        </ul>\n      </nav>`;
 }
 
 function page(post, rendered) {
@@ -139,17 +164,24 @@ function page(post, rendered) {
     : `\n        <a href="${escape(article.source)}" target="_blank" rel="noopener noreferrer">HackMD 原文</a>`;
   const mathCSS = rendered.hasMath ? '\n    <link rel="stylesheet" href="katex/katex.min.css" />' : '';
   const articleClass = article.courseTable ? 'article-body course-table' : 'article-body';
+  const outline = rendered.headings.length ? articleOutline(rendered.headings) : '';
+  const desktopOutline = outline ? `\n      <aside class="article-outline article-outline-desktop">
+        <h2>文章目錄</h2>
+        <button type="button" class="article-resume" hidden>繼續上次閱讀</button>
+        ${outline}
+      </aside>` : '';
   return `<!doctype html>
 <html lang="zh-Hant">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>${escape(title)} | Block</title>
     <link rel="stylesheet" href="../style.css" />
     <link rel="stylesheet" href="article.css" />${mathCSS}
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <script defer src="reading.js"></script>
   </head>
   <body class="article-page">
     <header class="article-header">
@@ -158,10 +190,13 @@ function page(post, rendered) {
         <a href="../index.html#POST">返回 POST</a>${original}
       </nav>
     </header>
-    <main class="article-shell">
-      <article class="${articleClass}">
+    <main class="article-shell${outline ? ' article-with-outline' : ''}">${desktopOutline}
+      <div class="article-main">
+        <button type="button" class="article-resume article-resume-inline" hidden>繼續上次閱讀</button>
+        <article class="${articleClass}" data-article="${escape(article.slug)}">
 ${rendered.body}
-      </article>
+        </article>
+      </div>
     </main>
   </body>
 </html>\n`;
@@ -179,17 +214,14 @@ function output(file, data) {
   writeFileSync(file, next);
 }
 
-const search = {};
 let hasMath = false;
 for (const post of collections.POST.filter(post => post.article)) {
   const {slug, source} = post.article;
   const markdownText = readFileSync(join(articles, '_source', `${slug}.md`), 'utf8');
   const rendered = renderArticle(markdownText, source);
   hasMath ||= rendered.hasMath;
-  search[post.id] = rendered.search;
   output(join(articles, `${slug}.html`), page(post, rendered));
 }
-output(join(articles, 'search.js'), `const blockArticleSearch = ${JSON.stringify(search, null, 2)};\n`);
 
 if (hasMath) {
   const distribution = dirname(require.resolve('katex'));

@@ -10,8 +10,8 @@ function escapeHTML(value) {
   return String(value).replace(/[&<>"\u00a0]/g, char => entities[char]);
 }
 
-function renderPreview(post, archive = false) {
-  const {cover, width, height, date, lines} = post.preview;
+function renderPreview(post) {
+  const {cover, width, height, date} = post.preview;
   const stem = basename(cover, extname(cover));
   const thumbnail = post.preview.thumbnail || `thumbnails/${stem}.webp`;
   const source = existsSync(join(root, thumbnail))
@@ -25,10 +25,8 @@ function renderPreview(post, archive = false) {
   const readLink = articleHref
     ? `\n                  <a class="read-post" href="${articleHref}">閱讀全文</a>`
     : '';
-  const kind = archive ? (post.article ? ' post-archive-article' : ' post-archive-album') : '';
-  const copy = archive
-    ? renderArchiveCopy(post, articleHref)
-    : `<p class="helloword">${lines.map(escapeHTML).join('<br />')}</p>`;
+  const kind = post.article ? ' post-archive-article' : ' post-archive-album';
+  const copy = renderArchiveCopy(post, articleHref);
   return `              <div class="addtext${kind}">
                 ${linkStart}<picture>${source}
                   <img
@@ -67,13 +65,48 @@ function renderArchive(posts) {
     years.get(year).push(post);
   }
   return [...years].map(([year, records]) => {
-    const cards = records.map(post => renderPreview(post, true)).join('').replace(/^ {14}/gm, '                  ');
+    const cards = records.map(renderPreview).join('').replace(/^ {14}/gm, '                  ');
     return `              <section class="post-year-group" data-archive-year="${year}">
                 <h2 class="post-year-heading">${year || '日期未標記'}</h2>
                 <div class="post-year-items">
 ${cards}                </div>
               </section>\n`;
   }).join('');
+}
+
+function renderProject(post) {
+  const {cover, width, height, date, lines} = post.preview;
+  const {name, featured, link, linkLabel, story} = post.project;
+  const slide = Math.max(1, post.photos.indexOf(cover) + 1);
+  const albumHref = `#SIDE_PROJECT/${escapeHTML(post.id)}/${slide}`;
+  const stem = basename(cover, extname(cover));
+  const variants = [640, 1280].flatMap(size => {
+    const src = `media/album/${stem}-${size}.webp`;
+    return existsSync(join(root, src)) ? [`${escapeHTML(src)} ${size}w`] : [];
+  });
+  const source = variants.length
+    ? `\n                    <source srcset="${variants.join(', ')}" sizes="(max-width: 700px) calc(100vw - 48px), (max-width: 1150px) 62vw, 720px" type="image/webp" />`
+    : '';
+  const description = lines.slice(1).map(line => line.trim()).filter(Boolean).map(escapeHTML).join('');
+  const external = link
+    ? `\n                    <a class="project-primary" href="${escapeHTML(link)}" target="_blank" rel="noopener noreferrer">${escapeHTML(linkLabel)} <span aria-hidden="true">↗</span></a>`
+    : '';
+  const storyHref = story ? escapeHTML(story) : `#SIDE_PROJECT/${escapeHTML(post.id)}/1`;
+  return `              <article class="addtext project-card${featured ? ' project-featured' : ''}">
+                <a class="cover-link project-frame" href="${albumHref}" aria-label="查看 ${escapeHTML(name)} 的畫面" aria-haspopup="dialog">
+                  <picture>${source}
+                    <img class="cover-img" src="${escapeHTML(cover)}" width="${width}" height="${height}" loading="lazy" decoding="async" data-post-id="${escapeHTML(post.id)}" alt="" />
+                  </picture>
+                </a>
+                <div class="blocktext project-copy">
+                  <p class="project-status">${escapeHTML(date)}</p>
+                  <h2>${escapeHTML(name)}</h2>
+                  <p class="project-description">${description}</p>
+                  <div class="project-actions">${external}
+                    <a class="project-detail" href="${storyHref}" aria-haspopup="dialog">製作過程 <span aria-hidden="true">→</span></a>
+                  </div>
+                </div>
+              </article>\n`;
 }
 
 const original = readFileSync(indexPath, 'utf8');
@@ -85,7 +118,7 @@ for (const [page, posts] of Object.entries(collections)) {
   const end = updated.indexOf(endMarker, start + startMarker.length);
   if (start < 0 || end < 0) throw new Error(`Missing preview markers for ${page}`);
   const visible = posts.filter(post => post.preview);
-  const previews = page === 'POST' ? renderArchive(visible) : visible.map(post => renderPreview(post)).join('');
+  const previews = page === 'POST' ? renderArchive(visible) : visible.map(renderProject).join('');
   updated = updated.slice(0, start + startMarker.length) + previews + updated.slice(end);
 }
 

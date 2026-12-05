@@ -1,0 +1,117 @@
+.project-showcase {
+  width: min(100%, 1120px);
+  margin-inline: auto;
+  padding-block: clamp(20px, 4vw, 58px) 26px;
+}
+
+.project-heading {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 330px);
+  align-items: end;
+  gap: 16px 36px;
+  padding-bottom: clamp(20px, 4vw, 38px);
+  border-bottom: 1px solid #aaa;
+}
+
+.project-heading h1 {
+  color: #222;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: .96;
+  letter-spacing: -.075em;
+}
+
+.project-heading p,
+.project-description {
+  line-height: 1.75;
+  color: #515151;
+}
+
+.project-heading p { font-size: .875rem; }
+.project-showcase .gallery { gap: 0; }
+
+.project-card {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  padding-block: clamp(24px, 4vw, 50px);
+  border-bottom: 1px solid #d9d9d9;
+}
+
+.project-card .project-frame {
+  grid-column: 2;
+  grid-row: 1;
+  border: 1px solid #d2d2d2;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f1f1f1;
+}
+
+.project-card .project-copy {
+  grid-column: 1;
+  grid-row: 1;
+  padding: 0;
+}
+
+.project-card .project-frame picture { width: 100%; }
+
+.project-card .project-frame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.project-card:not(.project-featured) .project-frame { padding: clamp(8px, 1.5vw, 18px); }
+.project-card .project-frame:hover img { transform: none; }
+.project-card .project-frame:hover { border-color: #555; }
+.project-featured { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); }
+.project-featured .project-frame { grid-column: 1; }
+.project-featured .project-copy { grid-column: 2; }
+
+.project-status {
+  color: #656565;
+  font-size: .72rem;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+.project-copy h2 {
+  margin-block: 8px 10px;
+  color: #222;
+  font-size: clamp(1.65rem, 3vw, 2.8rem);
+  line-height: 1.08;
+  letter-spacing: -.043em;
+}
+
+.project-featured .project-copy h2 { font-size: clamp(2.5rem, 5vw, 4.25rem); }
+.project-description { font-size: .94rem; }
+
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin-top: 20px;
+  font-size: .875rem;
+  font-weight: 650;
+}
+
+.project-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  gap: 8px;
+  text-underline-offset: 4px;
+}
+
+.project-primary { color: #fff; background: #262626; padding-inline: 14px; border-radius: 5px; }
+.project-primary:hover { background: #454545; text-decoration: none; }
+
+@media (max-width: 700px) {
+  .project-heading,
+  .project-card { grid-template-columns: minmax(0, 1fr); }
+  .project-card .project-frame { grid-area: 1 / 1; }
+  .project-card .project-copy { grid-area: 2 / 1; }
+}

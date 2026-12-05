@@ -3,12 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>2025 Fall 修課心得 | Block</title>
     <link rel="stylesheet" href="../style.css" />
     <link rel="stylesheet" href="article.css" />
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <script defer src="reading.js"></script>
   </head>
   <body class="article-page">
     <header class="article-header">
@@ -18,8 +19,25 @@
         <a href="https://hackmd.io/@Wei493/BymJ2z2Vbe" target="_blank" rel="noopener noreferrer">HackMD 原文</a>
       </nav>
     </header>
-    <main class="article-shell">
-      <article class="article-body course-table">
+    <main class="article-shell article-with-outline">
+      <aside class="article-outline article-outline-desktop">
+        <h2>文章目錄</h2>
+        <button type="button" class="article-resume" hidden>繼續上次閱讀</button>
+        <nav aria-label="跳到章節">
+        <ul>
+          <li class="article-outline-level-0"><a href="#section-pe-1003-%E5%81%A5%E5%BA%B7%E9%AB%94%E9%81%A9%E8%83%BD">PE 1003 健康體適能</a></li>
+          <li class="article-outline-level-0"><a href="#section-chin-8014-%E5%A4%A7%E5%AD%B8%E5%9C%8B%E6%96%87-%E6%96%87%E5%8C%96%E6%80%9D%E6%83%B3%E8%88%87%E5%AF%AB%E4%BD%9C-%E4%B8%80">CHIN 8014 大學國文：文化思想與寫作（一）</a></li>
+          <li class="article-outline-level-0"><a href="#section-jpnl-1001-%E6%97%A5%E6%96%87%E4%B8%8A">JpnL 1001 日文上</a></li>
+          <li class="article-outline-level-0"><a href="#section-math-1103-%E7%B7%9A%E6%80%A7%E4%BB%A3%E6%95%B8%E4%B8%80-linear-algebra-i">MATH 1103 線性代數一 Linear Algebra (Ⅰ)</a></li>
+          <li class="article-outline-level-0"><a href="#section-math-2213-%E5%88%86%E6%9E%90%E5%B0%8E%E8%AB%96%E4%B8%80">MATH 2213 分析導論一</a></li>
+          <li class="article-outline-level-0"><a href="#section-ee-2012-%E4%BA%A4%E6%8F%9B%E9%9B%BB%E8%B7%AF%E8%88%87%E9%82%8F%E8%BC%AF%E8%A8%AD%E8%A8%88">EE 2012 交換電路與邏輯設計</a></li>
+          <li class="article-outline-level-0"><a href="#section-%E7%B8%BD%E7%B5%90">總結</a></li>
+        </ul>
+      </nav>
+      </aside>
+      <div class="article-main">
+        <button type="button" class="article-resume article-resume-inline" hidden>繼續上次閱讀</button>
+        <article class="article-body course-table" data-article="2025-fall">
 <h1>2025 Fall 修課心得</h1>
 <p>第一次寫修課心得，好刺激。不過我其實也沒修什麼特別的課，連通識都沒有，大概也沒什麼參考價值。就當我的大一上心得就好。</p>
 <p>這學期修課有：</p>
@@ -73,7 +91,7 @@
 </tbody>
 </table>
 </div>
-<h2>PE 1003 健康體適能</h2>
+<h2 id="section-pe-1003-健康體適能">PE 1003 健康體適能</h2>
 <div class="article-callout info">
 <p>授課教師：楊裕隆<br />
 學分：1</p>
@@ -83,7 +101,7 @@
 </div>
 <p>這門課好像沒有一個明顯的主題，大概就是做一些伸展操和。整學期除了體適能測驗外都沒在流汗的。</p>
 <p>成績計算是前後測兩項：仰臥捲腹/跳繩、pacer/12min跑走。因為仰臥捲腹實在是水很深，我前後側都是跳繩＋pacer。不過給分方式實在是很特別，用教育部的平均當“及格線”，低於平均一律60，高於平均往上加到100（有給100標準）。反正我是看的沒有很懂？</p>
-<h2>CHIN 8014 大學國文：文化思想與寫作（一）</h2>
+<h2 id="section-chin-8014-大學國文-文化思想與寫作-一">CHIN 8014 大學國文：文化思想與寫作（一）</h2>
 <div class="article-callout info">
 <p>授課教師：賴昶亘<br />
 學分：3</p>
@@ -96,7 +114,7 @@
 <p>每週幾乎都有抄寫作業，學期中間會有幾次寫跟期末報告有關的報告，最後以期末報告決定學期成績。期末報告是上課教的莊子的章節，還有與其他讀物如申辯篇、心流。雖然報告的主題明確，但對內容是完全沒有限制（所以打開word根本不知道要寫什麼），需要加入很多自己的想法（I say）。最後期末報吿是以10800多字結束。</p>
 <p>國文課算是我整學期最愛的課。老師講解莊子不會有對文言文的排斥感，因為他也沒有假設你要會什麼東西。除了莊子，還有柏拉圖、蘇格拉底的申辯篇跟斐得若篇，整個課程都剛好圍繞在我有興趣的主題。</p>
 <p>到期末回看期初發的課程目標會覺得一切都串在一起。甚至有一節課帶我們到傅園躺，體會心齋、坐忘。下學期開同一時間的課害我沒有必帶，拜託不要跟我搶。（p.s. 我還真的沒搶到）</p>
-<h2>JpnL 1001 日文上</h2>
+<h2 id="section-jpnl-1001-日文上">JpnL 1001 日文上</h2>
 <div class="article-callout info">
 <p>授課教師：劉沅華<br />
 學分：3</p>
@@ -113,7 +131,7 @@ Grade <strong><code>A+</code></strong></p>
 <p>期中期末都有聽力題，不得不說好狠，語速跟長度都沒在放水的。只能說聽的很吃力，而且應該被扣了很多分。</p>
 <p>期末有一個加分作業，不過我過完期末週忙著玩就沒在做，幸好最後是有A+，不然我應該是個白癡。</p>
 <p>下學期還修。</p>
-<h2>MATH 1103 線性代數一 Linear Algebra (Ⅰ)</h2>
+<h2 id="section-math-1103-線性代數一-linear-algebra-i">MATH 1103 線性代數一 Linear Algebra (Ⅰ)</h2>
 <div class="article-callout info">
 <p>授課教師：余正道<br />
 學分：4</p>
@@ -126,7 +144,7 @@ Grade <strong><code>A+</code></strong></p>
 </div>
 <p>有點後悔上課沒認真聽，感覺錯過很多課本沒有的東西。而且直到最後都沒搞懂rational form要怎麼求。希望下學期從上課不要遲到開始。</p>
 <p>期末大多是作業題加延伸。線代是最後一天考讓我沒有很認真讀，最後一天都在看課本，作業沒有重新讀，考試的時候寫的戰戰兢兢。而且有一題我證明我才想起之前在課本裡看過類似的，不過沒複習完全忘光，痛失整題。</p>
-<h2>MATH 2213 分析導論一</h2>
+<h2 id="section-math-2213-分析導論一">MATH 2213 分析導論一</h2>
 <div class="article-callout info">
 <p>授課教師：崔茂培<br />
 學分：5</p>
@@ -141,7 +159,7 @@ Grade <strong><code>A</code></strong></p>
 <p>開學後有一個分組，大約2-3人一組一起完成作業。因為沒有認識人而寫完前幾次作業感覺還行，就不打算去隨機分配組員。<s>只是邊緣而已</s>。結果變成後面每個禮拜都在寫分導作業，根本寫不完。</p>
 <p>分導算是我比較認真在上的數學課，畢竟也沒有微積分。</p>
 <p>要檢討一下可能是我寫題目的速度。寫作業的時候大多沒在管時間，都是怎麼樣寫的出來怎麼寫，有些重複性高的操作都用複製的，考試的時候寫起來時間就不是很夠。之後可能要想一下比較快的解法或寫法，不然考試的時候廢話太多都寫不完。</p>
-<h2>EE 2012 交換電路與邏輯設計</h2>
+<h2 id="section-ee-2012-交換電路與邏輯設計">EE 2012 交換電路與邏輯設計</h2>
 <div class="article-callout info">
 <p>授課教師：盧奕璋<br />
 學分：3</p>
@@ -156,7 +174,7 @@ Grade <s><strong><code>C</code></strong></s></p>
 <p>已探。</p>
 <p>交電我都拿來當很涼的通識上，因為上課也不點名<s>也沒有作業</s>，顯然涼。我大概期中完就知道要探交電了，因為到k-map結束後面我就沒啥興趣了。原本想修交電只想學邏輯閘和邏輯運算，到後面就真的是不感興趣，所以我就自動宣布停修，但最後還是有過，開心。</p>
 <p>雖然沒有很認真上，但前半學期的內容還算有趣。</p>
-<h2>
+<h2 id="section-總結">
 總結
 </h2>
 <div class="article-callout success">
@@ -169,7 +187,8 @@ GPA : <label class="article-inline-spoiler"><input type="checkbox" aria-label="�
 <p>這學期的課除了體適能我其實不是很愛以外都還蠻不錯的，意外之喜是國文課很讚，大概就這樣，掰。</p>
 
 
-      </article>
+        </article>
+      </div>
     </main>
   </body>
 </html>

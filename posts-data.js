@@ -705,10 +705,17 @@ I will be back.`,
     },
     {
       id: "spD",
+      project: {
+        name: "Verse",
+        featured: true,
+        link: "https://weiqunc.github.io/Verse/",
+        linkLabel: "開啟作品",
+        story: "#POST/postJ/1"
+      },
       preview: {
-        cover: "spD-1.jpg",
+        cover: "spD-3.jpg",
         width: 560,
-        height: 422,
+        height: 319,
         date: "work in progress",
         lines: [" “Verse”", " ", "一個紀錄音樂的平台", " "]
       },
@@ -730,6 +737,11 @@ I will be back.`,
     },
     {
       id: "spC",
+      project: {
+        name: "Texas hold 'em",
+        link: "https://docs.google.com/spreadsheets/d/1vMAER0Qp_qiSdrnTLjNyjtf45_RqryAEWeu_2otTIGY/edit",
+        linkLabel: "檢視試算表"
+      },
       preview: {
         cover: "spC-1.jpg",
         width: 560,
