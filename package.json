@@ -2,8 +2,10 @@
   "name": "block-site",
   "private": true,
   "scripts": {
-    "build": "node scripts/build-articles.js && node scripts/build-previews.js",
-    "check": "node scripts/build-articles.js --check && node scripts/build-previews.js --check"
+    "build": "node scripts/build-articles.js && npm run build:research && node scripts/build-previews.js",
+    "check": "node scripts/build-articles.js --check && npm run check:research && node scripts/build-previews.js --check",
+    "build:research": "node scripts/build-research.js",
+    "check:research": "node scripts/build-research.js --check"
   },
   "devDependencies": {
     "katex": "0.19.1",

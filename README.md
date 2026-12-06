@@ -16,7 +16,7 @@ python3 -m http.server 8761 --bind 127.0.0.1
 
 - `index.html`：HOME、POST、SIDE_PROJECT、CONTACT 的簡介與外連，也包含產生好的靜態貼文列表。所有 page IDs 必須唯一。
 - `posts-data.js`：貼文 ID、媒體、列表預覽、圖文貼文全文與長文來源。用 `preview.lines` 控制列表換行，POST 依 `preview.date` 標示日期從新到舊排列。
-- `articles/_source/`：Markdown 長文原稿。HTML、公式字型和搜尋索引由 `npm run build` 產生。
+- `articles/_source/`：Markdown 長文原稿。HTML 和公式字型由 `npm run build` 產生。
 - `main.js`：頁面導覽、搜尋、分享與 modal。全文使用 DOM API 與 text nodes 渲染。
 - `style.css`：responsive layout、focus 樣式、modal 與搜尋介面。
 - `thumbnails/`：頁面縮圖。新增列表封面時可以放一個同檔名主體的 WebP，例如 `postK-1.jpg` 對應 `thumbnails/postK-1.webp`。
@@ -25,9 +25,15 @@ python3 -m http.server 8761 --bind 127.0.0.1
 
 新增貼文時在 `posts-data.js` 加入唯一且固定的 `id`。有 `preview` 的貼文會出現在列表，僅供直連的貼文可省略 `preview`。執行 `node scripts/build-previews.js` 更新 HTML，以 `node scripts/build-previews.js --check` 確認兩者同步。既有 `postJ`～`postC`、`spD`、`spC`、`journal-20260214` IDs 用於分享連結，請保留原值。
 
-更新 Markdown 長文時先執行 `npm ci`，再執行 `npm run build`。長文請保留在 `articles/_source/`，以上方 `posts-data.js` 的 `article.slug` 命名。 `npm run check` 可檢查靜態預覽、長文和搜尋索引是否同步。
+更新 Markdown 長文時先執行 `npm ci`，再執行 `npm run build`。長文請保留在 `articles/_source/`，以上方 `posts-data.js` 的 `article.slug` 命名。`npm run check` 可檢查靜態預覽、長文和 RESEARCH 頁是否同步。
 
 圖片先用瀏覽器選定的 WebP 尺寸，載入失敗或缺少副本時使用原始檔。影片先用輕量 MP4，失敗時依序使用既有 GitHub LFS URL 和同資料夾原檔。媒體右上角的連結會在新頁籤開啟原圖或原始影片。請保留素材原檔，新增媒體可先使用原檔，再補上輕量副本。
+
+### RESEARCH 維護
+
+- `research/papers.json` 保存已公開的書目、研究分類和 seminar 連結。論文使用有版本號的 arXiv ID。`slug` 同時決定站內網址和 Markdown 檔名。
+- `research/_source/<slug>.md` 是各篇的寫作來源。依提示填寫 `Overview`、`Mathematics` 和 `Related Materials`，並保留這三個二級標題。段落內的小標用三級標題。只有填入文字的段落會出現在網頁上，HTML 註解內的提示會省略。
+- 作者正式確認文字後，執行 `npm run build:research` 產生 RESEARCH 和各篇的 HTML。`npm run check:research` 可核對輸出。請將書目、Markdown 與相應產生的 HTML 一起提交。
 
 ## 使用方式
 

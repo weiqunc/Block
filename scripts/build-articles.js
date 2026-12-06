@@ -114,11 +114,11 @@ function renderArticle(markdownText, original) {
     transformTags: {
       a(tagName, attributes) {
         const href = attributes.href;
-        if (href && !href.startsWith('#')) attributes.href = new URL(href, original).href;
+        if (original && href && !href.startsWith('#')) attributes.href = new URL(href, original).href;
         return {tagName, attribs: attributes};
       },
       img(tagName, attributes) {
-        if (attributes.src) attributes.src = imageSource(attributes.src, original);
+        if (original && attributes.src) attributes.src = imageSource(attributes.src, original);
         return {tagName, attribs: {...attributes, loading: 'lazy', decoding: 'async'}};
       }
     }
@@ -214,16 +214,7 @@ function output(file, data) {
   writeFileSync(file, next);
 }
 
-let hasMath = false;
-for (const post of collections.POST.filter(post => post.article)) {
-  const {slug, source} = post.article;
-  const markdownText = readFileSync(join(articles, '_source', `${slug}.md`), 'utf8');
-  const rendered = renderArticle(markdownText, source);
-  hasMath ||= rendered.hasMath;
-  output(join(articles, `${slug}.html`), page(post, rendered));
-}
-
-if (hasMath) {
+function copyMathAssets() {
   const distribution = dirname(require.resolve('katex'));
   const vendor = join(articles, 'katex');
   const css = readFileSync(join(distribution, 'katex.min.css'), 'utf8');
@@ -234,3 +225,18 @@ if (hasMath) {
     output(join(vendor, 'fonts', font), readFileSync(join(distribution, 'fonts', font)));
   }
 }
+
+function buildArticles() {
+  let hasMath = false;
+  for (const post of collections.POST.filter(post => post.article)) {
+    const {slug, source} = post.article;
+    const markdownText = readFileSync(join(articles, '_source', `${slug}.md`), 'utf8');
+    const rendered = renderArticle(markdownText, source);
+    hasMath ||= rendered.hasMath;
+    output(join(articles, `${slug}.html`), page(post, rendered));
+  }
+  if (hasMath) copyMathAssets();
+}
+
+if (require.main === module) buildArticles();
+module.exports = {renderArticle, copyMathAssets};

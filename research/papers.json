@@ -1,0 +1,154 @@
+{
+  "directions": {
+    "sub-riemannian": "CR & Sub-Riemannian Geometry",
+    "geometric-analysis": "Geometric Analysis & Conformal Geometry",
+    "calibrated-geometry": "Calibrated Geometry & Singularities",
+    "discrete-geometry": "Discrete Geometry"
+  },
+  "papers": [
+    {
+      "slug": "branson-gover",
+      "direction": "geometric-analysis",
+      "title": "Generic Strong Regularity and the Branson–Gover Conjecture",
+      "authors": [
+        "Wei-Chun Chen",
+        "Wei-Ting Kao",
+        "Chun-Kai Lien"
+      ],
+      "arxiv": "2611.30498v1",
+      "date": "2026-11-23",
+      "category": "math.DG",
+      "status": "Preprint"
+    },
+    {
+      "slug": "harvey-lawson-cones",
+      "direction": "calibrated-geometry",
+      "title": "Obstructed Harvey–Lawson cones and logarithmic special Lagrangian singularities",
+      "authors": [
+        "Wei-Chun Chen",
+        "Chun-Kai Lien"
+      ],
+      "arxiv": "2611.30082v1",
+      "date": "2026-11-23",
+      "category": "math.DG",
+      "status": "Preprint"
+    },
+    {
+      "slug": "weak-imcf",
+      "direction": "geometric-analysis",
+      "title": "Local regularity and p-harmonic approximation for weak inverse mean curvature flow",
+      "authors": [
+        "Wei-Chun Chen",
+        "Chun-Kai Lien"
+      ],
+      "arxiv": "2611.10533v1",
+      "date": "2026-11-07",
+      "category": "math.AP",
+      "status": "Preprint"
+    },
+    {
+      "slug": "first-heisenberg-isoperimetry",
+      "direction": "sub-riemannian",
+      "title": "The Sharp Isoperimetric Inequality in the First Heisenberg Group",
+      "authors": [
+        "Wei-Chun Chen",
+        "Wei-Ting Kao",
+        "Chun-Kai Lien"
+      ],
+      "arxiv": "2610.07632v1",
+      "date": "2026-10-06",
+      "category": "math.DG",
+      "status": "Preprint"
+    },
+    {
+      "slug": "higher-heisenberg-isoperimetry",
+      "direction": "sub-riemannian",
+      "title": "The Isoperimetric Inequality in Higher-Dimensional Heisenberg Groups",
+      "authors": [
+        "Wei-Chun Chen",
+        "Wei-Ting Kao",
+        "Chun-Kai Lien"
+      ],
+      "arxiv": "2610.03905v1",
+      "date": "2026-10-02",
+      "category": "math.DG",
+      "status": "Preprint"
+    },
+    {
+      "slug": "heisenberg-centre-rigidity",
+      "direction": "sub-riemannian",
+      "title": "Quantitative Centre Rigidity under Riemannian Approximation in Heisenberg Groups",
+      "authors": [
+        "Wei-Chun Chen",
+        "Wei-Ting Kao",
+        "Chun-Kai Lien"
+      ],
+      "arxiv": "2610.03904v1",
+      "date": "2026-10-02",
+      "category": "math.DG",
+      "status": "Preprint"
+    },
+    {
+      "slug": "heisenberg-stable-rigidity",
+      "direction": "sub-riemannian",
+      "title": "Stable Rigidity in the Heisenberg Groups",
+      "authors": [
+        "Wei-Chun Chen",
+        "Wei-Ting Kao",
+        "Chun-Kai Lien"
+      ],
+      "arxiv": "2610.03900v1",
+      "date": "2026-10-02",
+      "category": "math.DG",
+      "status": "Preprint"
+    },
+    {
+      "slug": "pansu-jacobi-spectrum",
+      "direction": "sub-riemannian",
+      "title": "The Jacobi Spectrum and Global Second Variation of Pansu Spheres",
+      "authors": [
+        "Wei-Chun Chen",
+        "Wei-Ting Kao",
+        "Chun-Kai Lien"
+      ],
+      "arxiv": "2610.03899v1",
+      "date": "2026-10-02",
+      "category": "math.DG",
+      "status": "Preprint"
+    },
+    {
+      "slug": "tsai-wang-comass",
+      "direction": "calibrated-geometry",
+      "title": "The Exact Comass Criterion for the Tsai–Wang Form",
+      "authors": [
+        "Wei-Chun Chen",
+        "Chun-Kai Lien"
+      ],
+      "arxiv": "2609.39159v1",
+      "date": "2026-09-30",
+      "category": "math.DG",
+      "status": "Preprint"
+    },
+    {
+      "slug": "two-distance-sets",
+      "direction": "discrete-geometry",
+      "title": "Bounds on two-distance sets in Euclidean space and Unit Sphere",
+      "authors": [
+        "Wei-Chun Chen",
+        "Wei-Hsuan Yu"
+      ],
+      "arxiv": "2509.00858v1",
+      "date": "2025-08-31",
+      "category": "math.CO",
+      "status": "Preprint"
+    }
+  ],
+  "talks": [
+    {
+      "paper": "weak-imcf",
+      "event": "NCTS Differential Geometry Seminar",
+      "date": "2026-11-25",
+      "url": "https://ncts.ntu.edu.tw/news/Events/seminars/17391"
+    }
+  ]
+}

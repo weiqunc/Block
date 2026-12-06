@@ -1,0 +1,214 @@
+const {existsSync, readFileSync, writeFileSync} = require('node:fs');
+const {join} = require('node:path');
+const {renderArticle, copyMathAssets} = require('./build-articles.js');
+const {directions, papers, talks} = require('../research/papers.json');
+
+const root = join(__dirname, '..');
+const research = join(root, 'research');
+const check = process.argv.includes('--check');
+const dateFormatter = new Intl.DateTimeFormat('en', {
+  year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC'
+});
+const byDate = (a, b) => b.date.localeCompare(a.date) || b.arxiv.localeCompare(a.arxiv);
+const ordered = [...papers].sort(byDate);
+const entities = {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'};
+const escape = value => String(value).replace(/[&<>"']/g, character => entities[character]);
+const publicLink = (href, label) => `<a href="${escape(href)}" target="_blank" rel="noopener noreferrer">${escape(label)}</a>`;
+const arxivLink = (paper, type) => `https://arxiv.org/${type}/${paper.arxiv}`;
+const paperLink = (paper, prefix = 'research/') => `${prefix}${paper.slug}.html`;
+const time = value => `<time datetime="${escape(value)}">${dateFormatter.format(new Date(value))}</time>`;
+
+function validateCatalog() {
+  const slugs = new Set();
+  const identifiers = new Set();
+  for (const paper of papers) {
+    const {slug, arxiv, date, direction} = paper;
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || slugs.has(slug)) {
+      throw new Error(`Invalid research slug: ${slug}`);
+    }
+    if (!/^\d{4}\.\d{4,5}v[1-9]\d*$/.test(arxiv) || identifiers.has(arxiv.split('v')[0])) {
+      throw new Error(`Invalid or duplicated arXiv identifier: ${arxiv}`);
+    }
+    if (!Object.hasOwn(directions, direction) || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      throw new Error(`Invalid research direction or date: ${slug}`);
+    }
+    slugs.add(slug);
+    identifiers.add(arxiv.split('v')[0]);
+  }
+  for (const talk of talks) {
+    if (!slugs.has(talk.paper) || new URL(talk.url).protocol !== 'https:') {
+      throw new Error(`Invalid research talk: ${talk.event}`);
+    }
+  }
+}
+
+function renderGroup(direction, title) {
+  const records = ordered.filter(paper => paper.direction === direction);
+  if (!records.length) return '';
+  const rows = records.map(paper => `
+                <li>
+                  <p class="research-meta">${time(paper.date)} <span>${escape(paper.status)}</span></p>
+                  <h3><a href="${paperLink(paper)}">${escape(paper.title)}</a></h3>
+                  <p class="research-authors">${escape(paper.authors.join(', '))}</p>
+                </li>`).join('');
+  return `
+            <section class="research-group" aria-labelledby="direction-${direction}">
+              <h2 id="direction-${direction}">${escape(title)}</h2>
+              <ul class="research-list">${rows}
+              </ul>
+            </section>`;
+}
+
+function renderTalks() {
+  if (!talks.length) return '';
+  const rows = talks.map(talk => {
+    const paper = papers.find(entry => entry.slug === talk.paper);
+    return `
+                <li>
+                  <p class="research-meta">${time(talk.date)}</p>
+                  <h3><a href="${paperLink(paper)}">${escape(paper.title)}</a></h3>
+                  <p class="research-authors">${publicLink(talk.url, talk.event)}</p>
+                </li>`;
+  }).join('');
+  return `
+            <section class="research-group" aria-labelledby="research-talks">
+              <h2 id="research-talks">Talks</h2>
+              <ul class="research-list">${rows}
+              </ul>
+            </section>`;
+}
+
+function renderIndex() {
+  const latest = ordered.find(paper => paper.status === 'Preprint');
+  const feature = latest ? `
+            <aside class="research-latest" aria-labelledby="research-latest-title">
+              <h2 id="research-latest-title">Latest preprint</h2>
+              <a href="${paperLink(latest)}">${escape(latest.title)}</a>
+              ${time(latest.date)}
+            </aside>` : '';
+  return `
+          <div class="research-heading">
+            <div>
+              <h1>Research</h1>
+              <p>Wei-Chun Chen · National Taiwan University</p>
+            </div>${feature}
+          </div>
+          <div class="research-groups">
+            ${Object.entries(directions).map(([key, title]) => renderGroup(key, title)).join('').trimStart()}${renderTalks()}
+          </div>
+`;
+}
+
+function authoredSections(source) {
+  const headings = ['Overview', 'Mathematics', 'Related Materials'];
+  const blocks = source.replace(/\r\n/g, '\n').split(/^## (Overview|Mathematics|Related Materials)[ \t]*$/m);
+  if (blocks[0].trim() || blocks.length !== 7 || !headings.every((heading, index) => blocks[1 + index * 2] === heading)) {
+    throw new Error('Use the Overview, Mathematics and Related Materials headings from the research template.');
+  }
+  return headings.flatMap((heading, index) => {
+    const content = blocks[2 + index * 2].replace(/<!--[\s\S]*?-->/g, '').trim();
+    return content ? [`## ${heading}\n\n${content}`] : [];
+  }).join('\n\n');
+}
+
+function bibtex(paper) {
+  const year = paper.date.slice(0, 4);
+  const title = paper.title.replace(/–/g, '--');
+  return `@misc{chen${year}-${paper.slug},
+  author = {${paper.authors.join(' and ')}},
+  title = {{${title}}},
+  year = {${year}},
+  eprint = {${paper.arxiv}},
+  archivePrefix = {arXiv},
+  primaryClass = {${paper.category}},
+  url = {${arxivLink(paper, 'abs')}}
+}`;
+}
+
+function renderPaper(paper, authored) {
+  const math = authored.hasMath ? '\n    <link rel="stylesheet" href="../articles/katex/katex.min.css" />' : '';
+  const eventLinks = talks.filter(talk => talk.paper === paper.slug)
+    .map(talk => publicLink(talk.url, talk.event));
+  const sourceLinks = [
+    publicLink(arxivLink(paper, 'abs'), 'arXiv'), publicLink(arxivLink(paper, 'pdf'), 'PDF'), ...eventLinks
+  ].join('\n          ');
+  const body = authored.body.trim()
+    ? `\n      <div class="article-body research-paper-notes">\n${authored.body}      </div>` : '';
+  const sectionLinks = authored.headings.filter(({level}) => level === 2)
+    .map(({id, label}) => `<a href="#${encodeURIComponent(id)}">${escape(label)}</a>`);
+  const navigation = sectionLinks.length ? `
+        <nav class="research-resource-links" aria-label="Sections in this paper">
+          ${sectionLinks.join('\n          ')}
+          <a href="#paper-resources">Paper</a>
+        </nav>` : '';
+  return `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>${escape(paper.title)} | Research | Block</title>
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="../articles/article.css" />
+    <link rel="stylesheet" href="../research.css" />${math}
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="article-page research-paper-page">
+    <header class="article-header">
+      <a class="site-name" href="../index.html#HOME">Wei-Chun Chen</a>
+      <nav aria-label="Paper navigation">
+        <a href="../index.html#RESEARCH">Back to Research</a>
+      </nav>
+    </header>
+    <main class="research-paper">
+      <div class="research-paper-heading">
+        <p class="research-paper-direction">${escape(directions[paper.direction])}</p>
+        <h1>${escape(paper.title)}</h1>
+        <p class="research-paper-authors">${escape(paper.authors.join(', '))}</p>
+        <p class="research-meta">${time(paper.date)} <span>${escape(paper.status)}</span> <span>arXiv:${escape(paper.arxiv)}</span></p>${navigation}
+      </div>${body}
+      <section class="research-paper-resources" aria-labelledby="paper-resources">
+        <h2 id="paper-resources">Paper</h2>
+        <div class="research-resource-links">
+          ${sourceLinks}
+        </div>
+        <details class="research-bibtex">
+          <summary>BibTeX</summary>
+          <pre><code>${escape(bibtex(paper))}</code></pre>
+        </details>
+      </section>
+    </main>
+  </body>
+</html>
+`;
+}
+
+function output(file, content) {
+  if (existsSync(file) && readFileSync(file, 'utf8') === content) return;
+  if (check) {
+    console.error(`Out of date: ${file.slice(root.length + 1)}`);
+    process.exitCode = 1;
+  } else {
+    writeFileSync(file, content);
+  }
+}
+
+validateCatalog();
+let hasMath = false;
+for (const paper of papers) {
+  const source = readFileSync(join(research, '_source', `${paper.slug}.md`), 'utf8');
+  const authored = renderArticle(authoredSections(source));
+  hasMath ||= authored.hasMath;
+  output(join(research, `${paper.slug}.html`), renderPaper(paper, authored));
+}
+if (hasMath) copyMathAssets();
+
+const index = join(root, 'index.html');
+const html = readFileSync(index, 'utf8');
+const begin = '          <!-- BEGIN RESEARCH LIBRARY -->';
+const end = '          <!-- END RESEARCH LIBRARY -->';
+const start = html.indexOf(begin);
+const finish = html.indexOf(end, start + begin.length);
+if (start === -1 || finish === -1) throw new Error('Research markers are missing from index.html.');
+output(index, html.slice(0, start + begin.length) + renderIndex() + html.slice(finish));

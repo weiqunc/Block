@@ -21,6 +21,7 @@
 }
 
 .home-location { margin-top: 12px; color: #565656; font: 1.1rem/1.4 Georgia, serif; }
+.home-affiliation { margin-top: 7px; color: #414141; font-size: .875rem; line-height: 1.45; }
 .home-portrait { grid-area: 1 / 2 / span 2; align-self: end; display: block; }
 .home-portrait img { display: block; width: 100%; height: auto; border-radius: 4px; }
 .home-details { min-width: 0; }

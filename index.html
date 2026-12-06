@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="home.css" />
     <link rel="stylesheet" href="post-archive.css" />
+    <link rel="stylesheet" href="research.css" />
     <link rel="stylesheet" href="project-showcase.css" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#313131" />
@@ -38,6 +39,7 @@
         <ul>
           <li><a href="#HOME" data-page="HOME">HOME</a></li>
           <li><a href="#POST" data-page="POST">POST</a></li>
+          <li><a href="#RESEARCH" data-page="RESEARCH">RESEARCH</a></li>
           <li>
             <a href="#SIDE_PROJECT" data-page="SIDE_PROJECT">SIDE PROJECT</a>
           </li>
@@ -53,7 +55,7 @@
             display: block;
             padding-top: 24px;
           }
-          #POST[data-archive-view] {
+          #POST[data-archive-view], #RESEARCH {
             padding-top: 24px;
           }
           header {
@@ -91,6 +93,7 @@
             <div class="home-heading">
               <h1 id="home-name">陳偉群</h1>
               <p class="home-location">Changhua, Taiwan</p>
+              <p class="home-affiliation" lang="en">Mathematics · National Taiwan University</p>
             </div>
             <picture class="home-portrait">
               <source srcset="thumbnails/IntroPic.webp" type="image/webp" />
@@ -107,6 +110,9 @@
               <div class="home-actions">
                 <a class="home-primary-link" href="#POST">
                   瀏覽貼文 <span aria-hidden="true">→</span>
+                </a>
+                <a class="home-secondary-link" href="#RESEARCH">
+                  RESEARCH <span aria-hidden="true">→</span>
                 </a>
                 <a class="home-secondary-link" href="#SIDE_PROJECT">
                   SIDE PROJECT <span aria-hidden="true">→</span>
@@ -672,6 +678,106 @@
               <!-- END POST previews -->
             </div>
           </section>
+        </div>
+      </div>
+
+      <div id="RESEARCH" class="page" lang="en">
+        <div class="page-content research-frame">
+          <!-- BEGIN RESEARCH LIBRARY -->
+          <div class="research-heading">
+            <div>
+              <h1>Research</h1>
+              <p>Wei-Chun Chen · National Taiwan University</p>
+            </div>
+            <aside class="research-latest" aria-labelledby="research-latest-title">
+              <h2 id="research-latest-title">Latest preprint</h2>
+              <a href="research/branson-gover.html">Generic Strong Regularity and the Branson–Gover Conjecture</a>
+              <time datetime="2026-11-23">Nov 23, 2026</time>
+            </aside>
+          </div>
+          <div class="research-groups">
+            <section class="research-group" aria-labelledby="direction-sub-riemannian">
+              <h2 id="direction-sub-riemannian">CR &amp; Sub-Riemannian Geometry</h2>
+              <ul class="research-list">
+                <li>
+                  <p class="research-meta"><time datetime="2026-10-06">Oct 6, 2026</time> <span>Preprint</span></p>
+                  <h3><a href="research/first-heisenberg-isoperimetry.html">The Sharp Isoperimetric Inequality in the First Heisenberg Group</a></h3>
+                  <p class="research-authors">Wei-Chun Chen, Wei-Ting Kao, Chun-Kai Lien</p>
+                </li>
+                <li>
+                  <p class="research-meta"><time datetime="2026-10-02">Oct 2, 2026</time> <span>Preprint</span></p>
+                  <h3><a href="research/higher-heisenberg-isoperimetry.html">The Isoperimetric Inequality in Higher-Dimensional Heisenberg Groups</a></h3>
+                  <p class="research-authors">Wei-Chun Chen, Wei-Ting Kao, Chun-Kai Lien</p>
+                </li>
+                <li>
+                  <p class="research-meta"><time datetime="2026-10-02">Oct 2, 2026</time> <span>Preprint</span></p>
+                  <h3><a href="research/heisenberg-centre-rigidity.html">Quantitative Centre Rigidity under Riemannian Approximation in Heisenberg Groups</a></h3>
+                  <p class="research-authors">Wei-Chun Chen, Wei-Ting Kao, Chun-Kai Lien</p>
+                </li>
+                <li>
+                  <p class="research-meta"><time datetime="2026-10-02">Oct 2, 2026</time> <span>Preprint</span></p>
+                  <h3><a href="research/heisenberg-stable-rigidity.html">Stable Rigidity in the Heisenberg Groups</a></h3>
+                  <p class="research-authors">Wei-Chun Chen, Wei-Ting Kao, Chun-Kai Lien</p>
+                </li>
+                <li>
+                  <p class="research-meta"><time datetime="2026-10-02">Oct 2, 2026</time> <span>Preprint</span></p>
+                  <h3><a href="research/pansu-jacobi-spectrum.html">The Jacobi Spectrum and Global Second Variation of Pansu Spheres</a></h3>
+                  <p class="research-authors">Wei-Chun Chen, Wei-Ting Kao, Chun-Kai Lien</p>
+                </li>
+              </ul>
+            </section>
+            <section class="research-group" aria-labelledby="direction-geometric-analysis">
+              <h2 id="direction-geometric-analysis">Geometric Analysis &amp; Conformal Geometry</h2>
+              <ul class="research-list">
+                <li>
+                  <p class="research-meta"><time datetime="2026-11-23">Nov 23, 2026</time> <span>Preprint</span></p>
+                  <h3><a href="research/branson-gover.html">Generic Strong Regularity and the Branson–Gover Conjecture</a></h3>
+                  <p class="research-authors">Wei-Chun Chen, Wei-Ting Kao, Chun-Kai Lien</p>
+                </li>
+                <li>
+                  <p class="research-meta"><time datetime="2026-11-07">Nov 7, 2026</time> <span>Preprint</span></p>
+                  <h3><a href="research/weak-imcf.html">Local regularity and p-harmonic approximation for weak inverse mean curvature flow</a></h3>
+                  <p class="research-authors">Wei-Chun Chen, Chun-Kai Lien</p>
+                </li>
+              </ul>
+            </section>
+            <section class="research-group" aria-labelledby="direction-calibrated-geometry">
+              <h2 id="direction-calibrated-geometry">Calibrated Geometry &amp; Singularities</h2>
+              <ul class="research-list">
+                <li>
+                  <p class="research-meta"><time datetime="2026-11-23">Nov 23, 2026</time> <span>Preprint</span></p>
+                  <h3><a href="research/harvey-lawson-cones.html">Obstructed Harvey–Lawson cones and logarithmic special Lagrangian singularities</a></h3>
+                  <p class="research-authors">Wei-Chun Chen, Chun-Kai Lien</p>
+                </li>
+                <li>
+                  <p class="research-meta"><time datetime="2026-09-30">Sep 30, 2026</time> <span>Preprint</span></p>
+                  <h3><a href="research/tsai-wang-comass.html">The Exact Comass Criterion for the Tsai–Wang Form</a></h3>
+                  <p class="research-authors">Wei-Chun Chen, Chun-Kai Lien</p>
+                </li>
+              </ul>
+            </section>
+            <section class="research-group" aria-labelledby="direction-discrete-geometry">
+              <h2 id="direction-discrete-geometry">Discrete Geometry</h2>
+              <ul class="research-list">
+                <li>
+                  <p class="research-meta"><time datetime="2025-08-31">Aug 31, 2025</time> <span>Preprint</span></p>
+                  <h3><a href="research/two-distance-sets.html">Bounds on two-distance sets in Euclidean space and Unit Sphere</a></h3>
+                  <p class="research-authors">Wei-Chun Chen, Wei-Hsuan Yu</p>
+                </li>
+              </ul>
+            </section>
+            <section class="research-group" aria-labelledby="research-talks">
+              <h2 id="research-talks">Talks</h2>
+              <ul class="research-list">
+                <li>
+                  <p class="research-meta"><time datetime="2026-11-25">Nov 25, 2026</time></p>
+                  <h3><a href="research/weak-imcf.html">Local regularity and p-harmonic approximation for weak inverse mean curvature flow</a></h3>
+                  <p class="research-authors"><a href="https://ncts.ntu.edu.tw/news/Events/seminars/17391" target="_blank" rel="noopener noreferrer">NCTS Differential Geometry Seminar</a></p>
+                </li>
+              </ul>
+            </section>
+          </div>
+          <!-- END RESEARCH LIBRARY -->
         </div>
       </div>
 
