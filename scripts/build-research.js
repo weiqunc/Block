@@ -111,7 +111,10 @@ function authoredSections(source) {
   }
   return headings.flatMap((heading, index) => {
     const content = blocks[2 + index * 2].replace(/<!--[\s\S]*?-->/g, '').trim();
-    return content ? [`## ${heading}\n\n${content}`] : [];
+    const hasBody = content.split('\n').some(line =>
+      line.trim() && !/^ {0,3}#{1,6}(?:[ \t]|$)/.test(line)
+    );
+    return hasBody ? [`## ${heading}\n\n${content}`] : [];
   }).join('\n\n');
 }
 

@@ -30,6 +30,14 @@ markdown.use(container, 'spoiler', {
     return `<details><summary>${escape(label || '展開')}</summary>\n`;
   }
 });
+markdown.use(container, 'derivation', {
+  render(tokens, index, options, env) {
+    if (tokens[index].nesting < 0) return '</div></details>\n';
+    const label = tokens[index].info.trim().slice('derivation'.length).trim();
+    const equation = markdown.renderInline(label || 'Derivation', env);
+    return `<details class="research-derivation"><summary><span class="research-derivation-formula">${equation}</span></summary>\n<div class="research-derivation-body">\n`;
+  }
+});
 
 const readInlineText = markdown.inline.ruler.getRules('')[0];
 markdown.inline.ruler.at('text', (state, silent) => {
