@@ -94,6 +94,7 @@
 .research-paper-notes { padding-top: 6px; }
 .research-paper-resources { padding-top: 24px; scroll-margin-top: 76px; }
 .research-paper-notes + .research-paper-resources { margin-top: 22px; border-top: 1px solid #c9d1c9; }
+.research-paper-resources + .research-paper-resources { margin-top: 32px; border-top: 1px solid #c9d1c9; }
 .research-paper-resources h2 { font-size: 1.35rem; }
 .research-resource-links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; }
 .research-resource-links a { display: inline-flex; align-items: center; min-height: 36px; color: #3f5949; text-underline-offset: 4px; }

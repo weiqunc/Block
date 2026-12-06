@@ -148,7 +148,8 @@
       "paper": "weak-imcf",
       "event": "NCTS Differential Geometry Seminar",
       "date": "2026-11-25",
-      "url": "https://ncts.ntu.edu.tw/news/Events/seminars/17391"
+      "url": "https://ncts.ntu.edu.tw/news/Events/seminars/17391",
+      "slides": "weak-imcf-slides.pdf"
     }
   ]
 }

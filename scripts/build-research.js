@@ -39,6 +39,10 @@ function validateCatalog() {
     if (!slugs.has(talk.paper) || new URL(talk.url).protocol !== 'https:') {
       throw new Error(`Invalid research talk: ${talk.event}`);
     }
+    if (talk.slides && (!/^[a-z0-9-]+\.pdf$/.test(talk.slides) ||
+        !existsSync(join(research, 'files', talk.slides)))) {
+      throw new Error(`Invalid slide PDF: ${talk.slides}`);
+    }
   }
 }
 
@@ -125,14 +129,45 @@ function bibtex(paper) {
 }`;
 }
 
+function renderPdfPreview(url, title) {
+  return `<iframe
+          class="research-pdf-preview"
+          src="${escape(`${url}#view=FitH&navpanes=0`)}"
+          title="${escape(title)}"
+          loading="lazy"
+          referrerpolicy="no-referrer"
+        ></iframe>`;
+}
+
+function renderSlides(paperTalks) {
+  const decks = paperTalks.filter(talk => talk.slides);
+  if (!decks.length) return '';
+  const previews = decks.map(talk => {
+    const url = `files/${talk.slides}`;
+    const link = publicLink(url, decks.length === 1 ? 'Open slides PDF' : `Open ${talk.event} slides PDF`);
+    return `
+        <div class="research-resource-links">
+          ${link}
+        </div>
+        ${renderPdfPreview(url, `Slides PDF preview — ${talk.event}`)}`;
+  }).join('');
+  return `
+      <section class="research-paper-resources" id="paper-slides" aria-labelledby="paper-slides-title">
+        <h2 id="paper-slides-title">Slides</h2>${previews}
+      </section>`;
+}
+
 function renderPaper(paper, authored) {
   const math = authored.hasMath ? '\n    <link rel="stylesheet" href="../articles/katex/katex.min.css" />' : '';
   const pdfUrl = arxivLink(paper, 'pdf');
-  const eventLinks = talks.filter(talk => talk.paper === paper.slug)
-    .map(talk => publicLink(talk.url, talk.event));
+  const paperTalks = talks.filter(talk => talk.paper === paper.slug);
+  const eventLinks = paperTalks.map(talk => publicLink(talk.url, talk.event));
+  const slides = renderSlides(paperTalks);
+  const frameSources = slides ? "'self' https://arxiv.org" : 'https://arxiv.org';
   const sourceLinks = [
-    publicLink(arxivLink(paper, 'abs'), 'arXiv'), publicLink(pdfUrl, 'PDF'), ...eventLinks
-  ].join('\n          ');
+    publicLink(arxivLink(paper, 'abs'), 'arXiv'), publicLink(pdfUrl, 'PDF'),
+    slides ? '<a href="#paper-slides">Slides</a>' : '', ...eventLinks
+  ].filter(Boolean).join('\n          ');
   const body = authored.body.trim()
     ? `\n      <div class="article-body research-paper-notes">\n${authored.body}      </div>` : '';
   const sectionLinks = authored.headings.filter(({level}) => level === 2)
@@ -147,7 +182,7 @@ function renderPaper(paper, authored) {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; frame-src https://arxiv.org" />
+    <meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; frame-src ${frameSources}" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>${escape(paper.title)} | Research | Block</title>
     <link rel="stylesheet" href="../style.css" />
@@ -178,14 +213,8 @@ function renderPaper(paper, authored) {
           <summary>BibTeX</summary>
           <pre><code>${escape(bibtex(paper))}</code></pre>
         </details>
-        <iframe
-          class="research-pdf-preview"
-          src="${escape(`${pdfUrl}#view=FitH&navpanes=0`)}"
-          title="PDF preview — ${escape(paper.title)}"
-          loading="lazy"
-          referrerpolicy="no-referrer"
-        ></iframe>
-      </section>
+        ${renderPdfPreview(pdfUrl, `PDF preview — ${paper.title}`)}
+      </section>${slides}
     </main>
   </body>
 </html>
