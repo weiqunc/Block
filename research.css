@@ -107,6 +107,15 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+.research-pdf-preview {
+  display: block;
+  width: 100%;
+  height: clamp(24rem, 75svh, 54rem);
+  margin-top: 22px;
+  border: 1px solid #c9d1c9;
+  border-radius: 6px;
+  background: #eff2ed;
+}
 
 @media (max-width: 640px) {
   .research-heading, .research-group { grid-template-columns: minmax(0, 1fr); }

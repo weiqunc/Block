@@ -127,10 +127,11 @@ function bibtex(paper) {
 
 function renderPaper(paper, authored) {
   const math = authored.hasMath ? '\n    <link rel="stylesheet" href="../articles/katex/katex.min.css" />' : '';
+  const pdfUrl = arxivLink(paper, 'pdf');
   const eventLinks = talks.filter(talk => talk.paper === paper.slug)
     .map(talk => publicLink(talk.url, talk.event));
   const sourceLinks = [
-    publicLink(arxivLink(paper, 'abs'), 'arXiv'), publicLink(arxivLink(paper, 'pdf'), 'PDF'), ...eventLinks
+    publicLink(arxivLink(paper, 'abs'), 'arXiv'), publicLink(pdfUrl, 'PDF'), ...eventLinks
   ].join('\n          ');
   const body = authored.body.trim()
     ? `\n      <div class="article-body research-paper-notes">\n${authored.body}      </div>` : '';
@@ -146,7 +147,7 @@ function renderPaper(paper, authored) {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; frame-src https://arxiv.org" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>${escape(paper.title)} | Research | Block</title>
     <link rel="stylesheet" href="../style.css" />
@@ -177,6 +178,13 @@ function renderPaper(paper, authored) {
           <summary>BibTeX</summary>
           <pre><code>${escape(bibtex(paper))}</code></pre>
         </details>
+        <iframe
+          class="research-pdf-preview"
+          src="${escape(`${pdfUrl}#view=FitH&navpanes=0`)}"
+          title="PDF preview — ${escape(paper.title)}"
+          loading="lazy"
+          referrerpolicy="no-referrer"
+        ></iframe>
       </section>
     </main>
   </body>
