@@ -18,6 +18,39 @@ const arxivLink = (paper, type) => `https://arxiv.org/${type}/${paper.arxiv}`;
 const paperLink = (paper, prefix = 'research/') => `${prefix}${paper.slug}.html`;
 const time = value => `<time datetime="${escape(value)}">${dateFormatter.format(new Date(value))}</time>`;
 
+const {metadata, related} = require('./content.js');
+const {interactive, demoTitle} = require('./models.js');
+const notes = new Map();
+const local = existsSync(join(root,'.local-preview'));
+const localFiles = local ? JSON.parse(readFileSync(join(root,'.local-preview'),'utf8')) : {};
+if (local && (process.env.CI || existsSync(join(root,'.git')))) throw Error('A private preview cannot be built in Git or CI.');
+
+function quickLinks(paper) {
+  const base = paperLink(paper);
+  const links = notes.get(paper.slug).headings.filter(h => h.level===2)
+    .map(h=>`<a href="${base}#${encodeURIComponent(h.id)}">${escape(h.label)}</a>`);
+  if (demoTitle(paper.slug)) links.push(`<a href="${base}#interactive">Interactive</a>`);
+  if (talks.some(t=>t.paper===paper.slug && t.slides)) links.push(`<a href="${base}#paper-slides">Slides</a>`);
+  links.push(publicLink(arxivLink(paper,'pdf'),'PDF'));
+  return `<div class="paper-shortcuts">${links.join(' ')}</div>`;
+}
+
+function outline(authored) {
+  const links = authored.headings.filter(h=>h.level<=3).map(h=>
+    `<a class="depth-${h.level}" href="#${encodeURIComponent(h.id)}">${escape(h.label)}</a>`);
+  return `<aside class="proof-outline"><nav aria-label="Proof outline">
+          <strong>Proof outline</strong>
+          ${links.join('\n          ')}
+          <a href="#paper-resources">Paper</a>
+        </nav></aside>`;
+}
+const readerActions = `<div class="reader-actions" hidden>
+          <button type="button" id="resumeProof" hidden>Resume reading</button>
+          <button type="button" id="expandProof">Expand all</button>
+          <button type="button" id="collapseProof">Collapse all</button>
+          <button type="button" id="splitProof" aria-pressed="false">Split view</button>
+        </div>`;
+
 function validateCatalog() {
   const slugs = new Set();
   const identifiers = new Set();
@@ -54,6 +87,7 @@ function renderGroup(direction, title) {
                   <p class="research-meta">${time(paper.date)} <span>${escape(paper.status)}</span></p>
                   <h3><a href="${paperLink(paper)}">${escape(paper.title)}</a></h3>
                   <p class="research-authors">${escape(paper.authors.join(', '))}</p>
+                  ${quickLinks(paper)}
                 </li>`).join('');
   return `
             <section class="research-group" aria-labelledby="direction-${direction}">
@@ -71,7 +105,7 @@ function renderTalks() {
                 <li>
                   <p class="research-meta">${time(talk.date)}</p>
                   <h3><a href="${paperLink(paper)}">${escape(paper.title)}</a></h3>
-                  <p class="research-authors">${publicLink(talk.url, talk.event)}</p>
+                  <p class="research-authors">${publicLink(talk.url, talk.event)}${talk.slides?` · <a href="${paperLink(paper)}#paper-slides">Slides</a>`:''}</p>
                 </li>`;
   }).join('');
   return `
@@ -162,19 +196,27 @@ function renderSlides(paperTalks) {
 
 function renderPaper(paper, authored) {
   const math = authored.hasMath ? '\n    <link rel="stylesheet" href="../articles/katex/katex.min.css" />' : '';
+  const model = interactive(paper.slug);
+  const withNotes = !!authored.body.trim();
   const pdfUrl = arxivLink(paper, 'pdf');
+  const draft = localFiles[paper.slug];
+  const privatePdf = draft?.pdf ? require('node:url').pathToFileURL(draft.pdf).href : null;
+  const heading = draft?.title || paper.title;
   const paperTalks = talks.filter(talk => talk.paper === paper.slug);
   const eventLinks = paperTalks.map(talk => publicLink(talk.url, talk.event));
   const slides = renderSlides(paperTalks);
-  const frameSources = slides ? "'self' https://arxiv.org" : 'https://arxiv.org';
+  const frameSources = privatePdf ? "'self' file:" : slides ? "'self' https://arxiv.org" : 'https://arxiv.org';
   const sourceLinks = [
-    publicLink(arxivLink(paper, 'abs'), 'arXiv'), publicLink(pdfUrl, 'PDF'),
+    privatePdf ? publicLink(privatePdf, 'Local PDF') : '',
+    publicLink(arxivLink(paper, 'abs'), 'arXiv'), publicLink(pdfUrl, privatePdf ? 'Public PDF' : 'PDF'),
     slides ? '<a href="#paper-slides">Slides</a>' : '', ...eventLinks
   ].filter(Boolean).join('\n          ');
   const body = authored.body.trim()
     ? `\n      <div class="article-body research-paper-notes">\n${authored.body}      </div>` : '';
   const sectionLinks = authored.headings.filter(({level}) => level === 2)
     .map(({id, label}) => `<a href="#${encodeURIComponent(id)}">${escape(label)}</a>`);
+  if (model) sectionLinks.push('<a href="#interactive">Interactive</a>');
+  if (slides) sectionLinks.push('<a href="#paper-slides">Slides</a>');
   const navigation = sectionLinks.length ? `
         <nav class="research-resource-links" aria-label="Sections in this paper">
           ${sectionLinks.join('\n          ')}
@@ -185,12 +227,15 @@ function renderPaper(paper, authored) {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; frame-src ${frameSources}" />
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'; frame-src ${frameSources}" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <title>${escape(paper.title)} | Research | Block</title>
+    <title>${escape(heading)} | Research | Block</title>
     <link rel="stylesheet" href="../style.css" />
     <link rel="stylesheet" href="../articles/article.css" />
     <link rel="stylesheet" href="../research.css" />${math}
+    ${metadata('research/'+paper.slug+'.html',paper.title,paper.title+' · '+paper.authors.join(', ')+' · arXiv '+paper.arxiv,'social/'+paper.slug+'.png')}
+    <meta name="robots" content="${local?'noindex,nofollow':'index,follow'}" />
+    <script defer src="reader.js"></script>${model?'\n    <script defer src="geometry.js"></script>':''}
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   </head>
   <body class="article-page research-paper-page">
@@ -200,24 +245,30 @@ function renderPaper(paper, authored) {
         <a href="../index.html#RESEARCH">Back to Research</a>
       </nav>
     </header>
-    <main class="research-paper">
+    <main class="research-paper" data-paper="${paper.slug}" data-version="${paper.arxiv}${local?'-preview':''}">
+${withNotes ? '      ' + outline(authored) : ''}
+      <div class="paper-column">
       <div class="research-paper-heading">
         <p class="research-paper-direction">${escape(directions[paper.direction])}</p>
-        <h1>${escape(paper.title)}</h1>
+        <h1>${escape(heading)}</h1>
         <p class="research-paper-authors">${escape(paper.authors.join(', '))}</p>
-        <p class="research-meta">${time(paper.date)} <span>${escape(paper.status)}</span> <span>arXiv:${escape(paper.arxiv)}</span></p>${navigation}
+        <p class="research-meta">${draft ? '<span>Local draft</span> <span>Public version · arXiv:'+escape(paper.arxiv)+'</span>' : time(paper.date)+' <span>'+escape(paper.status)+'</span> <span>arXiv:'+escape(paper.arxiv)+'</span>'}</p>${navigation}
+${withNotes ? '        ' + readerActions : ''}
       </div>${body}
+${model ? '      ' + model : ''}
       <section class="research-paper-resources" aria-labelledby="paper-resources">
         <h2 id="paper-resources">Paper</h2>
         <div class="research-resource-links">
           ${sourceLinks}
         </div>
-        <details class="research-bibtex">
-          <summary>BibTeX</summary>
+        <details class="research-bibtex" id="bibtex">
+          <summary>${draft?'BibTeX · public version':'BibTeX'}</summary>
           <pre><code>${escape(bibtex(paper))}</code></pre>
         </details>
-        ${renderPdfPreview(pdfUrl, `PDF preview — ${paper.title}`)}
+        ${renderPdfPreview(privatePdf || pdfUrl, `PDF preview — ${heading}`)}
       </section>${slides}
+      ${related(paper.slug,true)}
+      </div>
     </main>
   </body>
 </html>
@@ -238,9 +289,13 @@ validateCatalog();
 let hasMath = false;
 for (const paper of papers) {
   const source = readFileSync(join(research, '_source', `${paper.slug}.md`), 'utf8');
+  if (!local && /<!--\s*local-only\s*-->|Local preview of/i.test(source)) throw Error(`Private draft: ${paper.slug}`);
   const authored = renderArticle(authoredSections(source));
+  notes.set(paper.slug,authored);
   hasMath ||= authored.hasMath;
-  output(join(research, `${paper.slug}.html`), renderPaper(paper, authored));
+}
+for (const paper of papers) {
+  output(join(research, `${paper.slug}.html`), renderPaper(paper, notes.get(paper.slug)));
 }
 if (hasMath) copyMathAssets();
 

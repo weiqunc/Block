@@ -11,6 +11,16 @@ document.addEventListener("DOMContentLoaded", function () {
   const pages = [...document.querySelectorAll('.page')];
   const collections = {...blockCollections, POST: blockCollections.POST.filter(post => !post.article)};
   const posts = collections.POST;
+  let visibleAlbums = () => posts;
+  let storyFromProject = false;
+  function modalCollection(pageId, postId, story) {
+    const full = collections[pageId] || [];
+    const selected = full.find(post=>post.id===postId);
+    if (!selected) return [];
+    if (story) return [selected];
+    const visible = pageId === 'POST' ? visibleAlbums() : full.filter(p=>p.preview);
+    return visible.includes(selected) ? visible : [selected];
+  }
   const albumVariants = typeof blockAlbumVariants === 'undefined' ? {images: {}, videos: []} : blockAlbumVariants;
   const albumPath = 'media/album/';
   const mediaSources = new WeakMap();
@@ -114,13 +124,13 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function writeHash(hash, mode = 'replace') {
-    const state = {page: currentPageId, blockModal: canReturnToList && hash.startsWith(`#${currentPageId}/`)};
+    const state = {page: currentPageId, storyFromProject, blockModal: canReturnToList && hash.includes('/')};
     if (state.blockModal) state.listPosition = {...returnScroll};
     if (location.hash !== hash) history[mode === 'push' ? 'pushState' : 'replaceState'](state, '', hash);
     lastHandledHash = location.hash;
   }
   function postHash() {
-    return `#${currentPageId}/${currentPageData[currentPostIdx].id}/${current + 1}`;
+    return `#${storyFromProject ? "POST" : currentPageId}/${currentPageData[currentPostIdx].id}/${current + 1}`;
   }
 
   function setMenu(open, restoreFocus = false) {
@@ -181,14 +191,18 @@ document.addEventListener("DOMContentLoaded", function () {
   function navigateLocation({focusContent = true} = {}) {
     if (location.hash === lastHandledHash) return;
     const [pageId, postId, slideNumber] = location.hash.slice(1).split('/');
-    const target = pages.find(page => page.id === pageId) || pages[0];
-    const returningToList = !postId && target.id === currentPageId && lastHandledHash?.startsWith(`#${target.id}/`);
-    const index = collections[target.id]?.findIndex(post => post.id === postId) ?? -1;
+    const story = pageId === 'POST' && postId && history.state?.storyFromProject === true;
+    const target = pages.find(page => page.id === (story ? 'SIDE_PROJECT' : pageId)) || pages[0];
+    const returningToList = !postId && target.id === currentPageId && lastHandledHash?.includes('/');
+    const data = modalCollection(pageId, postId, story);
+    const index = data.findIndex(post => post.id === postId);
     const openingPost = index >= 0;
     showPage(target.id, 'none', {focusContent: focusContent && !returningToList && !openingPost});
     canReturnToList = openingPost && history.state?.blockModal === true && history.state.page === target.id;
     const listPosition = canReturnToList ? history.state.listPosition : null;
+    storyFromProject = !!story;
     if (openingPost) {
+      currentPageData = data;
       openPost(index, {historyMode: 'none', slideIndex: (Number(slideNumber) || 1) - 1, listPosition});
       writeHash(postHash());
     } else {
@@ -236,10 +250,14 @@ document.addEventListener("DOMContentLoaded", function () {
       const link = event.target.closest('.cover-link, .read-post, .post-archive-title-link, .project-detail');
       if (!link || !isPlainClick(event)) return;
       const [targetPage, postId, slide] = link.hash.slice(1).split('/');
-      if (targetPage !== pageId) return;
-      const index = collections[pageId].findIndex(post => post.id === postId);
+      const story = pageId === 'SIDE_PROJECT' && targetPage === 'POST' && link.matches('.project-detail');
+      if (targetPage !== pageId && !story) return;
+      const data = modalCollection(targetPage, postId, story);
+      const index = data.findIndex(post => post.id === postId);
       if (index === -1) return;
       event.preventDefault();
+      currentPageData = data;
+      storyFromProject = story;
       openPost(index, {trigger: link, slideIndex: (Number(slide) || 1) - 1});
     });
     gallery.addEventListener('keydown', event => {
@@ -249,7 +267,7 @@ document.addEventListener("DOMContentLoaded", function () {
       link.click();
     });
     if (pageId === 'POST' && typeof setupPostArchive === 'function') {
-      setupPostArchive({page, gallery, entries, albumVariants, isPlainClick});
+      visibleAlbums = setupPostArchive({page, gallery, entries, albumVariants, isPlainClick});
     }
   }
 
@@ -318,8 +336,10 @@ document.addEventListener("DOMContentLoaded", function () {
       if (slide.tagName === 'VIDEO' || !slide.complete) clearMediaSource(slide);
     });
   }
+  const album = setupAlbum({modal, modalSlider, slideStage, changeSlide, sourcesFor});
   function closeModal(updateHistory = true) {
     if (modal.hidden) return;
+    album.reset();
     modal.hidden = true;
     stopMediaWait();
     releaseMedia();
@@ -385,6 +405,7 @@ document.addEventListener("DOMContentLoaded", function () {
       dot.classList.toggle('active', i === current);
       dot.setAttribute('aria-pressed', String(i === current));
     });
+    album.select(current);
     const activeDot = indicators.children[current];
     if (activeDot) {
       indicators.scrollLeft = activeDot.offsetLeft - (indicators.clientWidth - activeDot.offsetWidth) / 2;
@@ -442,7 +463,7 @@ document.addEventListener("DOMContentLoaded", function () {
     locationContainer.textContent = post.location || '';
     const dots = document.createDocumentFragment();
     const isVideo = post.photos.map(src => /\.(mp4|mov|webm|avi)(?:[?#]|$)/i.test(src));
-    slideUnit = isVideo.includes(true) && isVideo.includes(false) ? '項' : '張';
+    slideUnit = isVideo.every(Boolean) ? '部' : isVideo.some(Boolean) ? '項' : '張';
     slides = post.photos.map((src, i) => {
       const video = isVideo[i];
       const media = document.createElement(video ? 'video' : 'img');
@@ -489,7 +510,8 @@ document.addEventListener("DOMContentLoaded", function () {
     });
     slideStage.replaceChildren(...slides);
     indicators.replaceChildren(dots);
-    indicators.hidden = slides.length === 0;
+    indicators.hidden = slides.length <= 1;
+    album.setup(post.photos, isVideo);
     if (!slides.length) {
       const empty = document.createElement('p');
       empty.className = 'media-empty';
@@ -536,10 +558,10 @@ document.addEventListener("DOMContentLoaded", function () {
       }
       return;
     }
-    if (event.key === 'Escape') { event.preventDefault(); closeModal(); return; }
+    if (event.key === 'Escape') { event.preventDefault(); if (!album.back()) closeModal(); return; }
     if (event.key === 'Tab') {
       const focusable = [...modal.querySelectorAll('a[href], button, input, video[controls], [tabindex="0"]')]
-        .filter(el => !el.disabled && !el.hidden && el.getClientRects().length > 0);
+        .filter(el => !el.disabled && !el.hidden && !el.closest('[inert]') && el.getClientRects().length > 0);
       const first = focusable[0], last = focusable.at(-1);
       if (!focusable.length) { event.preventDefault(); modal.focus(); }
       else if (event.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
@@ -551,11 +573,12 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     if (['VIDEO', 'INPUT', 'TEXTAREA'].includes(event.target.tagName) || event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.target === postTextArea && ['ArrowUp', 'ArrowDown'].includes(event.key)) return;
+    if (album.gridOpen()) return;
     const actions = {
       ArrowLeft: () => changeSlide(current - 1),
       ArrowRight: () => changeSlide(current + 1),
-      ArrowUp: () => openPost(currentPostIdx - 1),
-      ArrowDown: () => openPost(currentPostIdx + 1)
+      ArrowUp: () => { if (!album.expanded()) openPost(currentPostIdx - 1); },
+      ArrowDown: () => { if (!album.expanded()) openPost(currentPostIdx + 1); }
     };
     if (actions[event.key]) { event.preventDefault(); actions[event.key](); }
   });
@@ -578,5 +601,42 @@ document.addEventListener("DOMContentLoaded", function () {
 
   window.addEventListener('popstate', navigateLocation);
   window.addEventListener('hashchange', navigateLocation);
+  const copyEmail = document.getElementById('copyEmail');
+  copyEmail.hidden = false;
+  copyEmail.setAttribute('aria-live','polite');
+  copyEmail.addEventListener('click', async () => {
+    const email = document.querySelector('.contact-email a span:last-child');
+    try {
+      await navigator.clipboard.writeText(email.textContent);
+      copyEmail.textContent = '已複製';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(email);
+      getSelection().removeAllRanges();
+      getSelection().addRange(range);
+      copyEmail.textContent = '請複製';
+    }
+    setTimeout(()=>{copyEmail.textContent = '複製';},2200);
+  });
+  const research = document.getElementById('RESEARCH');
+  research.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="research/"]');
+    if (!link || !isPlainClick(event)) return;
+    const offset = link.getBoundingClientRect().top;
+    try { sessionStorage.setItem('block:research-return', JSON.stringify({index:[...research.querySelectorAll('a')].indexOf(link),offset})); } catch {}
+  });
+  window.addEventListener('pageshow', () => {
+    let saved;
+    try {
+      saved = JSON.parse(sessionStorage.getItem('block:research-return'));
+      sessionStorage.removeItem('block:research-return');
+    } catch { return; }
+    if (!saved || location.hash!=='#RESEARCH') return;
+    const link = research.querySelectorAll('a')[saved.index];
+    if (link && Number.isFinite(saved.offset)) requestAnimationFrame(()=>{
+      link.focus({preventScroll:true});
+      window.scrollBy(0,link.getBoundingClientRect().top-saved.offset);
+    });
+  });
   navigateLocation({focusContent: false});
 });

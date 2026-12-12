@@ -24,6 +24,7 @@ const blockCollections = {
       title: "2026 Spring 修課心得",
       article: {
         slug: "2026-spring",
+        homeExcerpt: "◀︎ 某天路過醉月湖鬼使神差拍的🌸",
         source: "https://hackmd.io/@Wei493/HkYSCf3Gzl",
         courseTable: true
       },
@@ -41,6 +42,7 @@ const blockCollections = {
       title: "2026 彰友返服",
       article: {
         slug: "2026-changyou",
+        homeExcerpt: "ㄧ生推。",
         source: "https://hackmd.io/@Wei493/rJ9jVssLZg"
       },
       preview: {
@@ -61,6 +63,7 @@ const blockCollections = {
       title: "2025 Fall 修課心得",
       article: {
         slug: "2025-fall",
+        homeExcerpt: "◀︎ 這是已經倒掉的小福樓😢",
         source: "https://hackmd.io/@Wei493/BymJ2z2Vbe",
         courseTable: true
       },
@@ -685,29 +688,14 @@ I will be back.`,
   ],
   SIDE_PROJECT: [
     {
-      id: "journal-20260214",
-      title: "",
-      content: `2026.2.14 日誌
-
-現階段已經把基礎功能做完了。包含替換定義過的名詞、標籤階級與查找功能。現在呢，只能算是能用，但根本不會想去用。可能原因是現在還在debug的階段，還不知道哪裡有錯。但會覺得使用上很不順暢的感覺。
-
-另一個大問題是，外觀上很不吸引人。雖然已經比我自己做還好看的多，但總覺得腦中有想像出一個「應該要那樣的背景」，但像描述又不知道怎麼描述。甚至不知道什麼是我想要的。但現在的外型實在拿不出手。
-
-還有一個問題是，我還有想像出一些功能，但現在根本不確定能不能實現，很想做多一點挑戰，但很怕這樣的跨度太大。雖然現版本算是有用到新的方法像動態的生成頁面ejs，和一些包含映射的關係，但並不是很大的技術突破。
-
-感覺自己其實有點這方面的潔癖。最近也在思考做這些網站的意義。雖然意義這種東西常常是人自己附加的，不是事物本身具有的特質，但不妨礙人們追尋意義。「你為什麼要做這個東西？」這句的回答，常常主角不真的是那個事物，而是「你」。這大概是為什麼旁人會這麼認為吧。
-
-回到潔癖，總覺得很想超過過去的自己，明明他只是個高中生。現在其實會擔心自己會不會有一天感到疲倦。如果是說做網站，那肯定是會。但未來的我會想辦法吧，我是這樣認為的。
-      `,
-      photos: [],
-      size: "large",
-      location: "臺灣"
-    },
-    {
       id: "spD",
       project: {
         name: "Verse",
         featured: true,
+        period: "2025.10",
+        tools: ["JavaScript", "Goodnotes"],
+        github: "https://github.com/weiqunc/Verse",
+        highlight: "不想讓這些逐漸淡出視線的歌從此消失，同時，將曾經是自己喜愛的音樂好好收藏。這是 Verse 之所以在這裡的原因。",
         link: "https://weiqunc.github.io/Verse/",
         linkLabel: "開啟作品",
         story: "#POST/postJ/1"
@@ -739,6 +727,9 @@ I will be back.`,
       id: "spC",
       project: {
         name: "Texas hold 'em",
+        period: "2025.10",
+        tools: ["Google Sheets", "Apps Script"],
+        highlight: "座位、籌碼、下注和公牌都放在同一個畫面上，每做一個動作，就能直接看到牌桌上的數字怎麼變。",
         link: "https://docs.google.com/spreadsheets/d/1vMAER0Qp_qiSdrnTLjNyjtf45_RqryAEWeu_2otTIGY/edit",
         linkLabel: "檢視試算表"
       },

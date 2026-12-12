@@ -170,3 +170,61 @@
   .research-group > h2 { font-size: 1.25rem; }
   .research-paper { padding-inline: 20px; }
 }
+.paper-shortcuts { display: flex; flex-wrap: wrap; gap: 2px 16px; margin-top: 5px; }
+.paper-shortcuts a { padding-block: 5px; font-size: .81rem; font-weight: 600; color: var(--accent); }
+.proof-outline, .close-split, #splitProof { display: none; }
+.paper-column { min-width: 0; }
+.research-paper :is(#bibtex,#interactive,.research-derivation) { scroll-margin-top: 84px; }
+.research-bibtex:target { outline: 1px solid var(--line); outline-offset: 6px; }
+.research-paper-notes .research-derivation:target { box-shadow: -3px 0 var(--accent); }
+.research-paper-notes .research-derivation-body { display: flow-root; }
+.equation-copy { display: block; width: fit-content; margin: 0 0 8px auto; font-size: .8rem; }
+.article-body .equation-copy { color: var(--accent); text-decoration: none; }
+.article-body .equation-copy:hover { text-decoration: underline; }
+.reader-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.reader-actions button, .close-split, .model-plot button {
+  padding: 8px 11px; border-radius: 5px; border: 1px solid var(--line); color: var(--accent);
+  font-size: .8rem; background: var(--paper); font-weight: 600;
+}
+.reader-actions button:hover, .reader-actions button[aria-pressed=true], .close-split:hover, .model-plot button:hover { background: var(--selected); }
+@media (min-width:1120px) {
+  #splitProof { display: inline-block; }
+  .proof-outline {
+    position: fixed; left: max(18px, calc((100vw - 1420px) / 2)); top: 100px;
+    width: min(234px, calc((100vw - 860px) / 2));
+    max-height: calc(100dvh - 138px); display: block; overflow-y: auto;
+    font-size: .82rem; line-height: 1.55; padding-right: 12px; border-right: 1px solid var(--line);
+  }
+  .proof-outline strong { display: block; margin-bottom: 12px; font-size: .93rem; }
+  .proof-outline a { display: block; color: var(--subtle); padding: 6px 0; }
+  .proof-outline a.depth-3 { padding-left: 12px; }
+  .proof-outline a[aria-current] { color: var(--accent); font-weight: 700; }
+  .research-paper.split { margin-inline: 0 50vw; width: 50vw; padding-inline: clamp(30px,4vw,72px); }
+  .split .proof-outline { display: none; }
+  .split .research-paper-resources:has(#paper-resources) {
+    position: fixed; top: var(--header-height); right: 0; width: 50vw;
+    height: calc(100dvh - var(--header-height)); padding: 16px;
+    margin: 0; background: var(--layer); border-left: 1px solid var(--line); overflow: auto;
+    display: flex; flex-direction: column;
+  }
+  .split .research-paper-resources:has(#paper-resources) .research-pdf-preview { flex: 1; min-height: 320px; margin-top: 10px; }
+  .split .close-split { display: block; position: absolute; right: 14px; top: 10px; }
+}
+@media(max-width:520px) {
+  .research-paper-notes .research-derivation { padding-inline: 2px; }
+  .research-derivation > summary { padding-inline: 5px; gap: 5px; }
+  .research-paper-notes .research-derivation-formula { font-size: .91rem; }
+  .research-paper-notes .research-derivation-body { padding-inline: 8px; }
+}
+.math-model { margin: 36px 0 18px; padding-top: 28px; border-top: 1px solid var(--line); }
+.math-model h2 { font: 1.6rem Georgia, serif; }
+.model-plot { margin-block: 16px; position: relative; border: 1px solid var(--line); background: var(--hint); border-radius: 8px; }
+.model-plot canvas { width: 100%; height: clamp(280px,44vh,420px); display: block; cursor: grab; touch-action: none; }
+.model-plot canvas:active { cursor: grabbing; }
+.model-plot button { position: absolute; right: 12px; top: 12px; }
+.model-plot span { position: absolute; left: 14px; bottom: 12px; color: var(--subtle); font-size: .8rem; pointer-events: none; }
+.math-model p { line-height: 1.7; color: var(--subtle); font-size: .88rem; }
+.model-controls { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,250px),1fr)); gap: 8px 30px; margin-bottom: 12px; }
+.model-controls label { display: flex; gap: 10px; align-items: center; font-size: .85rem; }
+.model-controls input { flex: 1; height: 32px; min-width: 0; accent-color: var(--accent); }
+.model-controls output { font-variant-numeric: tabular-nums; }

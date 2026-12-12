@@ -1,3 +1,5 @@
+const {metadata, related} = require('./content.js');
+const {createHash} = require('node:crypto');
 const {existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync} = require('node:fs');
 const {basename, dirname, join} = require('node:path');
 const MarkdownIt = require('markdown-it');
@@ -35,7 +37,10 @@ markdown.use(container, 'derivation', {
     if (tokens[index].nesting < 0) return '</div></details>\n';
     const label = tokens[index].info.trim().slice('derivation'.length).trim();
     const equation = markdown.renderInline(label || 'Derivation', env);
-    return `<details class="research-derivation"><summary><span class="research-derivation-formula">${equation}</span></summary>\n<div class="research-derivation-body">\n`;
+    const id = 'eq-' + createHash('sha256').update(label).digest('hex').slice(0,12);
+    if (env.equations.has(id)) throw Error('Duplicate derivation: ' + label);
+    env.equations.add(id);
+    return `<details id="${id}" class="research-derivation"><summary><span class="research-derivation-formula">${equation}</span></summary>\n<div class="research-derivation-body">\n`;
   }
 });
 
@@ -98,7 +103,7 @@ function imageSource(src, original) {
 }
 
 function renderArticle(markdownText, original) {
-  const env = {math: []};
+  const env = {math: [], equations: new Set()};
   const intermediate = markdown.render(normalizeDocument(markdownText), env);
   const clean = sanitize(intermediate, {
     allowedTags: [...sanitize.defaults.allowedTags, 'img', 'center', 'details', 'summary', 'label', 'input'],
@@ -188,6 +193,7 @@ function page(post, rendered) {
     <title>${escape(title)} | Block</title>
     <link rel="stylesheet" href="../style.css" />
     <link rel="stylesheet" href="article.css" />${mathCSS}
+    ${metadata('articles/'+article.slug+'.html',title,post.preview.lines.slice(1).join('').trim() || title+' · Wei-Chun Chen · NTU Math','social/'+article.slug+'.png')}
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
     <script defer src="reading.js"></script>
   </head>
@@ -203,7 +209,7 @@ function page(post, rendered) {
         <button type="button" class="article-resume article-resume-inline" hidden>繼續上次閱讀</button>
         <article class="${articleClass}" data-article="${escape(article.slug)}">
 ${rendered.body}
-        </article>
+        </article>\n        ${related(article.slug, false)}
       </div>
     </main>
   </body>

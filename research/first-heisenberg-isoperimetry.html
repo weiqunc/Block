@@ -3,12 +3,25 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; frame-src https://arxiv.org" />
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'; frame-src https://arxiv.org" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>The Sharp Isoperimetric Inequality in the First Heisenberg Group | Research | Block</title>
     <link rel="stylesheet" href="../style.css" />
     <link rel="stylesheet" href="../articles/article.css" />
     <link rel="stylesheet" href="../research.css" />
+    <link rel="canonical" href="https://weiqunc.github.io/Block/research/first-heisenberg-isoperimetry.html" />
+    <meta name="description" content="The Sharp Isoperimetric Inequality in the First Heisenberg Group · Wei-Chun Chen, Wei-Ting Kao, Chun-Kai Lien · arXiv 2610.07632v1" />
+    <meta property="og:description" content="The Sharp Isoperimetric Inequality in the First Heisenberg Group · Wei-Chun Chen, Wei-Ting Kao, Chun-Kai Lien · arXiv 2610.07632v1" />
+    <meta property="og:title" content="The Sharp Isoperimetric Inequality in the First Heisenberg Group" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://weiqunc.github.io/Block/research/first-heisenberg-isoperimetry.html" />
+    <meta property="og:image" content="https://weiqunc.github.io/Block/social/first-heisenberg-isoperimetry.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script src="../theme.js"></script>
+    <link rel="stylesheet" href="../theme.css" />
+    <meta name="robots" content="index,follow" />
+    <script defer src="reader.js"></script>
+    <script defer src="geometry.js"></script>
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   </head>
   <body class="article-page research-paper-page">
@@ -18,20 +31,39 @@
         <a href="../index.html#RESEARCH">Back to Research</a>
       </nav>
     </header>
-    <main class="research-paper">
+    <main class="research-paper" data-paper="first-heisenberg-isoperimetry" data-version="2610.07632v1">
+
+      <div class="paper-column">
       <div class="research-paper-heading">
         <p class="research-paper-direction">CR &amp; Sub-Riemannian Geometry</p>
         <h1>The Sharp Isoperimetric Inequality in the First Heisenberg Group</h1>
         <p class="research-paper-authors">Wei-Chun Chen, Wei-Ting Kao, Chun-Kai Lien</p>
         <p class="research-meta"><time datetime="2026-10-06">Oct 6, 2026</time> <span>Preprint</span> <span>arXiv:2610.07632v1</span></p>
+        <nav class="research-resource-links" aria-label="Sections in this paper">
+          <a href="#interactive">Interactive</a>
+          <a href="#paper-resources">Paper</a>
+        </nav>
+
       </div>
+      <section id="interactive" class="math-model" hidden>
+        <h2>Pansu sphere</h2>
+        <div class="model-plot">
+          <canvas tabindex="0" role="img" aria-label="Pansu sphere. Drag or use arrow keys to rotate."></canvas>
+          <span>Drag to rotate</span><button type="button">Reset</button>
+        </div>
+        <div class="model-controls">
+          <label>Radius R <input type="range" min="0.4" max="1.4" value="1" step="0.02" /><output>1.00</output></label>
+          <label>Translation a <input type="range" min="-1" max="1" value="0" step="0.02" /><output>0.00</output></label>
+        </div>
+        <p>In ℍ¹ use (x,y,t) · (u,v,w) = (x+u,y+v,t+w+(xv−yu)/2). The surface has horizontal radius R and height t = ±R²(arccos ρ + ρ√(1−ρ²))/4 with ρ = √(x²+y²)/R, before left translation by (a,0,0).</p>
+      </section>
       <section class="research-paper-resources" aria-labelledby="paper-resources">
         <h2 id="paper-resources">Paper</h2>
         <div class="research-resource-links">
           <a href="https://arxiv.org/abs/2610.07632v1" target="_blank" rel="noopener noreferrer">arXiv</a>
           <a href="https://arxiv.org/pdf/2610.07632v1" target="_blank" rel="noopener noreferrer">PDF</a>
         </div>
-        <details class="research-bibtex">
+        <details class="research-bibtex" id="bibtex">
           <summary>BibTeX</summary>
           <pre><code>@misc{chen2026-first-heisenberg-isoperimetry,
   author = {Wei-Chun Chen and Wei-Ting Kao and Chun-Kai Lien},
@@ -51,6 +83,11 @@
           referrerpolicy="no-referrer"
         ></iframe>
       </section>
+      <section class="related"><h2>Further reading</h2>
+        <a href="../research/higher-heisenberg-isoperimetry.html">The Isoperimetric Inequality in Higher-Dimensional Heisenberg Groups</a>
+        <a href="../research/heisenberg-centre-rigidity.html">Quantitative Centre Rigidity under Riemannian Approximation in Heisenberg Groups</a>
+      </section>
+      </div>
     </main>
   </body>
 </html>

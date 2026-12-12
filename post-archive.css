@@ -249,3 +249,27 @@
   #POST[data-archive-view="timeline"] .read-post { min-height: 44px; margin-top: 4px; }
   #POST[data-archive-view="photos"] .post-year-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+.post-filter-options input:disabled:not(:checked) + span { opacity: .44; cursor: not-allowed; }
+#POST .post-archive-album .cover-link { position: relative; }
+.album-count { display: none; }
+#POST[data-archive-view="photos"] .album-count {
+  position: absolute; z-index: 1; top: 9px; right: 9px;
+  background: #111a; color: white; display: flex; align-items: center;
+  gap: 6px; padding: 5px 8px; font-size: 12px; border-radius: 5px;
+}
+.album-count::before {
+  content: ""; width: 9px; height: 8px; border-radius: 2px;
+  border: 1.5px solid currentColor; box-shadow: 2px -2px 0 -1px #fff;
+}
+.album-count[data-kind="video"]::before {
+  width: 0; height: 0; border: 5px solid transparent; border-left: 8px solid; border-right: 0; box-shadow: none;
+}
+@media (hover:hover) {
+  #POST[data-archive-view="photos"] .post-archive-extra-photo {
+    display: block; position: absolute; inset: 0; opacity: 0;
+  }
+  #POST[data-archive-view="photos"] .cover-link:hover .post-archive-extra-photo { opacity: 1; }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .post-archive-extra-photo { transition: opacity .24s ease; }
+}

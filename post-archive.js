@@ -67,10 +67,18 @@ function setupPostArchive({page, gallery, entries, albumVariants, isPlainClick})
       title.replaceChildren(link);
     }
 
-    const secondPhoto = post.photos.find(src => src !== post.preview?.cover && albumVariants.images[src]?.length);
-    if (!secondPhoto) continue;
     const cover = row.querySelector('.cover-link');
     if (!cover) continue;
+    const badge = document.createElement('span');
+    badge.className = 'album-count';
+    const video = post.photos.some(file => /\.(mp4|mov|webm)(?:[?#]|$)/i.test(file));
+    badge.dataset.kind = video ? 'video' : 'images';
+    badge.textContent = post.photos.length;
+    badge.setAttribute('aria-hidden','true');
+    cover.append(badge);
+    cover.setAttribute('aria-label', cover.getAttribute('aria-label') + '，' + post.photos.length + ' 項' + (video?'，含影片':''));
+    const secondPhoto = post.photos.find(src => src !== post.preview?.cover && albumVariants.images[src]?.length);
+    if (!secondPhoto) continue;
     const width = albumVariants.images[secondPhoto][0];
     const stem = secondPhoto.split('/').pop().replace(/\.[^.]+$/, '');
     const extra = document.createElement('img');
@@ -95,7 +103,14 @@ function setupPostArchive({page, gallery, entries, albumVariants, isPlainClick})
     const activeType = photosOnly ? 'photo' : timelineType;
     page.dataset.archiveView = view;
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.archiveView === view)));
-    for (const radio of yearGroup.querySelectorAll('input')) radio.checked = radio.value === year;
+    const validYears = new Set(entries.filter(({post}) =>
+      !activeType || (activeType === 'article' ? post?.article : post?.photos?.length)
+    ).map(entry=>entry.year));
+    if (year && !validYears.has(year)) year = '';
+    for (const radio of yearGroup.querySelectorAll('input')) {
+      radio.disabled = !!radio.value && !validYears.has(radio.value);
+      radio.checked = radio.value === year;
+    }
     typeGroup.disabled = photosOnly;
     for (const radio of typeGroup.querySelectorAll('input')) {
       radio.checked = radio.value === activeType;
@@ -119,18 +134,18 @@ function setupPostArchive({page, gallery, entries, albumVariants, isPlainClick})
 
   buttons.forEach(button => button.addEventListener('click', () => {
     view = button.dataset.archiveView;
-    save();
     refresh();
+    save();
   }));
   yearGroup.addEventListener('change', event => {
     year = event.target.value;
-    save();
     refresh();
+    save();
   });
   typeGroup.addEventListener('change', event => {
     timelineType = event.target.value;
-    save();
     refresh();
+    save();
   });
 
   const linkSelector = '.cover-link, .read-post, .post-archive-title-link';
@@ -166,4 +181,5 @@ function setupPostArchive({page, gallery, entries, albumVariants, isPlainClick})
   switcher.hidden = false;
   refresh();
   restoreArticlePosition();
+  return () => entries.filter(({row, post}) => !row.hidden && post?.photos?.length).map(entry=>entry.post);
 }

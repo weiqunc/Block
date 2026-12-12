@@ -81,6 +81,8 @@ Here $(\nu,Du)=\operatorname{div}(u\nu)-u^*\operatorname{div}\nu$ is Anzellotti'
 
 ### Proof of Theorem 1.1
 
+The boundary trace need not be smooth. We smooth it first and then let $p$ approach one. Compactness produces a limit. A comparison with the prescribed calibration will identify that limit with $u$.
+
 On a small geodesic ball $G\Subset\Omega$, translate the calibrated $BV$ function $u$ so that $1\leq u\leq L$. Choose smooth boundary data $h_j$ in the same range.
 
 ::: derivation $\displaystyle h_j\to\operatorname{Tr}u\quad\text{in }L^1(\partial G)$
@@ -106,7 +108,7 @@ $$
 Taking the divergence gives $\operatorname{div}(e^{-U_{j,p}}Z_{j,p})=0$. The product rule then gives $\operatorname{div}Z_{j,p}=|\nabla U_{j,p}|^p\,dV$.
 :::
 
-Choose $p_j\downarrow1$ after fixing each $h_j$. Write $U_j=U_{j,p_j}$ and $Z_j=Z_{j,p_j}$. The part of $|Z_j|$ above one vanishes against the full variation measure.
+Choose $p_j\downarrow1$ after fixing each $h_j$. Write $U_j=U_{j,p_j}$ and $Z_j=Z_{j,p_j}$. Here $Z_{j,p}=|\nabla U_{j,p}|^{p-2}\nabla U_{j,p}$. The part of $|Z_j|$ above one vanishes against the full variation measure.
 
 ::: derivation $\displaystyle \int_G (|Z_j|-1)_+\,d|Du|\longrightarrow 0$
 For fixed $h_j$, boundary barriers and the gradient maximum estimate give $\|Z_{j,p}\|_\infty\leq e^{L-1}(C_j/\varepsilon)^\varepsilon$, where $\varepsilon=p-1$. The constant $C_j$ may grow with the derivatives of the boundary data. Choosing $\varepsilon_j=p_j-1$ with $\varepsilon_j\log C_j\to0$ gives a global uniform flux bound.
@@ -116,11 +118,11 @@ On a compact subset $K\Subset G$, the logarithmic gradient estimate gives $|\nab
 
 Uniform interior gradient estimates and boundedness also give a locally Lipschitz subsequential limit.
 
-::: derivation $\displaystyle U_{j_k}\longrightarrow v\quad\text{locally uniformly in }G$
+::: derivation $\displaystyle \begin{gathered} U_{j_k}\longrightarrow v\\ \text{locally uniformly in }G\end{gathered}$
 The gradient bounds give a common Lipschitz constant on each relatively compact geodesically convex ball. Apply Arzelà–Ascoli on a compact exhaustion and take a diagonal subsequence. The local Lipschitz bounds pass to $v$.
 :::
 
-Weighted comparison identifies this limit with the prescribed function.
+Weighted comparison identifies this limit with the prescribed function. Testing the two fluxes with opposite exponential weights produces a positive term of size $\theta$. For fixed $0<\theta\leq 1/2$, the flux excess just estimated and the boundary mismatch both vanish. We can then send $\theta$ to zero.
 
 ::: derivation $\displaystyle U_j\longrightarrow u\quad\text{in }L^{2n/(n-1)}(G)$
 Let $\mu=|Du|$ and let $\nu$ be the calibration, so $\operatorname{div}\nu=(\nu,Du)=\mu$ and $|\nu|\leq1$. With $a=1-\theta$ and $b=1+\theta$ for $0<\theta\leq 1/2$, set $s_j=|\nabla U_j|$. The opposite shifts in the exponents give
@@ -155,7 +157,9 @@ Thus $v=u$ almost everywhere. The representatives agree on overlaps, so $u$ has 
 
 On a fixed smooth, relatively compact domain $G$ with nonempty boundary, let $u\in W^{1,\infty}(G)\cap C(\overline G)$ admit a calibration. Use its exact trace for the transformed solution $u_p$. Write $\varepsilon=p-1$, $s=|\nabla u_p|$ and $t=|\nabla u|$.
 
-Now $|Du|=t\,dV$. The comparison defect is bounded by a volume term for $1<p<2$.
+This time the boundary traces agree. The comparison can be localized to the sets where the error exceeds a chosen level. Controlling their sizes will turn the integral estimate into a uniform one.
+
+Now $|Du|=t\,dV$. For $1<p<2$, let $\eta$ be a positive measure dominating the negative part of the comparison error in both directions. The boundedness of $t$ allows the following choice.
 
 ::: derivation $\displaystyle \eta=C\varepsilon\,dV$
 With $a=1-\theta$ and $b=1+\theta$, the lower bounds in the two comparison directions factor as $(bs-at)(s^\varepsilon-1)$ and $(as-bt)(s^\varepsilon-1)$. For $s\leq1$, the negative part is at most a constant times $s(1-s^\varepsilon)\leq\varepsilon/e$. For $s>1$, a negative product requires an upper bound on $s$ in terms of $\|t\|_\infty$. On this bounded range, $s^\varepsilon-1\leq\varepsilon(s-1)$. Both bounds give a loss of order $\varepsilon$ with respect to volume.
@@ -163,7 +167,7 @@ With $a=1-\theta$ and $b=1+\theta$, the lower bounds in the two comparison direc
 
 After a common translation so that $u,u_p\geq1$, set $w_\theta=|u-u_p|-\theta(u+u_p)$. For $q=2n/(n-1)$ and $k\geq0$, comparison gives
 
-::: derivation $\displaystyle \|(w_\theta-k)_+\|_{L^q(G)}^2\leq\frac{C\varepsilon}{\theta}|\{w_\theta>k\}|$
+::: derivation $\displaystyle \begin{gathered}\|(w_\theta-k)_+\|_{L^q(G)}^2\\ \leq \frac{C\varepsilon}{\theta}|\{w_\theta>k\}|\end{gathered}$
 The matching trace makes $w_\theta<0$ on $\partial G$. Hence the positive truncations are supported in the interior and contribute no boundary term in the comparison. The source terms from the weighted fluxes control $\theta$ times the total variation of the squared truncation. The error measure of its positivity set is bounded by $C\varepsilon|\{w_\theta>k\}|$. Apply the endpoint $BV$ Sobolev inequality to the square to obtain the stated $L^q$ bound.
 :::
 
@@ -179,7 +183,7 @@ $$
 Where $\Phi>0$, this means $-(\Phi^{1/(2n+1)})'\geq B^{-2n/(2n+1)}/(2n+1)$. Also $\Phi(0)\leq B|G|^{1+1/(2n)}$. Integrating forces $\Phi$ to vanish by height $(2n+1)B|G|^{1/(2n)}$. Continuity then bounds the positive maximum by that height.
 :::
 
-Balance the loss from $\theta$ with the bound for $(w_\theta)_+$.
+The definition of $w_\theta$ adds a cost of order $\theta$. Equating this with $(\varepsilon/\theta)^{1/2}$ gives $\theta=\varepsilon^{1/3}$.
 
 ::: derivation $\displaystyle \|u_p-u\|_\infty\leq C(p-1)^{1/3}$
 Restoring $\theta(u+u_p)$ gives $\|u_p-u\|_\infty\leq C(\theta+(\varepsilon/\theta)^{1/2})$. The first term grows with $\theta$, and the second decreases. Equating their scales gives $\theta^{3/2}\asymp\varepsilon^{1/2}$. Taking $\theta=\tfrac12\varepsilon^{1/3}$ yields the bound.
@@ -187,7 +191,7 @@ Restoring $\theta(u+u_p)$ gives $\|u_p-u\|_\infty\leq C(\theta+(\varepsilon/\the
 
 The common trace also allows a direct comparison of the two total variations.
 
-::: derivation $\displaystyle \bigl|\,|Du_p|(G)-|Du|(G)\,\bigr|\leq C(p-1)^{1/3}$
+::: derivation $\displaystyle \begin{gathered}\bigl|\,|Du_p|(G)-|Du|(G)\,\bigr|\\\leq C(p-1)^{1/3}\end{gathered}$
 Put $\delta=\|u_p-u\|_\infty$ and $Z_p=|\nabla u_p|^{p-2}\nabla u_p$. Test the divergence-free fluxes $e^{-u_p}Z_p$ and $e^{-u}\nu$ with $e^{u_p}-e^u$, which has zero trace. Hölder's inequality for the first test and calibration for the second give
 
 $$

@@ -3,9 +3,11 @@
   "private": true,
   "scripts": {
     "build": "node scripts/build-articles.js && npm run build:research && node scripts/build-previews.js",
-    "check": "node scripts/build-articles.js --check && npm run check:research && node scripts/build-previews.js --check",
+    "check": "node scripts/build-articles.js --check && npm run check:research && node scripts/build-previews.js --check && node scripts/check-site.js",
     "build:research": "node scripts/build-research.js",
-    "check:research": "node scripts/build-research.js --check"
+    "check:research": "node scripts/build-research.js --check",
+    "preview:research": "node scripts/preview-research.js",
+    "cards": "node scripts/social.js"
   },
   "devDependencies": {
     "katex": "0.19.1",
